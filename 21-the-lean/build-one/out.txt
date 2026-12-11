@@ -1,0 +1,20 @@
+un-nudged whip: centre miss 0.00146 at -34.2 deg
+-- guess 2: size of slips
+slip 1%                                      lean 0.00103 at -156.1 deg  (wander 0.00005; single whip misses 0.00235)
+slip 2%                                      lean 0.00082 at -177.0 deg  (wander 0.00005; single whip misses 0.00233)
+slip 3%                                      lean 0.00068 at -163.7 deg  (wander 0.00006; single whip misses 0.00237)
+slip 6%                                      lean 0.00066 at  -17.2 deg  (wander 0.00019; single whip misses 0.00259)
+-- guess 3: length of run
+run 50                                       lean 0.00068 at -163.7 deg  (wander 0.00006; single whip misses 0.00237)
+run 100                                      lean 0.00021 at -179.2 deg  (wander 0.00003; single whip misses 0.00083)
+run 200                                      lean 0.00006 at -169.2 deg  (wander 0.00002; single whip misses 0.00023)
+run 400                                      lean 0.00003 at -169.8 deg  (wander 0.00001; single whip misses 0.00007)
+-- guess 4: the start
+all start along one line (as before)         lean 0.00068 at -163.7 deg  (wander 0.00006; single whip misses 0.00237)
+each whip turned a random way, turned back   lean 0.00063 at -160.5 deg  (wander 0.00006; single whip misses 0.00238)
+each arm starts at its own angle             lean 0.00006 at  119.2 deg  (wander 0.00008; single whip misses 0.00235)
+-- yardstick: exact whip 1,-2,4
+un-nudged: miss 0.000058
+exact whip, slip 1%                          lean 0.00241 at   87.1 deg  (wander 0.00005; single whip misses 0.00307)
+exact whip, slip 3%                          lean 0.00098 at   77.9 deg  (wander 0.00006; single whip misses 0.00186)
+exact whip, slip 3%, arms at own angles      lean 0.00005 at   62.4 deg  (wander 0.00008; single whip misses 0.00151)

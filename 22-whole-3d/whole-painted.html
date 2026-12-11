@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Whole, Rolled Up: the cracks paint the ball</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;background:#efe6d0;color:#1c1712;font-family:Georgia,'Times New Roman',serif}
+.plate{max-width:900px;margin:1rem auto;border:1px solid #1c1712;padding:1.2rem 1.6rem 1.4rem;box-sizing:border-box}
+header{text-align:center}
+.sc{font-variant:small-caps;letter-spacing:3px;font-size:1rem}
+h1{font-weight:400;font-size:2.1rem;margin:.2rem 0}
+.sub{font-style:italic}
+canvas{width:100%;aspect-ratio:1.7;border:1px solid #1c1712;background:#f5eedc;display:block;margin-top:.8rem;cursor:grab;touch-action:none}
+#cap{font-size:1.08rem;line-height:1.5;margin:.7rem 0 .2rem;min-height:4.6em}
+#fig{font-style:italic;font-size:.98rem;min-height:1.5em}
+nav{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;align-items:center;margin-top:.6rem}
+button{background:#efe6d0;color:#1c1712;border:1px solid #1c1712;border-radius:3px;padding:.35rem .9rem;font:inherit;cursor:pointer}
+button[aria-pressed="true"],button[aria-current="step"]{background:#1c1712;color:#efe6d0}
+button:focus-visible{outline:2px solid #8a4b1c;outline-offset:2px}
+.foot{font-size:.88rem;line-height:1.45;border-top:1px solid #1c1712;margin-top:1rem;padding-top:.6rem}
+</style></head><body>
+<div class="plate">
+<header>
+<div class="sc">The Still Point</div>
+<h1>The Whole, Rolled Up</h1>
+<div class="sub">one pendulum, taken a step at a time into three dimensions</div>
+</header>
+<div id="cap" aria-live="polite"></div>
+<div id="fig"></div>
+<canvas id="c" aria-label="A three-dimensional drawing that goes in five steps from a single pendulum swing to a sphere of whip cracks around a still centre. Drag to turn it."></canvas>
+<nav>
+<button id="back">&larr; Back</button>
+<span id="steps"></span>
+<button id="fwd">Forward &rarr;</button>
+<button id="hold" aria-pressed="false">Hold</button>
+<button id="paint" hidden>Paint the whole ball now</button>
+</nav>
+<div class="foot">
+<b>What this is.</b> Drag the picture to turn it. Every figure is worked out on this page as it loads.
+Steps 1 to 4 are the same pendulum and whip as on the other pages, drawn in three dimensions.
+Step 5 turns the flat ring about its own centre; that the cracks then lie on a ball follows from plain geometry and is not a new finding.
+A single whip that cracks by itself at the four corners of a pyramid has still not been built.
+Whether a drop of water or anything else in the world is shaped this way is not something this page tests. That speeds of 1, 4 and 16 give three evenly spaced cracks is not new: turning arms have n-fold symmetry when all their speeds leave the same remainder on division by n (Frank A. Farris, &ldquo;Wheels on Wheels on Wheels: Surprising Symmetry&rdquo;, Mathematics Magazine, 1996).
+</div>
+</div>
+<script>
+'use strict';
+const INK='#1c1712',RED='#a3341f',BLUE='#2a4d7a',GOLD='#8a6a1c';
+const S=[1,.5,.25],Wd=[1,4,16],REACH=1.75;
+// ---------- the flat whip, worked out once ----------
+function tip2(t,n){n=n||3;let x=0,y=0;for(let k=0;k<n;k++){x+=S[k]*Math.cos(Wd[k]*t);y+=S[k]*Math.sin(Wd[k]*t);}return[x,y];}
+function speed(t){let x=0,y=0;for(let k=0;k<3;k++){x-=Wd[k]*S[k]*Math.sin(Wd[k]*t);y+=Wd[k]*S[k]*Math.cos(Wd[k]*t);}return Math.hypot(x,y);}
+const FULL=Wd[0]*S[0]+Wd[1]*S[1]+Wd[2]*S[2];
+function findCracks(){
+  const N=24000,dt=2*Math.PI/N,v=new Float64Array(N);
+  for(let i=0;i<N;i++)v[i]=speed(i*dt);
+  const pk=[];
+  for(let i=0;i<N;i++){const a=v[(i+N-1)%N],b=v[i],c=v[(i+1)%N];
+    if(b>=a&&b>c){const d=0.5*(a-c)/(a-2*b+c);pk.push({t:(i+d)*dt,s:b-0.25*(a-c)*d});}}
+  pk.sort((p,q)=>q.s-p.s);
+  return pk.slice(0,3).map(p=>({t:p.t,s:p.s/FULL,p:tip2(p.t)}));
+}
+function circle2(a,b,c){
+  const d=2*(a[0]*(b[1]-c[1])+b[0]*(c[1]-a[1])+c[0]*(a[1]-b[1]));
+  const A=a[0]*a[0]+a[1]*a[1],B=b[0]*b[0]+b[1]*b[1],C=c[0]*c[0]+c[1]*c[1];
+  const x=(A*(b[1]-c[1])+B*(c[1]-a[1])+C*(a[1]-b[1]))/d,y=(A*(c[0]-b[0])+B*(a[0]-c[0])+C*(b[0]-a[0]))/d;
+  return{c:[x,y],r:Math.hypot(a[0]-x,a[1]-y)};
+}
+const CR=findCracks(),CIRC=circle2(CR[0].p,CR[1].p,CR[2].p);
+const MISS2=Math.hypot(CIRC.c[0],CIRC.c[1])/REACH;
+const CURVE=[];for(let i=0;i<=1500;i++)CURVE.push(tip2(i/1500*2*Math.PI));
+// ---------- rings: the flat whip set in a turned plane ----------
+function ring(j){const a=j*0.52,b=j*0.7;
+  return{u:[Math.cos(b),0,-Math.sin(b)],v:[Math.cos(a)*Math.sin(b),Math.sin(a),Math.cos(a)*Math.cos(b)]};}
+const NR=6,RINGS=[];for(let j=0;j<NR;j++)RINGS.push(ring(j));
+function to3(p,R){return[p[0]*R.u[0]+p[1]*R.v[0],p[0]*R.u[1]+p[1]*R.v[1],p[0]*R.u[2]+p[1]*R.v[2]];}
+function det3(m){return m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);}
+function sphere4(P){ // centre of the one ball through four points
+  const M=[],r=[],n0=P[0][0]**2+P[0][1]**2+P[0][2]**2;
+  for(let i=1;i<4;i++){M.push([2*(P[i][0]-P[0][0]),2*(P[i][1]-P[0][1]),2*(P[i][2]-P[0][2])]);r.push(P[i][0]**2+P[i][1]**2+P[i][2]**2-n0);}
+  const D=det3(M),c=[];
+  for(let k=0;k<3;k++){const T=M.map((row,i)=>row.map((x,j)=>j===k?r[i]:x));c.push(det3(T)/D);}
+  return c;
+}
+const FOUR=[to3(CR[0].p,RINGS[0]),to3(CR[1].p,RINGS[0]),to3(CR[2].p,RINGS[0]),to3(CR[1].p,RINGS[2])];
+const C4=sphere4(FOUR),MISS4=Math.hypot(C4[0],C4[1],C4[2])/REACH;
+function pct(x){if(x<1e-8)return'nothing a ruler could show (under a millionth of a percent of the reach)';return(x*100).toPrecision(2)+'% of the reach';}
+// ---------- drawing ----------
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let Wp=0,Hp=0,sc=1,yaw=0.5,pitch=0.35,gy=0.5,gp=0.35,step=0,hold=false,T=0,t0=0,trail=[],lastNow=0,painted=0;
+function spun(tt){const R0=ring(0.45*tt),q=0.8*tt,cq=Math.cos(q),sq=Math.sin(q); // the ring, turned every way and in its own plane
+  return{u:R0.u.map((x,i)=>cq*x+sq*R0.v[i]),v:R0.v.map((x,i)=>-sq*R0.u[i]+cq*x)};}
+function paintTo(tt){for(;painted<tt;painted+=1/60)CR.forEach(c=>trail.push(to3(c.p,spun(painted))));if(trail.length>9000)trail.splice(0,trail.length-9000);}
+function size(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;g.setTransform(d,0,0,d,0,0);Wp=r.width;Hp=r.height;}
+window.addEventListener('resize',size);
+function P(p){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1]*cp-z*sp;
+  return[Wp/2+sc*x,Hp/2-sc*y,p[1]*sp+z*cp];}
+function line(a,b,col,w,al){const A=P(a),B=P(b);g.globalAlpha=al==null?1:al;g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke();g.globalAlpha=1;}
+function dot(p,r,col,al){const A=P(p);g.globalAlpha=al==null?1:al;g.fillStyle=col;g.beginPath();g.arc(A[0],A[1],r,0,7);g.fill();g.globalAlpha=1;}
+function poly(pts,col,w,al){g.globalAlpha=al==null?1:al;g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();pts.forEach((p,i)=>{const A=P(p);i?g.lineTo(A[0],A[1]):g.moveTo(A[0],A[1]);});g.stroke();g.globalAlpha=1;}
+function bubble(c,r,col,al){ // a ball drawn as its outline and two hoops
+  const A=P(c);g.globalAlpha=al;g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.arc(A[0],A[1],r*sc,0,7);g.stroke();
+  g.fillStyle=col;g.globalAlpha=al*0.07;g.fill();g.globalAlpha=1;
+  const e=[],m=[];for(let i=0;i<=60;i++){const a=i/60*2*Math.PI;e.push([c[0]+r*Math.cos(a),c[1],c[2]+r*Math.sin(a)]);m.push([c[0]+r*Math.cos(a),c[1]+r*Math.sin(a),c[2]]);}
+  poly(e,col,1,al*0.6);poly(m,col,1,al*0.6);
+}
+function star(p,col,big){const A=P(p),r=big?9:6;g.strokeStyle=col;g.lineWidth=2;g.beginPath();
+  for(let i=0;i<4;i++){const a=i*Math.PI/4;g.moveTo(A[0]-r*Math.cos(a),A[1]-r*Math.sin(a));g.lineTo(A[0]+r*Math.cos(a),A[1]+r*Math.sin(a));}g.stroke();}
+function label(p,txt,dx,dy){const A=P(p);g.fillStyle=INK;g.font='italic 14px Georgia,serif';g.fillText(txt,A[0]+(dx||8),A[1]+(dy||-8));}
+function arms(t,R,n){let p=[0,0,0];const ends=[];
+  for(let k=0;k<n;k++){const q=to3([S[k]*Math.cos(Wd[k]*t),S[k]*Math.sin(Wd[k]*t)],R);const e=[p[0]+q[0],p[1]+q[1],p[2]+q[2]];
+    line(p,e,INK,2.2-k*0.5);dot(e,4-k,INK);ends.push(e);p=e;}
+  return ends;}
+const CAP=[
+ 'One. A weight on a string, swinging from a point. The point at the top does not move. Everything else moves round it.',
+ 'Two. Let the direction of the swing turn slowly, and the arc sweeps out a dish. The opposite swing sweeps a dish above it. As the swing grows the two dishes close, and the pendulum has blown one bubble round the still point.',
+ 'Three. Swing hard enough and it goes right round: now it is a whip. Hang a second, shorter arm on the end and it blows its own smaller bubble, carried on the skin of the first. A third arm blows a smaller one again. Bubbles riding on bubbles.',
+ 'Four. Give the arms speeds of 1, 4 and 16. The tip draws a looping path, and three times in every round all three arms pull straight and it cracks. The circle through the three cracks has its middle on the still point.',
+ 'Five. Now turn that ring every way about its own centre. Each turned ring cracks three times, and every crack lands on the skin of one big bubble. Any four of them that are not on one ring fix the whole ball, and its middle is the still point again. Watch the one ring turn: its three cracks paint the ball as it goes. After a while four gold marks show the four used to fix it.'];
+function fig(){
+  if(step===3)return'Crack strength '+CR.map(c=>c.s.toFixed(4)).join(', ')+' of full. The found centre misses the still point by '+pct(MISS2)+'.';
+  if(step===4)return'Four cracks, three from one ring and one from another: the ball through them misses the still point by '+pct(MISS4)+'.';
+  if(step===2)return'Arm lengths 1, a half and a quarter; the furthest the tip can ever reach is '+REACH+'.';
+  return'';}
+function draw(){
+  const now=performance.now()/1000,dt=lastNow?Math.min(0.5,now-lastNow):1/60;lastNow=now;
+  if(!hold){T+=dt;const k=1-Math.pow(0.96,dt*60);yaw+=(gy-yaw)*k;pitch+=(gp-pitch)*k;if(step>0)gy+=0.15*dt;}
+  const tt=T-t0;
+  sc=Math.min(Wp,Hp)/2/(step<2?1.2:1.95);
+  g.clearRect(0,0,Wp,Hp);
+  const O=[0,0,0];
+  if(step===0){
+    const th=1.15*Math.sin(1.6*tt),b=[Math.sin(th),-Math.cos(th),0];
+    const arc=[];for(let i=-40;i<=40;i++){const a=i/40*1.15;arc.push([Math.sin(a),-Math.cos(a),0]);}
+    poly(arc,INK,1,0.35);line(O,b,INK,1.6);dot(b,8,INK);
+  }else if(step===1){
+    const amp=Math.min(Math.PI,1.0+0.09*tt),th=amp*Math.sin(1.6*tt),ph=0.37*tt;
+    const b=[Math.sin(th)*Math.cos(ph),-Math.cos(th),Math.sin(th)*Math.sin(ph)],m=[-b[0],-b[1],-b[2]];
+    if(!hold){trail.push(b,m);if(trail.length>5000)trail.splice(0,2);}
+    for(let i=0;i<trail.length;i++){const p=trail[i];dot(p,1.5,i%2?BLUE:RED,0.45);}
+    bubble(O,1,INK,0.25);
+    line(O,m,BLUE,1.2,0.8);dot(m,6,BLUE);line(O,b,INK,1.6);dot(b,8,RED);
+  }else if(step===2){
+    const t=0.22*tt,R=RINGS[0];
+    bubble(O,REACH,INK,0.12);bubble(O,1,RED,0.45);
+    const e=arms(t,R,3);
+    bubble(e[0],0.5,BLUE,0.5);bubble(e[1],0.25,GOLD,0.7);
+  }else if(step===3){
+    const t=0.22*tt,R=RINGS[0];
+    poly(CURVE.map(p=>to3(p,R)),INK,1,0.4);
+    const cc=[];for(let i=0;i<=90;i++){const a=i/90*2*Math.PI;cc.push(to3([CIRC.c[0]+CIRC.r*Math.cos(a),CIRC.c[1]+CIRC.r*Math.sin(a)],R));}
+    poly(cc,RED,1.5,0.9);
+    CR.forEach(c=>{star(to3(c.p,R),RED,true);line(O,to3(c.p,R),RED,1,0.3);});
+    arms(t,R,3);
+  }else{
+    // one ring, turning smoothly every way; its three cracks paint the ball as they go
+    const R=spun(tt),grow=Math.min(1,tt/18);
+    paintTo(tt);
+    bubble(O,REACH,INK,0.08+0.22*grow);
+    for(let i=0;i<trail.length;i++){const A=P(trail[i]);g.globalAlpha=A[2]>0?0.55:0.18;g.fillStyle=RED;g.fillRect(A[0]-1,A[1]-1,2,2);}
+    g.globalAlpha=1;
+    poly(CURVE.map(p=>to3(p,R)),INK,1,0.35);
+    CR.forEach(c=>star(to3(c.p,R),RED,true));
+    arms(0.22*tt,R,3);
+    if(tt>14){const f=Math.min(1,(tt-14)/3);
+      FOUR.forEach((p,i)=>{dot(p,5,GOLD,f);line(O,p,GOLD,1.2,0.7*f);});
+      g.globalAlpha=f;label(FOUR[3],'four cracks fix the ball',9,-9);g.globalAlpha=1;}
+  }
+  dot(O,5,RED);label(O,'the still point');
+  requestAnimationFrame(draw);
+}
+// ---------- steps and controls ----------
+const VIEW=[[0,0.05],[0.5,0.3],[0.5,0.55],[0.4,0.95],[0.6,0.4]];
+const stepsEl=document.getElementById('steps'),NAMES=['The swing','The bubble','Bubbles on bubbles','Three cracks','The whole'];
+NAMES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+n;b.onclick=()=>go(i);stepsEl.appendChild(b);stepsEl.appendChild(document.createTextNode(' '));});
+function go(i){step=Math.max(0,Math.min(4,i));t0=T;trail=[];painted=0;const pbt=document.getElementById('paint');if(pbt)pbt.hidden=step!==4;gy=VIEW[step][0];gp=VIEW[step][1];
+  document.getElementById('cap').textContent=CAP[step];document.getElementById('fig').textContent=fig();
+  [...stepsEl.querySelectorAll('button')].forEach((b,k)=>k===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));}
+document.getElementById('back').onclick=()=>go(step-1);
+document.getElementById('fwd').onclick=()=>go(step+1);
+const hb=document.getElementById('hold');
+hb.onclick=()=>{hold=!hold;hb.setAttribute('aria-pressed',hold);};
+const pb=document.getElementById('paint');
+pb.onclick=()=>{if(step!==4)return;t0=Math.min(t0,T-40);paintTo(T-t0);};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1);});
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];
+  gy+=dx*0.01;gp=Math.max(-1.55,Math.min(1.55,gp+dy*0.01));yaw=gy;pitch=gp;});
+cv.addEventListener('pointerup',()=>{drag=null;});
+size();go(0);requestAnimationFrame(draw);
+</script>
+</body></html>

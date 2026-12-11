@@ -1,0 +1,4 @@
+same way 1, 4, 16  line       lot A 0.00015 at  -23.1 deg | lot B 0.00019 at  -27.7 deg | wander of a lot 0.00007 | single whip 0.00076
+same way 1, 4, 16  own angles lot A 0.00009 at   19.0 deg | lot B 0.00008 at -121.4 deg | wander of a lot 0.00008 | single whip 0.00052
+against 1, -2, 4   line       lot A 0.00114 at   73.5 deg | lot B 0.00090 at   77.8 deg | wander of a lot 0.00010 | single whip 0.00191
+against 1, -2, 4   own angles lot A 0.00012 at  119.1 deg | lot B 0.00006 at   75.9 deg | wander of a lot 0.00012 | single whip 0.00149

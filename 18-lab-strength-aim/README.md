@@ -1,5 +1,7 @@
 # A second seat's separate builds
 
+**Corrected since.** This folder says whips turning against each other crack at about three quarters of full strength. That is true of speeds 1, 2, 4 only. With an odd step (1, 3, 9 and so on) they reach full strength and find the centre exactly, so there is no general trade between strength and aim. See `20-other-speeds` and the front page's list of what broke.
+
 These files are one seat's own programs and results, built apart from the other seat's folders so that the two could be compared. Corrections and things taken back are left in.
 
 Two notes on honesty of record:

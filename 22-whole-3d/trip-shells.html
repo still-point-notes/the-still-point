@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Three Bubbles, Painted by One Whip</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#000;color:#d8d2c4;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#top{position:fixed;top:14px;left:0;right:0;text-align:center;pointer-events:none}
+#top .sc{font-variant:small-caps;letter-spacing:4px;font-size:.85rem;opacity:.7}
+#top h1{font-weight:400;font-size:1.6rem;margin:.15rem 0 0;letter-spacing:1px}
+#bot{position:fixed;bottom:12px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:0 1rem}
+#cap{max-width:760px;text-align:center;font-size:.95rem;line-height:1.45;opacity:.85}
+#key{display:flex;gap:1.2rem;font-size:.85rem;flex-wrap:wrap;justify-content:center}
+#key span::before{content:'';display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.4em;vertical-align:-1px;background:var(--c)}
+nav{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+button{background:rgba(0,0,0,.5);color:#d8d2c4;border:1px solid #6b6458;border-radius:3px;padding:.3rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}
+button[aria-pressed="true"]{background:#d8d2c4;color:#000}
+button:focus-visible{outline:2px solid #e0a040;outline-offset:2px}
+</style></head><body>
+<canvas id="c" aria-label="On black, one whip ring turns every way about a still point. Its cracks leave glowing trails that paint three nested bubbles, all centred on the still point. Drag to turn."></canvas>
+<div id="top"><div class="sc">The Still Point</div><h1>Three bubbles, painted by one whip</h1></div>
+<div id="bot">
+<div id="cap">One whip, arms 1, ½, ¼, turning at speeds 1, 4, 16. As its ring turns every way about the still point, each place where the tip whips fastest leaves a trail. The full cracks paint the outer bubble, the lesser ones the middle, the small ones the inner. All three share one centre. Drag to turn.<br><small>A picture made to be looked at; nothing new is claimed. Why the cracks come evenly spaced was shown by Frank A. Farris, &ldquo;Wheels on Wheels on Wheels: Surprising Symmetry&rdquo;, Mathematics Magazine, 1996.</small></div>
+<div id="key"><span id="k0" style="--c:#ff5a2a">outer, full cracks</span><span id="k1" style="--c:#4fd2ff">middle, lesser</span><span id="k2" style="--c:#ff5ad2">inner, small</span></div>
+<nav><button id="hold" aria-pressed="false">Hold</button><button id="fill">Paint it all</button><button id="clear">Start again</button><button id="whip" aria-pressed="true">Show the whip</button></nav>
+</div>
+<script>
+'use strict';
+const S=[1,.5,.25],Wd=[1,4,16];
+// ---------- every peak of tip speed in one round of the flat whip ----------
+function tip2(t){let x=0,y=0;for(let k=0;k<3;k++){x+=S[k]*Math.cos(Wd[k]*t);y+=S[k]*Math.sin(Wd[k]*t);}return[x,y];}
+function speed(t){let x=0,y=0;for(let k=0;k<3;k++){x-=Wd[k]*S[k]*Math.sin(Wd[k]*t);y+=Wd[k]*S[k]*Math.cos(Wd[k]*t);}return Math.hypot(x,y);}
+const PK=(()=>{const N=24000,dt=2*Math.PI/N,v=new Float64Array(N),out=[];
+  for(let i=0;i<N;i++)v[i]=speed(i*dt);
+  for(let i=0;i<N;i++){const a=v[(i+N-1)%N],b=v[i],c=v[(i+1)%N];
+    if(b>=a&&b>c){const d=0.5*(a-c)/(a-2*b+c),t=(i+d)*dt,p=tip2(t);out.push({p,r:Math.hypot(p[0],p[1])});}}
+  return out;})();
+const RADII=[...new Set(PK.map(k=>k.r.toFixed(3)))].map(Number).sort((a,b)=>b-a); // outer, middle, inner
+PK.forEach(k=>k.shell=RADII.findIndex(r=>Math.abs(r-k.r)<2e-3));
+const COUNT=RADII.map((_,i)=>PK.filter(k=>k.shell===i).length);
+['k0','k1','k2'].forEach((id,i)=>{document.getElementById(id).textContent+=' ('+COUNT[i]+' a round, at '+RADII[i].toFixed(3)+')';});
+const CURVE=[];for(let i=0;i<=900;i++)CURVE.push(tip2(i/900*2*Math.PI));
+// ---------- the ring, turned every way and in its own plane ----------
+function ring(j){const a=j*0.52,b=j*0.7;return{u:[Math.cos(b),0,-Math.sin(b)],v:[Math.cos(a)*Math.sin(b),Math.sin(a),Math.cos(a)*Math.cos(b)]};}
+function spun(tt){const R0=ring(0.45*tt),q=0.8*tt,cq=Math.cos(q),sq=Math.sin(q);
+  return{u:R0.u.map((x,i)=>cq*x+sq*R0.v[i]),v:R0.v.map((x,i)=>-sq*R0.u[i]+cq*x)};}
+function to3(p,R){return[p[0]*R.u[0]+p[1]*R.v[0],p[0]*R.u[1]+p[1]*R.v[1],p[0]*R.u[2]+p[1]*R.v[2]];}
+// ---------- painted trails, one list per bubble ----------
+const MAX=[16000,22000,9000];let TR=[[],[],[]],painted=0;
+const HUE=[[4,34],[185,250],[300,340]]; // each bubble drifts through its own band of colour
+function paintTo(tt){for(;painted<tt;painted+=1/60){const R=spun(painted);
+  PK.forEach(k=>{const q=to3(k.p,R);TR[k.shell].push(q[0],q[1],q[2],painted);});}
+  TR.forEach((a,i)=>{if(a.length>MAX[i]*4)a.splice(0,a.length-MAX[i]*4);});}
+// ---------- view ----------
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let W=0,H=0,sc=1,yaw=0.6,pitch=0.35,gy=0.6,gp=0.35,T=0,lastNow=0,hold=false,showWhip=true;
+function size(){const d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);sc=Math.min(W,H*0.78)/2/2.05;}
+addEventListener('resize',size);
+function P(p){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const x=p[0]*cy+p[2]*sy,z0=-p[0]*sy+p[2]*cy,y=p[1]*cp-z0*sp,z=p[1]*sp+z0*cp,f=4.5/(4.5-z);
+  return[W/2+sc*x*f,H*0.47-sc*y*f,z,f];}
+function glow(x,y,r,col,a){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');
+  g.globalAlpha=a;g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function draw(){
+  const now=performance.now()/1000,dt=lastNow?Math.min(0.5,now-lastNow):1/60;lastNow=now;
+  if(!hold){T+=dt;const k=1-Math.pow(0.95,dt*60);yaw+=(gy-yaw)*k;pitch+=(gp-pitch)*k;gy+=0.09*dt;paintTo(T);}
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);
+  g.globalCompositeOperation='lighter';
+  // the three bubbles' faint skins
+  RADII.forEach((r,i)=>{const O=P([0,0,0]);glow(O[0],O[1],r*sc*1.08,'hsla('+HUE[i][0]+',90%,55%,0.10)',1);});
+  // the trails
+  for(let s=0;s<3;s++){const a=TR[s],h0=HUE[s][0],h1=HUE[s][1];let last=-1;
+    for(let i=0;i<a.length;i+=4){const q=P([a[i],a[i+1],a[i+2]]),age=T-a[i+3];
+      const hb=Math.floor((Math.sin(a[i+3]*0.21+s*2)*0.5+0.5)*12);
+      if(hb!==last){g.fillStyle='hsl('+(h0+(h1-h0)*hb/12)+',95%,'+(s===1?60:58)+'%)';last=hb;}
+      const fresh=Math.max(0,1-age/2);g.globalAlpha=(0.10+0.22*(q[2]+2)/4)+0.6*fresh;
+      const z=(s===2?1.6:1.3)*q[3]+2.2*fresh;g.fillRect(q[0]-z/2,q[1]-z/2,z,z);}}
+  // the ring and the whip itself
+  const R=spun(T);
+  if(showWhip){g.globalAlpha=0.22;g.strokeStyle='#e8e0ff';g.lineWidth=1;g.beginPath();
+    CURVE.forEach((p,i)=>{const q=P(to3(p,R));i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);});g.stroke();
+    let p=[0,0,0];const t=T*0.9;
+    for(let k=0;k<3;k++){const e2=[S[k]*Math.cos(Wd[k]*t),S[k]*Math.sin(Wd[k]*t)],d=to3(e2,R),e=[p[0]+d[0],p[1]+d[1],p[2]+d[2]];
+      const A=P(p),B=P(e);g.globalAlpha=0.75;g.strokeStyle='#fff6e0';g.lineWidth=2.2-k*0.6;g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke();p=e;}
+    const E=P(p);glow(E[0],E[1],10,'rgba(255,240,210,0.9)',0.8);}
+  // the sparks where the ring cracks right now
+  PK.forEach(k=>{const q=P(to3(k.p,R));const col=k.shell===0?'rgba(255,140,70,1)':k.shell===1?'rgba(90,210,255,1)':'rgba(255,110,220,1)';
+    glow(q[0],q[1],(k.shell===0?16:k.shell===1?10:8)*q[3],col,0.9);});
+  // the still point, breathing
+  const O=P([0,0,0]),br=0.5+0.5*Math.sin(T*1.3);
+  glow(O[0],O[1],22+10*br,'rgba(255,255,255,0.95)',0.55+0.3*br);glow(O[0],O[1],5,'rgba(255,255,255,1)',1);
+  g.globalCompositeOperation='source-over';g.globalAlpha=0.75;g.fillStyle='#d8d2c4';g.font='italic 13px Georgia,serif';
+  const lx=O[0]+RADII[2]*sc*O[3]+26,ly=O[1]-RADII[2]*sc*O[3]-18; // clear of the inner ball
+  g.strokeStyle='#d8d2c4';g.lineWidth=0.8;g.globalAlpha=0.5;g.beginPath();g.moveTo(O[0]+4,O[1]-4);g.lineTo(lx-3,ly+4);g.stroke();
+  g.globalAlpha=0.6;g.fillStyle='#000';g.fillRect(lx-2,ly-12,g.measureText('the still point').width+4,16);
+  g.globalAlpha=0.85;g.fillStyle='#d8d2c4';g.fillText('the still point',lx,ly);g.globalAlpha=1;
+  requestAnimationFrame(draw);
+}
+// ---------- controls ----------
+const hb=document.getElementById('hold');hb.onclick=()=>{hold=!hold;hb.setAttribute('aria-pressed',hold);};
+document.getElementById('fill').onclick=()=>{T=Math.max(T,painted+40);paintTo(T);};
+document.getElementById('clear').onclick=()=>{TR=[[],[],[]];painted=T;};
+const wb=document.getElementById('whip');wb.onclick=()=>{showWhip=!showWhip;wb.setAttribute('aria-pressed',showWhip);};
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];
+  gy+=dx*0.01;gp=Math.max(-1.55,Math.min(1.55,gp+dy*0.01));yaw=gy;pitch=gp;});
+cv.addEventListener('pointerup',()=>{drag=null;});
+size();T=10;paintTo(T); // start with ten seconds already painted, so the page never opens empty
+requestAnimationFrame(draw);
+</script>
+</body></html>

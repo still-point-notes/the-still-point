@@ -1,0 +1,9 @@
+speed peaks: 12 highest ones: 3 at turns [0.      0.33334 0.66666] speed [7. 7. 7.] distance [1.75 1.75 1.75]
+stretch peaks: 15 full ones: 3 at turns [0.      0.33334 0.66666] distance [1.75 1.75 1.75]
+lesser speed peaks (speed, distance): [(6.346, 1.411), (5.0, 0.25), (6.346, 1.411), (6.346, 1.411), (5.0, 0.25), (6.346, 1.411), (6.346, 1.411), (5.0, 0.25), (6.346, 1.411)]
+all cracks distance from 0: min 1.749999997533 max 1.750000000000
+four rings : worst miss of middle 2.18e-04, radius from 1.7499893155 to 1.7500127750, worst-conditioned 2.0e+05
+three and one : worst miss of middle 2.84e-05, radius from 1.7499999984 to 1.7499999986, worst-conditioned 5.5e+04
+cracks read with error 0.001, miss of middle (median, 95%, worst): four rings 0.0033 0.0340 20.489
+                                                      three and one 0.0023 0.0217 9.236
+four points on one ring: rank of the fit 2 (3 needed to fix a ball)

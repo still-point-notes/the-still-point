@@ -1,5 +1,7 @@
 # A second seat's separate builds
 
+**Explained since.** The small lean of about 0.0007 that the averaged whips keep in this folder was made by how they were thrown: every whip began with its arms along one line. Started at their own angles, or run longer, they lose it. See `21-the-lean`.
+
 These files are one seat's own programs and results, built apart from the other seat's folders so that the two could be compared. Corrections and things taken back are left in.
 
 Two notes on honesty of record:
