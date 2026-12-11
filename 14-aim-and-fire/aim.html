@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Aim and Fire</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;background:#efe6d0;color:#1c1712;font-family:Georgia,serif}
+.wrap{max-width:1100px;margin:1rem auto;border:1px solid #1c1712;padding:1rem 1.4rem;box-sizing:border-box}
+h1{font-weight:400;text-align:center;margin:.2rem 0}.sub{text-align:center;font-style:italic;margin-bottom:.6rem}
+.main{display:flex;gap:1.2rem;flex-wrap:wrap}
+canvas{flex:none;width:560px;max-width:100%;aspect-ratio:1;border:1px solid #1c1712;background:#f5eedc;cursor:crosshair;touch-action:none}
+.side{flex:1;min-width:260px;line-height:1.45}
+button{background:#efe6d0;color:#1c1712;border:1px solid #1c1712;border-radius:3px;padding:.35rem .8rem;font:inherit;cursor:pointer;margin:.15rem .2rem .15rem 0}
+button[aria-pressed="true"]{background:#1c1712;color:#efe6d0}
+button:focus-visible{outline:2px solid #8a4b1c;outline-offset:2px}
+.read{font-family:Consolas,monospace;font-size:.85rem;border-top:1px solid #1c1712;border-bottom:1px solid #1c1712;padding:.4rem 0;margin:.6rem 0;white-space:pre-wrap}
+ol{padding-left:1.2rem}
+</style></head><body><div class="wrap">
+<h1>Aim and Fire</h1><div class="sub">The whip finds the centre; the gun fires through it</div>
+<div class="main">
+<canvas id="c" aria-label="Click anywhere to set a target. The whip at the centre cracks three times, a third of a turn apart; the circle through the cracks finds the centre; then a straight shot is fired from the centre through the target."></canvas>
+<div class="side">
+<div><button id="m2" aria-pressed="true">Flat: three cracks</button><button id="m3" aria-pressed="false">Sphere: four cracks</button></div>
+<div><button id="again">Throw again</button><button id="hold" aria-pressed="false">Hold</button></div>
+<ol id="steps"></ol>
+<div class="read" id="read" aria-live="polite"></div>
+<p style="font-size:.85rem">What this is: geometry and the whip from the lab, computed on the page. Flat mode is the real whip (three arcs at speeds 1 : 4 : 16, balanced bolas). Sphere mode is the next step drawn as geometry: four cracks at the corners of a pyramid on a sphere, which is what it takes to pin a centre in three dimensions; a whip that makes those four cracks has not been built yet.</p>
+</div></div></div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');let W=0;
+function fit(){const r=devicePixelRatio||1;W=cv.clientWidth;cv.width=W*r;cv.height=W*r;g.setTransform(r,0,0,r,0,0);}addEventListener('resize',fit);fit();
+const INK='#1c1712',RUST='#8a4b1c',BLUE='#2f4a6b',PAPER='#f5eedc';
+let mode=2,held=false,t=0,last=0,target=[0.62,-0.45],phase=0,rot=0,tilt=0.5;
+const ST2=['The whip turns from the still point: three arms, each four times as fast as the last.','It cracks three times, a third of a turn apart (marked ✶).','The circle through the three cracks: its centre is found.','The gun: the whip turns so its next crack faces the target, and fires straight through it.'];
+const ST3=['Four cracks on a sphere, at the corners of a pyramid.','The one sphere through all four: its centre is found.','The gun fires from the centre through the target in three dimensions.'];
+const S=[1,.5,.25],FAR=S.map(s=>s*32/33),SUM=FAR.reduce((a,b)=>a+b),Wv=[1,4,16];
+function tip(u){let x=0,y=0,p=[[0,0]];for(let k=0;k<3;k++){x+=FAR[k]*Math.cos(Wv[k]*u+phase*Wv[k]);y+=FAR[k]*Math.sin(Wv[k]*u+phase*Wv[k]);p.push([x,y]);}return p;}
+function circ(a,b,c){const d=2*(a[0]*(b[1]-c[1])+b[0]*(c[1]-a[1])+c[0]*(a[1]-b[1]));const A=a[0]**2+a[1]**2,B=b[0]**2+b[1]**2,C=c[0]**2+c[1]**2;return [(A*(b[1]-c[1])+B*(c[1]-a[1])+C*(a[1]-b[1]))/d,(A*(c[0]-b[0])+B*(a[0]-c[0])+C*(b[0]-a[0]))/d];}
+const K=()=>mode===2?W*0.44/SUM:W*0.36,X=v=>W/2+v*K(),Y=v=>W/2+v*K();
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function star(x,y,c){g.strokeStyle=c;g.lineWidth=1.4;for(let a=0;a<6;a++){const an=a*Math.PI/3;g.beginPath();g.moveTo(x+4*Math.cos(an),y+4*Math.sin(an));g.lineTo(x+10*Math.cos(an),y+10*Math.sin(an));g.stroke();}}
+function setSteps(arr,k){document.getElementById('steps').innerHTML=arr.map((s,i)=>'<li style="opacity:'+(i<=k?1:.35)+'">'+s+'</li>').join('');}
+function throwAgain(){t=0;phase=Math.random()*2*Math.PI;rot=Math.random()*6.28;tilt=0.3+Math.random()*0.6;}
+function draw2(){g.fillStyle=PAPER;g.fillRect(0,0,W,W);
+  g.strokeStyle=INK;g.lineWidth=.6;g.setLineDash([3,4]);g.beginPath();g.arc(X(0),Y(0),SUM*K(),0,7);g.stroke();g.setLineDash([]);
+  const crackT=[0,1,2].map(j=>j*2*Math.PI/3),cr=crackT.map(u=>tip(u)[3]);
+  const span=Math.min(t*1.4,2*Math.PI);
+  g.strokeStyle='rgba(28,23,18,.45)';g.lineWidth=.8;g.beginPath();for(let i=0;i<=600;i++){const p=tip(i/600*span)[3];i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]));}g.stroke();
+  const arm=tip(span);g.strokeStyle=INK;g.lineWidth=1.6;g.beginPath();arm.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.stroke();arm.slice(1).forEach((p,i)=>dot(X(p[0]),Y(p[1]),[5,3.5,2.5][i],i===2?RUST:INK));
+  let k=0;const seen=cr.filter((p,j)=>span>=crackT[j]-1e-9);seen.forEach(p=>star(X(p[0]),Y(p[1]),RUST));if(seen.length)k=1;
+  dot(X(target[0]),Y(target[1]),3,BLUE);g.strokeStyle=BLUE;g.lineWidth=1;g.beginPath();g.arc(X(target[0]),Y(target[1]),9,0,7);g.stroke();
+  let found=null,err='';
+  if(span>=2*Math.PI-1e-9){found=circ(...cr);k=2;g.strokeStyle=RUST;g.setLineDash([4,3]);g.beginPath();cr.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.closePath();g.stroke();g.setLineDash([]);dot(X(found[0]),Y(found[1]),4,RUST);
+    const fire=Math.max(0,Math.min(1,(t-5.2)/1.2));
+    if(t>4.6){k=3;const ang=Math.atan2(target[1]-found[1],target[0]-found[0]),ex=found[0]+Math.cos(ang)*SUM,ey=found[1]+Math.sin(ang)*SUM;
+      star(X(ex),Y(ey),BLUE);const far=Math.hypot(target[0]-ex,target[1]-ey)+0.3,L=fire*far;
+      g.strokeStyle=BLUE;g.lineWidth=2;g.beginPath();g.moveTo(X(found[0]),Y(found[1]));g.lineTo(X(ex+Math.cos(ang)*L),Y(ey+Math.sin(ang)*L));g.stroke();
+      const dl=Math.abs((target[0]-found[0])*Math.sin(ang)-(target[1]-found[1])*Math.cos(ang));err='\naim: the shot passes the target by '+dl.toExponential(1);}
+    err='centre found at ('+found[0].toExponential(1)+', '+found[1].toExponential(1)+')\nmiss from the true centre: '+Math.hypot(...found).toExponential(1)+' of reach'+err;}
+  setSteps(ST2,k);document.getElementById('read').textContent=err||'cracking…';}
+function proj(p){const c=Math.cos(rot),s=Math.sin(rot);let x=c*p[0]+s*p[2],z=-s*p[0]+c*p[2],y=p[1];const ct=Math.cos(tilt),st=Math.sin(tilt);const y2=ct*y-st*z,z2=st*y+ct*z;return [x,y2,z2];}
+function draw3(){g.fillStyle=PAPER;g.fillRect(0,0,W,W);if(!held)rot+=0.004;
+  const Rr=0.8,v=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p=>p.map(q=>q*Rr/Math.sqrt(3)));
+  for(let lat=-60;lat<=60;lat+=30){g.strokeStyle='rgba(28,23,18,.18)';g.lineWidth=.6;g.beginPath();for(let i=0;i<=72;i++){const a=i/72*2*Math.PI,r=Rr*Math.cos(lat*Math.PI/180),p=proj([r*Math.cos(a),Rr*Math.sin(lat*Math.PI/180),r*Math.sin(a)]);i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]));}g.stroke();}
+  g.strokeStyle=INK;g.lineWidth=.8;g.beginPath();g.arc(X(0),Y(0),Rr*K(),0,7);g.stroke();
+  const n=Math.min(4,Math.floor(t/0.8)+1);let k=0;
+  g.strokeStyle=RUST;g.setLineDash([4,3]);g.lineWidth=.9;
+  if(n>=4)for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const a=proj(v[i]),b=proj(v[j]);g.beginPath();g.moveTo(X(a[0]),Y(a[1]));g.lineTo(X(b[0]),Y(b[1]));g.stroke();}
+  g.setLineDash([]);v.slice(0,n).forEach(p=>{const q=proj(p);star(X(q[0]),Y(q[1]),RUST);});
+  // solve for the sphere through the four
+  let txt='cracking…';
+  if(n>=4){k=1;const M=[],bb=[];for(let i=1;i<4;i++){M.push([0,1,2].map(d=>2*(v[i][d]-v[0][d])));bb.push(v[i].reduce((s,x)=>s+x*x,0)-v[0].reduce((s,x)=>s+x*x,0));}
+    const det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+    const D=det(M),cen=[0,1,2].map(c=>det(M.map((r,i)=>r.map((x,j)=>j===c?bb[i]:x)))/D);
+    const cp=proj(cen);dot(X(cp[0]),Y(cp[1]),4.5,RUST);txt='centre found at ('+cen.map(x=>x.toExponential(1)).join(', ')+')\nmiss from the true centre: '+Math.hypot(...cen).toExponential(1);
+    if(t>4){k=2;const T3=[target[0],target[1],0.5],tp=proj(T3),f=Math.min(1,(t-4)/1.2);dot(X(tp[0]),Y(tp[1]),3.5,BLUE);
+      g.strokeStyle=BLUE;g.lineWidth=2;g.beginPath();g.moveTo(X(cp[0]),Y(cp[1]));g.lineTo(X(cp[0]+(tp[0]-cp[0])*1.3*f),Y(cp[1]+(tp[1]-cp[1])*1.3*f));g.stroke();txt+='\nfiring through the target in three dimensions';}}
+  setSteps(ST3,k);document.getElementById('read').textContent=txt;}
+function frame(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;if(!held)t+=dt;(mode===2?draw2:draw3)();requestAnimationFrame(frame);}
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();target=[(e.clientX-r.left-W/2)/K(),(e.clientY-r.top-W/2)/K()];t=mode===2?4.6:4;});
+document.getElementById('again').onclick=throwAgain;
+const hb=document.getElementById('hold');hb.onclick=()=>{held=!held;hb.setAttribute('aria-pressed',String(held));};
+const b2=document.getElementById('m2'),b3=document.getElementById('m3');
+b2.onclick=()=>{mode=2;b2.setAttribute('aria-pressed','true');b3.setAttribute('aria-pressed','false');t=0;};
+b3.onclick=()=>{mode=3;b3.setAttribute('aria-pressed','true');b2.setAttribute('aria-pressed','false');t=0;};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){t=7;held=true;hb.setAttribute('aria-pressed','true');}
+requestAnimationFrame(frame);
+</script></body></html>

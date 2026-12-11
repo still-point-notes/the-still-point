@@ -1,0 +1,23 @@
+against s= 2 count  3: crack spots  3, 120.0 deg apart; centre from first three: off 0 by 9.6e-17
+against s= 3 count  4: crack spots  4, 90.0 deg apart; centre from first three: off 0 by 0.0e+00
+against s= 4 count  5: crack spots  5, 72.0 deg apart; centre from first three: off 0 by 1.7e-16
+against s= 5 count  6: crack spots  6, 60.0 deg apart; centre from first three: off 0 by 0.0e+00
+against s= 6 count  7: crack spots  7, 51.4 deg apart; centre from first three: off 0 by 9.4e-17
+against s= 7 count  8: crack spots  8, 45.0 deg apart; centre from first three: off 0 by 2.7e-16
+against s= 8 count  9: crack spots  9, 40.0 deg apart; centre from first three: off 0 by 1.1e-15
+against s= 9 count 10: crack spots 10, 36.0 deg apart; centre from first three: off 0 by 6.2e-16
+against s=10 count 11: crack spots 11, 32.7 deg apart; centre from first three: off 0 by 3.2e-16
+against s=11 count 12: crack spots 12, 30.0 deg apart; centre from first three: off 0 by 8.3e-16
+against s=12 count 13: crack spots 13, 27.7 deg apart; centre from first three: off 0 by 5.2e-16
+same    s= 2 count  1: crack spots  1, - apart; centre from first three: one spot only, a pointer
+same    s= 3 count  2: crack spots  2, 180.0 deg apart; centre from first three: two spots, a line
+same    s= 4 count  3: crack spots  3, 120.0 deg apart; centre from first three: off 0 by 4.3e-17
+same    s= 5 count  4: crack spots  4, 90.0 deg apart; centre from first three: off 0 by 0.0e+00
+same    s= 6 count  5: crack spots  5, 72.0 deg apart; centre from first three: off 0 by 0.0e+00
+same    s= 7 count  6: crack spots  6, 60.0 deg apart; centre from first three: off 0 by 2.6e-16
+same    s= 8 count  7: crack spots  7, 51.4 deg apart; centre from first three: off 0 by 1.3e-15
+same    s= 9 count  8: crack spots  8, 45.0 deg apart; centre from first three: off 0 by 3.8e-16
+same    s=10 count  9: crack spots  9, 40.0 deg apart; centre from first three: off 0 by 2.1e-15
+same    s=11 count 10: crack spots 10, 36.0 deg apart; centre from first three: off 0 by 2.5e-15
+same    s=12 count 11: crack spots 11, 32.7 deg apart; centre from first three: off 0 by 0.0e+00
+weighted middle of the 8 balls, largest drift from 0 over all: 1.3563160884510332e-16

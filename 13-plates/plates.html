@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Pendulum, One Degree at a Time</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;background:#efe6d0;color:#1c1712;font-family:Georgia,'Times New Roman',serif}
+.plate{max-width:1100px;margin:1rem auto;border:1px solid #1c1712;padding:1.2rem 1.6rem 1.4rem;box-sizing:border-box}
+header{text-align:center}
+.sc{font-variant:small-caps;letter-spacing:3px;font-size:1rem}
+h1{font-weight:400;font-size:2.2rem;margin:.2rem 0}
+.sub{font-style:italic}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0 .6rem}
+figure{margin:0;text-align:center}
+canvas{width:100%;aspect-ratio:1;border:1px solid #1c1712;background:#f5eedc;display:block}
+figcaption{font-variant:small-caps;letter-spacing:2px;margin-top:.35rem;font-size:.95rem}
+.cap{font-size:.95rem;line-height:1.45;margin-top:.3rem;min-height:4.3em;text-align:left}
+.eq{text-align:center;font-style:italic;font-size:1.1rem;margin:.6rem 0;border-top:1px solid #1c1712;border-bottom:1px solid #1c1712;padding:.45rem}
+nav{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+button{background:#efe6d0;color:#1c1712;border:1px solid #1c1712;border-radius:3px;padding:.35rem .9rem;font:inherit;cursor:pointer}
+button[aria-pressed="true"],button[aria-current="step"]{background:#1c1712;color:#efe6d0}
+button:focus-visible{outline:2px solid #8a4b1c;outline-offset:2px}
+#dots{display:flex;gap:.3rem}
+@media (max-width:760px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<div class="plate">
+<header><div class="sc" id="pl">Plate 0</div><h1 id="title">The Still Point</h1><div class="sub">The Pendulum, One Degree at a Time</div></header>
+<div class="row">
+<figure><canvas id="c0" aria-label="The pendulum or whip"></canvas><figcaption>The Pendulum</figcaption><div class="cap" id="t0"></div></figure>
+<figure><canvas id="c1" aria-label="The water drop, the large scale"></canvas><figcaption>Macro: the Drop</figcaption><div class="cap" id="t1"></div></figure>
+<figure><canvas id="c2" aria-label="The brain, the small scale"></canvas><figcaption>Micro: the Brain</figcaption><div class="cap" id="t2"></div></figure>
+</div>
+<div class="eq" id="eq"></div>
+<p id="bh" style="font-size:.85rem;margin:.2rem 0;text-align:center"></p>
+<nav aria-label="Plates">
+<button id="prev">◀ Back a degree</button>
+<div id="dots"></div>
+<button id="next">Forward a degree ▶</button>
+<button id="hold" aria-pressed="false">Hold</button>
+</nav>
+<p class="sub" style="text-align:center;font-size:.85rem;margin:.8rem 0 0">Drawn for this project. What is checked here is the shape: pairs, a ring, a turn, three cracks and a still middle. What is not yet known is why it lands on the number it does. The brain lines are a likeness only; nothing here was tested on a brain. Keys: ← → to step, space to hold.</p>
+</div>
+<script>
+const INK='#1c1712',RUST='#8a4b1c',BLUE='#2f4a6b',PAPER='#f5eedc';
+const P=[
+ {t:'The Still Point',eq:'centre = 0, the uncounted one; at the middle of every pair sits e = 2.718…',
+  c:["Before anything moves, the weight hangs straight down over the centre, and every swing to come is measured from here.", "The water lies flat, and the place where the drop will land is no different yet from any other.", "The quiet before a thought."],b:"the starting picture: everything begins from zero, the centre."},
+ {t:'First Degree: Polarity',eq:'heavy × near = light × far  (two magnitudes, 32 : 1, balanced across the axis)',
+  c:["Pulled aside and let go, it swings to one end and then the other, and now there are two sides where there was one point.", "The drop goes in, and the water answers by going down in the middle and up all round.", "One stir, answered from the other side."],b:"checked: every number above the middle has one partner below it, and the two are tied (the pair, a and b). The two ways of turning do two jobs, checked in both whips: turning against gives the better aim, turning the same way gives the full crack."},
+ {t:'Second Degree: the Outer Ring',eq:'a^b = b^a :  35.75 ↔ 1.118, meeting at e⁴',
+  c:["The swing carries out to the ring, where the large partner sits far out and the small one stays close in.", "A crown of water lifts round the hollow and spreads outward as a ring.", "The stir spreads from the middle toward the surface."],b:"checked: the pairs make a ring round the middle, and the far partner is a knife edge while the near one is a floor things settle on. Which pair is ours is not settled."},
+ {t:'Third Degree: the Crack',eq:'speeds 1 : 4 : 16, all the same way → three full-strength cracks a third of a turn apart → the circle through them finds the centre',
+  c:["Three arms, each swinging four times as fast as the last, crack three times in a turn, a third of the way round each time, at full strength.", "The middle shoots up like a tower, and its top breaks off and falls back.", "The moment it clicks."],b:"checked in two whips built separately: at speeds 1, 4, 16 turning the same way, three cracks a third of a turn apart mark out the centre exactly, at full strength. (Speeds 1, 2, 4 turning against each other find the centre just as exactly, with a softer crack.) The tower is the starting picture."},
+ {t:'The Ghosts',eq:'material: r^r^r… falls to b  ·  ghost: the same step backwards lands on a',
+  c:["Behind each side stands a turn you cannot see by size alone; one barely moves while the other sweeps half a circle, and run backwards the whole swing is drawn home to the far point it could not hold going forwards.", "Under the surface the same shape hangs upside down, and what fell is gathered back.", "What stays after the thought has passed."],b:"checked: the two sides match in size and differ by a turn (half a turn for each 1 in the gap between the partners), and the backward run lands on the far partner from almost any start. Calling these \"ghosts\" is the starting picture's word laid on them by the seats; whether that is what was meant has not been said."},
+ {t:'Hold',eq:'feed back: the end of one swing is the push of the next',
+  c:["With every weight balanced across its own axis, the middle does not move at all, however hard the ends are thrown.", "The water is flat again, and all of it is holding the place where the drop went in.", "Attention resting where it began."],b:"checked in two whips: balanced as bolas, the centre stays on zero. The starting picture asked for exactly this: each weight balanced across its own axis."}
+];
+let step=0,held=false,T=0,last=0;
+const cv=[0,1,2].map(i=>document.getElementById('c'+i)),g=cv.map(c=>c.getContext('2d'));
+function fit(){cv.forEach(c=>{const r=devicePixelRatio||1,w=c.clientWidth;c.width=w*r;c.height=w*r;});}addEventListener('resize',fit);fit();
+const dots=document.getElementById('dots');
+P.forEach((p,i)=>{const b=document.createElement('button');b.textContent=i;b.setAttribute('aria-label','Plate '+i+': '+p.t);b.onclick=()=>go(i);dots.appendChild(b);});
+function go(i){step=Math.max(0,Math.min(P.length-1,i));T=0;const p=P[step];
+  document.getElementById('pl').textContent='Plate '+['0','I','II','III','IV','V'][step];document.getElementById('title').textContent=p.t;document.getElementById('eq').textContent=p.eq;
+  p.c.forEach((s,k)=>document.getElementById('t'+k).textContent=s);document.getElementById('bh').textContent='Behind it: '+p.b;if(step===3){const l2=document.createElement('a');l2.href='plate-3b.html';l2.textContent=' The whip finds the centre, both whips and the two-whip gun (plate III b).';document.getElementById('bh').appendChild(l2);}
+    [...dots.children].forEach((b,k)=>{if(k===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});}
+document.getElementById('prev').onclick=()=>go(step-1);document.getElementById('next').onclick=()=>go(step+1);
+const hb=document.getElementById('hold');hb.onclick=()=>{held=!held;hb.setAttribute('aria-pressed',String(held));};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1);if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();hb.click();}});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){held=true;hb.setAttribute('aria-pressed','true');T=2.2;}
+function setup(k){const c=cv[k],x=g[k],W=c.width;x.setTransform(1,0,0,1,0,0);x.fillStyle=PAPER;x.fillRect(0,0,W,W);x.setTransform(W/200,0,0,W/200,W/2,W/2);x.lineCap='round';x.lineJoin='round';return x;}
+function dot(x,X,Y,r,c){x.fillStyle=c;x.beginPath();x.arc(X,Y,r,0,7);x.fill();}
+function ring(x,r,c,w,dash){x.strokeStyle=c;x.lineWidth=w||.8;x.setLineDash(dash||[]);x.beginPath();x.arc(0,0,r,0,7);x.stroke();x.setLineDash([]);}
+// ---------- the pendulum / whip ----------
+const MU=32,S=[1,.5,.25],FAR=S.map(s=>s*MU/(1+MU)*42),NEAR=S.map(s=>s/(1+MU)*42*6);
+const W3=[1,4,16];
+// the three cracks: the moments in one turn when the tip is fastest
+const CT=[],CR=[];(()=>{const N=6000,sp=[];for(let i=0;i<N;i++){const t=i/N*2*Math.PI;let vx=0,vy=0;for(let k=0;k<3;k++){vx+=-FAR[k]*W3[k]*Math.sin(W3[k]*t);vy+=FAR[k]*W3[k]*Math.cos(W3[k]*t);}sp.push(Math.hypot(vx,vy));}
+  const pk=[];for(let i=0;i<N;i++){if(sp[i]>sp[(i+N-1)%N]&&sp[i]>=sp[(i+1)%N])pk.push(i);}pk.sort((a,b)=>sp[b]-sp[a]);const t0=(pk[0]/N*2*Math.PI)%(2*Math.PI/3);[0,1,2].forEach(j=>{const t=t0+j*2*Math.PI/3;CT.push(t);CR.push(tip(t,W3));});})();
+function tip(t,w){let X=0,Y=0;for(let k=0;k<3;k++){X+=FAR[k]*Math.cos(w[k]*t);Y+=FAR[k]*Math.sin(w[k]*t);}return [X,Y];}
+function pend(t){const x=setup(0);ring(x,74,INK,.6,[2,3]);
+  if(step===0){x.strokeStyle=INK;x.lineWidth=.8;x.beginPath();x.moveTo(0,-90);x.lineTo(0,0);x.stroke();dot(x,0,0,3,INK);return;}
+  if(step===1){const th=0.9*Math.sin(t*1.6);const fx=Math.cos(th),fy=Math.sin(th);
+    x.strokeStyle=INK;x.lineWidth=1;x.beginPath();x.moveTo(-fx*14,-fy*14);x.lineTo(fx*70,fy*70);x.stroke();
+    dot(x,-fx*14,-fy*14,7,INK);dot(x,fx*70,fy*70,3,RUST);dot(x,0,0,1.8,PAPER);
+    x.fillStyle=INK;x.font='7px Georgia';x.fillText('heavy, near',-fx*14-20,-fy*14-10);x.fillText('light, far',fx*70+4,fy*70-6);return;}
+  if(step===2){x.strokeStyle=INK;x.lineWidth=.5;x.beginPath();const n=Math.min(1,t/6)*1600;
+    for(let i=0;i<=n;i++){const u=i/40,d=Math.exp(-u*.02);const X=70*Math.sin(u)*(0.4+0.6*Math.min(1,u/12)),Y=70*Math.sin(1.5*u+.4)*(0.4+0.6*Math.min(1,u/12));i?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();
+    ring(x,74,RUST,1.2);dot(x,74*Math.cos(-1.2),74*Math.sin(-1.2),3,RUST);dot(x,74*Math.cos(1.94),74*Math.sin(1.94),3,BLUE);
+    x.fillStyle=INK;x.font='7px Georgia';x.fillText('a 35.75',74*Math.cos(-1.2)+5,74*Math.sin(-1.2));x.fillText('b 1.118',74*Math.cos(1.94)-28,74*Math.sin(1.94)+10);dot(x,0,0,2,INK);return;}
+  const w=W3;
+  if(step>=3){x.strokeStyle='rgba(28,23,18,.55)';x.lineWidth=.45;x.beginPath();const span=step===3?Math.min(t*1.2,2*Math.PI):2*Math.PI;
+    for(let i=0;i<=900;i++){const u=i/900*span,[X,Y]=tip(u,w);i?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();
+    const cur=step===3?Math.min(t*1.2,2*Math.PI):t*0.6;
+    // the arms
+    let X=0,Y=0;x.strokeStyle=INK;x.lineWidth=.9;x.beginPath();x.moveTo(0,0);for(let k=0;k<3;k++){X+=FAR[k]*Math.cos(w[k]*cur);Y+=FAR[k]*Math.sin(w[k]*cur);x.lineTo(X,Y);}x.stroke();dot(x,X,Y,2.4,RUST);
+    const R=FAR[0]+FAR[1]+FAR[2],cr=CR;
+    const shown=step===3?cr.filter((p,j)=>cur>=CT[j]):cr;
+    shown.forEach(p=>{x.strokeStyle=RUST;x.lineWidth=1;for(let a=0;a<6;a++){const an=a*Math.PI/3;x.beginPath();x.moveTo(p[0]+3*Math.cos(an),p[1]+3*Math.sin(an));x.lineTo(p[0]+7*Math.cos(an),p[1]+7*Math.sin(an));x.stroke();}});
+    if(shown.length===3){x.strokeStyle=RUST;x.lineWidth=.6;x.setLineDash([2,2]);x.beginPath();cr.forEach((p,j)=>j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.stroke();x.setLineDash([]);dot(x,0,0,3,RUST);}
+    if(step===4){x.strokeStyle='rgba(47,74,107,.5)';x.lineWidth=.45;x.setLineDash([2,2]);x.beginPath();for(let i=0;i<=900;i++){const u=i/900*2*Math.PI,[A,B]=tip(u,w);i?x.lineTo(-A,B):x.moveTo(-A,B);}x.stroke();x.setLineDash([]);
+      const k=Math.min(1,(t%4)/1.2),tx=-80,ty=-62;x.strokeStyle=BLUE;x.lineWidth=1.3;x.beginPath();x.moveTo(cr[0][0],cr[0][1]);x.lineTo(cr[0][0]+(tx-cr[0][0])*k,cr[0][1]+(ty-cr[0][1])*k);x.stroke();ring(x,0,BLUE);
+      x.strokeStyle=BLUE;x.lineWidth=.8;x.beginPath();x.arc(tx,ty,5,0,7);x.stroke();x.beginPath();x.arc(tx,ty,1.5,0,7);x.stroke();}
+    if(step===5){x.globalAlpha=.35;ring(x,74,RUST,1);x.globalAlpha=1;}
+  }}
+// ---------- the drop ----------
+function drop(t){const x=setup(1),sy=40;
+  x.fillStyle='rgba(47,74,107,.08)';x.beginPath();x.ellipse(0,sy,82,16,0,0,7);x.fill();x.strokeStyle=INK;x.lineWidth=.7;x.beginPath();x.ellipse(0,sy,82,16,0,0,7);x.stroke();
+  const ripple=(r0)=>{for(let k=0;k<3;k++){const r=((t*0.5+k/3+r0)%1);x.strokeStyle='rgba(28,23,18,'+(0.7*(1-r)).toFixed(2)+')';x.beginPath();x.ellipse(0,sy,82*r,16*r,0,0,7);x.stroke();}};
+  const d=(X,Y,r)=>{x.fillStyle=BLUE;x.beginPath();x.moveTo(X,Y-r*1.6);x.quadraticCurveTo(X+r,Y,X,Y+r);x.quadraticCurveTo(X-r,Y,X,Y-r*1.6);x.fill();};
+  if(step===0){dot(x,0,sy,1.5,INK);return;}
+  if(step===1){const u=(t%2.2)/2.2;d(0,-90+130*u*u,4);return;}
+  if(step===2){const u=Math.min(1,t/1.5),cr=Math.sin(u*Math.PI*0.5);x.fillStyle=PAPER;x.beginPath();x.ellipse(0,sy+2,16*cr,4*cr,0,0,7);x.fill();x.stroke();
+    for(let k=0;k<14;k++){const a=k/14*Math.PI*2,X=Math.cos(a)*17*cr,Y=sy+Math.sin(a)*4*cr,h=22*cr*(0.7+0.3*Math.sin(k*2.3));x.beginPath();x.moveTo(X,Y);x.lineTo(X*1.15,Y-h);x.stroke();dot(x,X*1.15,Y-h-2,1.4,BLUE);}return;}
+  if(step===3){const h=Math.min(1,t/1.2)*95;x.fillStyle=BLUE;x.beginPath();x.moveTo(-6,sy);x.quadraticCurveTo(-2,sy-h/2,-1.5,sy-h);x.lineTo(1.5,sy-h);x.quadraticCurveTo(2,sy-h/2,6,sy);x.closePath();x.fill();if(h>=95)d(0,sy-h-7,3.5);return;}
+  if(step===4){const u=(t%2)/2;d(0,sy-100+100*u*u,3.5);ripple(0);return;}
+  if(step===5){ripple(0);const u=(t%2.2)/2.2;d(0,-90+130*u*u,4);}}
+// ---------- the brain ----------
+function brain(t){const x=setup(2);
+  const half=(s,lit,alpha)=>{x.save();x.globalAlpha=alpha==null?1:alpha;x.fillStyle=lit?'rgba(138,75,28,.22)':'rgba(28,23,18,.04)';x.strokeStyle=INK;x.lineWidth=.9;x.beginPath();x.ellipse(s*28,0,26,58,0,0,7);x.fill();x.stroke();
+    x.lineWidth=.4;for(let k=-3;k<=3;k++){x.beginPath();x.moveTo(s*10,k*14);x.quadraticCurveTo(s*30,k*14+7,s*48,k*14+1);x.stroke();}x.restore();};
+  if(step===0){half(-1,false);half(1,false);dot(x,0,0,2.4,INK);return;}
+  if(step===1){const on=Math.sin(t*3)>0;half(-1,on);half(1,!on);dot(x,0,0,2,INK);return;}
+  if(step===2){half(-1,false);half(1,false);x.strokeStyle=RUST;x.lineWidth=1.4;x.beginPath();x.moveTo(-14,0);x.lineTo(14,0);x.stroke();const u=Math.sin(t*2.5);dot(x,u*14,0,3,RUST);ring(x,72,RUST,.8,[2,2]);return;}
+  if(step===3){half(-1,false);half(1,false);x.strokeStyle=INK;x.lineWidth=1;x.beginPath();x.moveTo(-5,90);x.lineTo(-3,8);x.moveTo(5,90);x.lineTo(3,8);x.stroke();const u=(t%1.6)/1.6;dot(x,0,90-82*u,2.6,RUST);
+    [0,1,2].forEach(j=>{const a=-Math.PI/2+j*2*Math.PI/3;dot(x,66*Math.cos(a),66*Math.sin(a),2.2,RUST);});return;}
+  if(step===4){half(-1,true);half(1,true);x.setLineDash([2,3]);half(-2.6,false,.5);half(2.6,false,.5);x.setLineDash([]);dot(x,0,0,2,INK);return;}
+  if(step===5){const on=Math.sin(t*3)>0;half(-1,on);half(1,!on);x.strokeStyle=RUST;x.lineWidth=1;x.beginPath();x.moveTo(-14,0);x.lineTo(14,0);x.stroke();dot(x,0,0,2,INK);}}
+function frame(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;if(!held)T+=dt;pend(T);drop(T);brain(T);requestAnimationFrame(frame);}
+go(0);requestAnimationFrame(frame);
+</script></body></html>

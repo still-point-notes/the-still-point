@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The whip, one degree at a time</title>
+<style>
+body{margin:0;background:#11131a;color:#e8e6df;font:16px/1.45 Georgia,serif}
+#wrap{max-width:980px;margin:0 auto;padding:14px;display:flex;flex-wrap:wrap;gap:16px}
+canvas{background:#0a0b10;border-radius:8px;width:100%;max-width:600px;height:auto}
+#side{flex:1;min-width:280px}
+h1{font-size:22px;margin:4px 0 8px}
+button,select{font:inherit;padding:6px 10px;margin:2px;background:#262a38;color:#e8e6df;border:1px solid #454b62;border-radius:6px}
+input[type=range]{width:100%}
+#say{background:#1a1d28;border-radius:8px;padding:10px;margin-top:10px;min-height:150px}
+.k{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+small{color:#a9a69b}
+</style></head><body><div id="wrap">
+<canvas id="c" width="600" height="600"></canvas>
+<div id="side">
+<h1>The whip, one degree at a time</h1>
+<div>Which whip:
+<select id="set">
+<option value="three">Three: speeds 1, 2, 4, each against the last</option>
+<option value="four">Four: speeds 1, 3, 9, each against the last</option>
+<option value="group">The group's vote: e/2, then 4 to 3</option>
+<option value="one">One spot: speeds 1, 2, 4, all the same way</option>
+</select></div>
+<div style="margin-top:8px">
+<button id="back">&minus; 1&deg;</button><button id="fwd">+ 1&deg;</button><button id="play">Play</button><button id="reset">Back to start</button>
+</div>
+<input id="deg" type="range" min="0" max="360" value="0" step="1">
+<div id="where"></div>
+<div id="say"></div>
+<p><span class="k" style="background:#e8e6df"></span>the centre, 0 &nbsp; <span class="k" style="background:#d9a441"></span>the handle<br>
+<span class="k" style="background:#5fb3c9"></span>first bolo &nbsp; <span class="k" style="background:#d96a8a"></span>second bolo (the tip)<br>
+<span class="k" style="background:#fff36b"></span>a crack &nbsp; <span class="k" style="background:#7be08a"></span>the centre the cracks find</p>
+<small>Each arm is 1.618 times shorter than the one before. The small dot behind each arm is its heavy ball, near; the big end is its light ball, far. They balance on their pivot. Exploration; nothing here is claimed as proved.</small>
+</div></div>
+<script>
+var SETS={three:{w:[1,-2,4],rounds:1},four:{w:[1,-3,9],rounds:1},group:{w:[1,-Math.E/2,Math.E/2*4/3],rounds:40},one:{w:[1,2,4],rounds:1}};
+var Q=1.6180339887,L=[1,1/Q,1/Q/Q],FULL=L[0]+L[1]+L[2];
+var cv=document.getElementById('c'),g=cv.getContext('2d'),S=600,C=S/2,SC=(S/2-30)/FULL;
+var deg=0,cur,path,cracks,timer=null;
+function pos(d,w){var t=d*Math.PI/180,x=0,y=0,p=[[0,0]];for(var j=0;j<3;j++){x+=L[j]*Math.cos(w[j]*t);y+=L[j]*Math.sin(w[j]*t);p.push([x,y]);}return p;}
+function build(){cur=SETS[document.getElementById('set').value];var max=360*cur.rounds;path=[];cracks=[];
+ for(var d=0;d<=max;d++){var p=pos(d,cur.w)[3];path.push([p[0],p[1],Math.hypot(p[0],p[1])]);}
+ for(d=0;d<=max;d++){var r=path[d][2],a=d>0?path[d-1][2]:-1,b=d<max?path[d+1][2]:-1;if(r>=0.97*FULL&&r>a&&r>=b)cracks.push(d);}
+ var sl=document.getElementById('deg');sl.max=max;deg=0;sl.value=0;draw();}
+function centre(a,b,c){var d=2*(a[0]*(b[1]-c[1])+b[0]*(c[1]-a[1])+c[0]*(a[1]-b[1]));if(Math.abs(d)<1e-6)return null;
+ var A=a[0]*a[0]+a[1]*a[1],B=b[0]*b[0]+b[1]*b[1],Cc=c[0]*c[0]+c[1]*c[1];
+ return [(A*(b[1]-c[1])+B*(c[1]-a[1])+Cc*(a[1]-b[1]))/d,(A*(c[0]-b[0])+B*(a[0]-c[0])+Cc*(b[0]-a[0]))/d];}
+function X(x){return C+x*SC;}function Y(y){return C-y*SC;}
+function dot(x,y,r,col){g.beginPath();g.arc(X(x),Y(y),r,0,7);g.fillStyle=col;g.fill();}
+function draw(){g.clearRect(0,0,S,S);
+ g.strokeStyle='#2c3145';g.lineWidth=1;g.beginPath();g.arc(C,C,FULL*SC,0,7);g.stroke();
+ g.strokeStyle='#6d5470';g.lineWidth=1.2;g.beginPath();for(var d=0;d<=deg;d++){var p=path[d];if(d==0)g.moveTo(X(p[0]),Y(p[1]));else g.lineTo(X(p[0]),Y(p[1]));}g.stroke();
+ var seen=[];for(var i=0;i<cracks.length;i++)if(cracks[i]<=deg)seen.push(cracks[i]);
+ var spots=[];for(i=0;i<seen.length;i++){var p=path[seen[i]],fresh=true;for(var k=0;k<spots.length;k++)if(Math.hypot(p[0]-spots[k][0],p[1]-spots[k][1])<0.02*FULL)fresh=false;if(fresh)spots.push(p);dot(p[0],p[1],6,'#fff36b');}
+ var found=null;if(spots.length>=3){var n=spots.length;found=centre(spots[n-3],spots[n-2],spots[n-1]);
+  g.strokeStyle='#7be08a';g.lineWidth=1;g.setLineDash([5,4]);g.beginPath();g.moveTo(X(spots[n-3][0]),Y(spots[n-3][1]));g.lineTo(X(spots[n-2][0]),Y(spots[n-2][1]));g.lineTo(X(spots[n-1][0]),Y(spots[n-1][1]));g.closePath();g.stroke();g.setLineDash([]);
+  if(found){g.strokeStyle='#7be08a';g.lineWidth=2;g.beginPath();g.moveTo(X(found[0])-9,Y(found[1]));g.lineTo(X(found[0])+9,Y(found[1]));g.moveTo(X(found[0]),Y(found[1])-9);g.lineTo(X(found[0]),Y(found[1])+9);g.stroke();}}
+ var P=pos(deg,cur.w),cols=['#d9a441','#5fb3c9','#d96a8a'];
+ for(var j=0;j<3;j++){g.strokeStyle=cols[j];g.lineWidth=3-j*0.6;g.beginPath();g.moveTo(X(P[j][0]),Y(P[j][1]));g.lineTo(X(P[j+1][0]),Y(P[j+1][1]));g.stroke();
+  var hx=P[j][0]-(P[j+1][0]-P[j][0])/4,hy=P[j][1]-(P[j+1][1]-P[j][1])/4;g.strokeStyle='#3a3f55';g.lineWidth=1;g.beginPath();g.moveTo(X(P[j][0]),Y(P[j][1]));g.lineTo(X(hx),Y(hy));g.stroke();dot(hx,hy,3,cols[j]);dot(P[j+1][0],P[j+1][1],7-j*1.5,cols[j]);}
+ dot(0,0,4,'#e8e6df');
+ var r=path[deg][2]/FULL,turn=Math.floor(deg/360);
+ document.getElementById('where').innerHTML='Degree <b>'+(deg%360)+'</b>'+(cur.rounds>1?' of round '+(turn+1)+' of '+cur.rounds:'')+'. The tip is at <b>'+Math.round(r*100)+'%</b> of full reach.';
+ var s='';
+ if(deg==0)s='The start. All three arms lie in one line, at full stretch. That is a crack. Press + 1&deg; and watch the three arms part.';
+ else if(cracks.indexOf(deg)>=0)s='<b>Crack.</b> The three arms have come back into line and the tip snaps out to the edge.';
+ else if(r<0.02)s='<b>Home.</b> The whip is folded flat, handle out and both bolos straight back, and the tip passes through the centre along one straight line.';
+ else if(r<0.25)s='The tip is close in to the centre.';
+ else s='The handle turns one degree. The first bolo turns faster'+(cur.w[1]<0?', the other way':'')+'. The second bolo turns faster still.';
+ s+='<br><br>Cracks so far have landed on <b>'+spots.length+'</b> spot'+(spots.length==1?'':'s')+' on the edge. ';
+ if(spots.length==1)s+='One spot is a pointer: it gives a direction and no centre.';
+ else if(spots.length==2)s+='Two spots give a line. The centre is somewhere on it.';
+ else if(spots.length>=3&&found){var m=Math.hypot(found[0],found[1])/FULL;s+=(spots.length==3?'Three spots make a triangle, and the triangle':'Three spots are enough: the last three make a triangle, the rest are to spare, and the triangle')+' gives a centre (green cross). It misses the true centre by <b>'+(m<0.0005?'nothing':(m*100).toFixed(1)+'% of full reach')+'</b>.';}
+ else if(spots.length==0)s+='';
+ document.getElementById('say').innerHTML=s;}
+function setDeg(d){var sl=document.getElementById('deg');deg=Math.max(0,Math.min(+sl.max,d));sl.value=deg;draw();}
+document.getElementById('deg').oninput=function(){deg=+this.value;draw();};
+document.getElementById('fwd').onclick=function(){setDeg(deg+1);};
+document.getElementById('back').onclick=function(){setDeg(deg-1);};
+document.getElementById('reset').onclick=function(){stop();setDeg(0);};
+document.getElementById('set').onchange=function(){stop();build();};
+function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('play').textContent='Play';}}
+document.getElementById('play').onclick=function(){if(timer){stop();return;}this.textContent='Pause';timer=setInterval(function(){if(deg>=+document.getElementById('deg').max){stop();return;}setDeg(deg+(cur.rounds>1?4:1));},30);};
+build();
+</script></body></html>

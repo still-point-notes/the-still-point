@@ -1,0 +1,26 @@
+exact 1,-2,4                 q=1.618 run   10 | strongest 0.7814 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0001 (weakest of the three used: 0.781)
+exact 1,-2,4                 q=1.618 run   50 | strongest 0.7814 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0000 (weakest of the three used: 0.781)
+exact 1,-2,4                 q=1.618 run  400 | strongest 0.7814 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0000 (weakest of the three used: 0.781)
+exact 1,-2,4                 q=1.618 run 2000 | strongest 0.7814 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0000 (weakest of the three used: 0.781)
+off 1,-1.75,3.78             q=1.618 run   10 | strongest 0.8044 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0058 (weakest of the three used: 0.787)
+off 1,-1.75,3.78             q=1.618 run   50 | strongest 0.9321 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0059 (weakest of the three used: 0.921)
+off 1,-1.75,3.78             q=1.618 run  400 | strongest 1.0000 | first 0.99 crack at 85.8 | count of 0.99 cracks   37 | miss 0.0001 (weakest of the three used: 1.000)
+off 1,-1.75,3.78             q=1.618 run 2000 | strongest 1.0000 | first 0.99 crack at 85.8 | count of 0.99 cracks  178 | miss 0.0000 (weakest of the three used: 1.000)
+exact 1,-2,4                 q=2.000 run   10 | strongest 0.7454 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0001 (weakest of the three used: 0.745)
+exact 1,-2,4                 q=2.000 run   50 | strongest 0.7454 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0000 (weakest of the three used: 0.745)
+exact 1,-2,4                 q=2.000 run  400 | strongest 0.7454 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0000 (weakest of the three used: 0.745)
+exact 1,-2,4                 q=2.000 run 2000 | strongest 0.7454 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0000 (weakest of the three used: 0.745)
+off 1,-1.75,3.78             q=2.000 run   10 | strongest 0.7751 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0067 (weakest of the three used: 0.755)
+off 1,-1.75,3.78             q=2.000 run   50 | strongest 0.9228 | first 0.99 crack at never | count of 0.99 cracks    0 | miss 0.0060 (weakest of the three used: 0.910)
+off 1,-1.75,3.78             q=2.000 run  400 | strongest 1.0000 | first 0.99 crack at 85.8 | count of 0.99 cracks   35 | miss 0.0001 (weakest of the three used: 1.000)
+off 1,-1.75,3.78             q=2.000 run 2000 | strongest 1.0000 | first 0.99 crack at 85.8 | count of 0.99 cracks  172 | miss 0.0000 (weakest of the three used: 1.000)
+neighbours, run 400, q=2
+  1, -1.76, 3.77 | strongest 1.0000 | first 0.99 at 256.2 | count  52 | miss 0.0000
+  1, -1.76, 3.78 | strongest 1.0000 | first 0.99 at 128.7 | count  26 | miss 0.0001
+  1, -1.76, 3.79 | strongest 1.0000 | first 0.99 at 85.5 | count  36 | miss 0.0000
+  1, -1.75, 3.77 | strongest 1.0000 | first 0.99 at 129.2 | count  26 | miss 0.0001
+  1, -1.75, 3.78 | strongest 1.0000 | first 0.99 at 85.8 | count  35 | miss 0.0001
+  1, -1.75, 3.79 | strongest 1.0000 | first 0.99 at 65.2 | count  36 | miss 0.0001
+  1, -1.74, 3.77 | strongest 1.0000 | first 0.99 at 86.1 | count  35 | miss 0.0000
+  1, -1.74, 3.78 | strongest 1.0000 | first 0.99 at 65.5 | count  35 | miss 0.0001
+  1, -1.74, 3.79 | strongest 1.0000 | first 0.99 at 51.7 | count  31 | miss 0.0002

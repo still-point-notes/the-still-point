@@ -1,0 +1,10 @@
+single whips: middle miss 0.00236, worst 0.01157
+  27 at a time: averaged miss middle 0.00077 worst 0.00107 | widest gap between six lots 0.00127 | repeatable: no
+  81 at a time: averaged miss middle 0.00075 worst 0.00094 | widest gap between six lots 0.00084 | repeatable: no
+ 243 at a time: averaged miss middle 0.00068 worst 0.00085 | widest gap between six lots 0.00044 | repeatable: no
+ 729 at a time: averaged miss middle 0.00065 worst 0.00070 | widest gap between six lots 0.00020 | repeatable: no
+2187 at a time: averaged miss middle 0.00068 worst 0.00074 | widest gap between six lots 0.00011 | repeatable: yes
+all 13122 together: at (-0.00065, -0.00022), miss 0.00068
+grid 3 x 3 x 3 (27 whips): averaged centre at (0.00037, -0.00036), miss 0.00051
+grid 9 x 9 x 9 (729 whips): averaged centre at (-0.00052, -0.00030), miss 0.00060
+(note: gap at 729 printed as 0.00020 and marked no: it is at or just over the 0.0002 line)

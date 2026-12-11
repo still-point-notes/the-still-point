@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Twelve rings on the compass</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;background:#0b0d14;color:#e9e4d6;font-family:Georgia,serif}
+main{max-width:1050px;margin:0 auto;padding:1rem;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-start}
+svg{width:500px;max-width:100%;flex:none}
+.text{flex:1;min-width:280px;font-size:.95rem;line-height:1.5;color:#cfc6ad}
+h1{font-weight:normal;font-size:1.35rem;color:#e9e4d6;margin:.2rem 0 .6rem}
+#bar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+button{background:#1c2132;color:#e9e4d6;border:1px solid #4a5272;border-radius:6px;padding:.4rem .8rem;font:inherit;cursor:pointer}
+button[aria-pressed="true"]{background:#33406a;border-color:#9fb4ff}
+button:focus-visible{outline:2px solid #f3e7b8}
+</style></head><body><main>
+<svg id="s" viewBox="-370 -370 740 740" role="img" aria-label="A circle cut in two by a line; the line turns 90 degrees to make a cross, and each of the four quadrants receives three rings, twelve in all, round a still centre."></svg>
+<div class="text">
+<h1>Twelve rings on the compass</h1>
+<p>The idea: twelve rings on the compass, which is the bisection turned 90 degrees, each quadrant receiving three.</p>
+<div id="bar">
+<button id="play">Cut and turn</button>
+<button data-l="tri" aria-pressed="true">Tri sets</button>
+<button data-l="tribes" aria-pressed="false">The camp of the tribes</button>
+<button data-l="signs" aria-pressed="false">The signs by season</button>
+<button id="wings" aria-pressed="false">Wings that spin the wheel</button>
+</div>
+<p>Drawn: one line cuts the circle in two (the bisection). Turned 90 degrees it makes the cross, four quadrants. Each quadrant receives three rings: twelve, round one still centre. Four times three: each quadrant is one tri set (1, 2, and the two together), and the centre is the awareness that counts them, the "0".</p>
+<p><b>The camp of the tribes.</b> This is how Jacob's twelve are set round the tabernacle in Numbers 2:3&ndash;31: four camps of three on the four sides, each under one lead tribe. East: Judah, Issachar, Zebulun. South: Reuben, Simeon, Gad. West: Ephraim, Manasseh, Benjamin. North: Dan, Asher, Naphtali. The tabernacle in the middle.</p>
+<p><b>The signs by season.</b> The zodiac is twelve as four seasons of three: each season opens with a starting sign, holds with a fixed one, and turns with a changing one (cardinal, fixed, mutable). The same four-by-three.</p>
+<p><b>Wings</b> (the idea: two wings, east and west, spiralling opposite ways and so spinning the wheel): two spirals, east and west. Seen across the centre each looks the opposite of the other (east curls up, west curls down), yet they are one spiral turned half round, so both push the same way round, like the two vanes of a pinwheel. Opposed in look, one in drive: the wheel turns. Labels hide while it spins.</p>
+<p>The cross is set on the diagonals here so that each quadrant opens to one side, as the camps face the four sides.</p>
+<p>So the twelve is the cross with a tri set in each quadrant. Which way round the tribes and seasons line up with each other on the page is a choice made here, not a claim.</p>
+</div>
+</main>
+<script>
+const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',R=210;
+const LABELS={
+ tri:[['1','2','3'],['1','2','3'],['1','2','3'],['1','2','3']],
+ tribes:[['Judah','Issachar','Zebulun'],['Reuben','Simeon','Gad'],['Ephraim','Manasseh','Benjamin'],['Dan','Asher','Naphtali']],
+ signs:[['Aries','Taurus','Gemini'],['Cancer','Leo','Virgo'],['Libra','Scorpio','Sagittarius'],['Capricorn','Aquarius','Pisces']]};
+const QNAME={tri:['','','',''],tribes:['East','South','West','North'],signs:['Spring','Summer','Autumn','Winter']};
+const COL=['#f3e1a0','#d2553a','#9fb4ff','#8fd0a8'];
+// quadrant centres: east (right), south (down), west (left), north (up)
+const QANG=[0,90,180,270];
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e;}
+el('circle',{cx:0,cy:0,r:R,fill:'none',stroke:'#4a5272','stroke-width':2});
+const cutG=el('g',{transform:'rotate(45)'});   // the cross set on the diagonals, so each quadrant faces one side
+const bis=el('line',{x1:0,y1:-R,x2:0,y2:R,stroke:'#e9e4d6','stroke-width':2.5},cutG);
+const bis2=el('line',{x1:0,y1:-R,x2:0,y2:R,stroke:'#e9e4d6','stroke-width':2.5,'stroke-opacity':0},cutG);
+el('circle',{cx:0,cy:0,r:9,fill:'#e9e4d6'});
+const ringsG=el('g',{}),labG=el('g',{});
+let mode='tri',prog=1;
+function draw(){ringsG.innerHTML='';labG.innerHTML='';
+  for(let q=0;q<4;q++){
+    const show=Math.max(0,Math.min(1,prog*4-q));        // quadrants receive their rings in turn
+    if(show<=0) continue;
+    if(QNAME[mode][q]){const a=QANG[q]*Math.PI/180;const t=el('text',{x:(R+30)*Math.cos(a),y:(R+30)*Math.sin(a)+5,'text-anchor':'middle',fill:COL[q],'font-size':14,'font-family':'Georgia',opacity:show},labG);t.textContent=QNAME[mode][q];}
+    for(let i=0;i<3;i++){const a=(QANG[q]-30+i*30)*Math.PI/180,x=R*0.66*Math.cos(a),y=R*0.66*Math.sin(a);
+      el('circle',{cx:x,cy:y,r:24,fill:'none',stroke:COL[q],'stroke-width':2.5,opacity:show},ringsG);
+      const lab=LABELS[mode][q][i],t=el('text',{x:x,y:y+(lab.length>2?40:5),'text-anchor':'middle',fill:COL[q],'font-size':lab.length>2?12:15,'font-family':'Georgia',opacity:show},labG);t.textContent=lab;}
+  }}
+draw();
+// wings: two spirals, east and west: one spiral and the same spiral turned half round.
+// Across the centre each looks opposite to its partner, yet all four push the same way round: they spin the wheel.
+const wingG=el('g',{display:'none'});
+function spiralPath(){let d='';for(let i=0;i<=240;i++){const u=i/240,th=u*Math.PI*3.2,rr=6+u*80;
+  const cx=R+8+rr*0.5,x=cx-rr*Math.cos(th),y=-rr*Math.sin(th);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}return d;}
+const WCOL=['#f3e1a0','#d2553a','#9fb4ff','#8fd0a8'];
+for(const k of [0,2]) el('path',{d:spiralPath(),fill:'none',stroke:WCOL[k],'stroke-width':2.5,'stroke-linecap':'round',transform:'rotate('+(k*90)+')'},wingG);   // two: east and west, one turned half round
+let wingSpin=0,wingOn=false;
+function spinWings(){if(!wingOn)return;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){wingSpin=(wingSpin+0.35)%360;
+    const t='rotate('+wingSpin+')';wingG.setAttribute('transform',t);ringsG.setAttribute('transform',t);cutG.setAttribute('transform','rotate('+(45+wingSpin)+')');}
+  requestAnimationFrame(spinWings);}
+const bw=document.getElementById('wings');
+bw.onclick=()=>{wingOn=bw.getAttribute('aria-pressed')!=='true';bw.setAttribute('aria-pressed',String(wingOn));wingG.setAttribute('display',wingOn?'inline':'none');
+  labG.setAttribute('display',wingOn?'none':'inline');
+  if(wingOn)spinWings();else{wingG.removeAttribute('transform');ringsG.removeAttribute('transform');cutG.setAttribute('transform','rotate(45)');}};
+// the cut and the turn
+document.getElementById('play').onclick=()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){prog=1;bis2.setAttribute('stroke-opacity',1);bis2.setAttribute('transform','rotate(90)');draw();return;}
+  let t0=null;prog=0;bis2.setAttribute('stroke-opacity',0);draw();
+  function step(ts){if(!t0)t0=ts;const u=(ts-t0)/1000;
+    const turn=Math.min(1,Math.max(0,(u-0.6)/1.4));
+    bis2.setAttribute('stroke-opacity',turn>0?1:0);bis2.setAttribute('transform','rotate('+(90*turn)+')');
+    prog=Math.min(1,Math.max(0,(u-2.2)/2.4));draw();
+    if(u<4.8) requestAnimationFrame(step);}
+  requestAnimationFrame(step);};
+bis2.setAttribute('stroke-opacity',1);bis2.setAttribute('transform','rotate(90)');
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{mode=b.dataset.l;document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();});
+</script></body></html>

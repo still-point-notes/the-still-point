@@ -1,0 +1,4 @@
+9x9x9 grid: averaged centre 0.0092-0.0062j, miss 0.0110
+random 729, seed 1: averaged centre 0.0052-0.0019j, miss 0.0056; median-centre miss 0.0039
+random 729, seed 2: averaged centre 0.0060-0.0019j, miss 0.0063; median-centre miss 0.0034
+gap between the two random batches: 0.0008

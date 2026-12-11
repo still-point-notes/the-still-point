@@ -1,0 +1,3 @@
+against, random 729, seed 1: averaged centre -0.00009-0.00000j, miss 0.00009; single median 0.00045
+against, random 729, seed 2: averaged centre -0.00005+0.00001j, miss 0.00005; single median 0.00041
+against: gap between the two batches 0.00005

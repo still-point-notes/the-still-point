@@ -1,0 +1,9 @@
+== exact 1,-2,4 | middle whip's own miss 0.0000
+  nudge 1%: usable 27 of 27 | single misses: middle 0.0031 worst 0.0050 | AVERAGE OF 27 at (0.0001, 0.0022), miss 0.0022 | 8 corners 0.0017 | 6 faces 0.0031 | random 27s: misses middle 0.0023, worst 0.0031
+  nudge 3%: usable 27 of 27 | single misses: middle 0.0019 worst 0.0065 | AVERAGE OF 27 at (0.0000, 0.0003), miss 0.0003 | 8 corners 0.0012 | 6 faces 0.0008 | random 27s: misses middle 0.0008, worst 0.0017
+== a little off 1,-1.75,3.78 | middle whip's own miss 0.0059
+  nudge 1%: usable 27 of 27 | single misses: middle 0.0025 worst 0.0067 | AVERAGE OF 27 at (0.0002, 0.0028), miss 0.0028 | 8 corners 0.0026 | 6 faces 0.0026 | random 27s: misses middle 0.0031, worst 0.0043
+  nudge 3%: usable 27 of 27 | single misses: middle 0.0022 worst 0.0080 | AVERAGE OF 27 at (0.0006, 0.0009), miss 0.0011 | 8 corners 0.0018 | 6 faces 0.0012 | random 27s: misses middle 0.0014, worst 0.0023
+== group's set, against | middle whip's own miss 0.0010
+  nudge 1%: usable 27 of 27 | single misses: middle 0.0021 worst 0.0047 | AVERAGE OF 27 at (-0.0009, 0.0000), miss 0.0009 | 8 corners 0.0007 | 6 faces 0.0009 | random 27s: misses middle 0.0008, worst 0.0011
+  nudge 3%: usable 27 of 27 | single misses: middle 0.0026 worst 0.0053 | AVERAGE OF 27 at (-0.0000, -0.0001), miss 0.0001 | 8 corners 0.0005 | 6 faces 0.0004 | random 27s: misses middle 0.0006, worst 0.0016

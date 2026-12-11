@@ -1,0 +1,2 @@
+cube of 27 at 3%: averaged miss 0.0307; single median 0.0242
+cube of 27 at 1%: averaged miss 0.0202; single median 0.0242

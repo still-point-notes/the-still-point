@@ -1,0 +1,5 @@
+B: e/2 then 4:3 (32:1): strongest crack 0.9992 of full; exact-crack spots [np.int64(340)]; three spread cracks triangulate to 0.0138 of reach; their strength 0.988
+C: 4:3 then e/2 (32:1): strongest crack 0.9998 of full; exact-crack spots [np.int64(7)]; three spread cracks triangulate to 0.0217 of reach; their strength 0.989
+A: 1, -2, 4 (golden): strongest crack 0.7454 of full; exact-crack spots []; three spread cracks triangulate to 0.0000 of reach; their strength 0.745
+A speeds at 32:1: strongest crack 0.7454 of full; exact-crack spots []; three spread cracks triangulate to 0.0000 of reach; their strength 0.745
+D: 1.5043, 1.1184 (32:1): strongest crack 1.0000 of full; exact-crack spots [np.int64(254)]; three spread cracks triangulate to 0.0115 of reach; their strength 0.994

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The model</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;background:#0b0d14;color:#e9e4d6;font-family:Georgia,serif}
+main{max-width:1200px;margin:0 auto;padding:1rem;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-start}
+#fig{flex:none;width:430px;max-width:100%;position:sticky;top:.5rem}
+svg{width:100%;height:auto;display:block}
+.panel{flex:1;min-width:300px;font-size:.95rem;line-height:1.5;color:#cfc6ad}
+h1{font-weight:normal;font-size:1.4rem;color:#e9e4d6;margin:.2rem 0 .4rem}
+h2{font-weight:normal;font-size:1.15rem;color:#f3e1a0;margin:.6rem 0 .3rem}
+#tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}
+button,select,input{background:#1c2132;color:#e9e4d6;border:1px solid #4a5272;border-radius:6px;padding:.35rem .7rem;font:inherit}
+button{cursor:pointer}
+button[aria-selected="true"],button[aria-pressed="true"]{background:#33406a;border-color:#9fb4ff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #f3e7b8}
+.eq{font-family:Consolas,monospace;background:#141827;border:1px solid #2a3150;border-radius:6px;padding:.5rem .7rem;margin:.4rem 0;color:#e9e4d6;white-space:pre-wrap;font-size:.88rem}
+.ok{color:#8fd0a8}.no{color:#e07b5f}
+table{border-collapse:collapse;margin:.4rem 0;font-size:.88rem}td,th{border:1px solid #2a3150;padding:.25rem .5rem;text-align:left;vertical-align:top}
+a{color:#9fb4ff}
+#big{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;flex-direction:column;padding:1rem;z-index:5}
+#big img{max-width:92vw;max-height:78vh}
+#big p{max-width:50rem;color:#e9e4d6}
+.note{font-size:.85rem;color:#a39b84}
+.hit{cursor:pointer}
+</style></head><body><main>
+<div id="fig"><svg id="s" viewBox="-270 -500 540 1000" role="img" aria-label="Two rings meeting at one centre, like a figure eight. The upper ring holds the pairs across e: e at its top, 1 and endless at the bottom where it meets the lower ring. The lower ring is the same ring negative and flipped. Chords across each ring join partners. Two spirals turn east and west at the centre, and a vertical column runs through both rings."></svg>
+<p class="note">Click a part: the centre (a), a chord (b), the lower ring (the flipped side), the wings or the column.</p></div>
+<div class="panel">
+<h1>The model</h1>
+<p>A model to investigate how the pieces fit, with three equations: a; then a^b = b^a; then a third weave with a c. Everything shown is computed live on this page. Which candidate is right is decided by the sealed check (CHECK-RULE.md, CANDIDATES.md), not by this page, and finally by the starting picture.</p>
+<label>a = <select id="cand" aria-label="Candidate for a">
+<option value="35">A1: 35 (36 less its own awareness)</option>
+<option value="35.5">A2: 35.5 (fold of the 72 names less one)</option>
+<option value="35.63212055882856">A3: 36 − 1/e</option>
+<option value="A4">A4: partner of 9/8 (the tone)</option>
+<option value="A5">A5: 35.785, the pendulum at 32:1</option>
+<option value="custom">Your own…</option>
+</select></label> <input id="own" type="number" step="any" value="36" aria-label="Your own a" style="width:7rem;display:none">
+<div id="tabs" role="tablist">
+<button role="tab" data-t="a" aria-selected="true">1. a</button>
+<button role="tab" data-t="b" aria-selected="false">2. a^b = b^a</button>
+<button role="tab" data-t="c" aria-selected="false">3. The weave</button>
+<button role="tab" data-t="p" aria-selected="false">The pendulum</button>
+<button role="tab" data-t="f" aria-selected="false">Feeding back</button>
+<button role="tab" data-t="shapes" aria-selected="false">How the shapes fit</button>
+
+</div>
+<div id="out" role="tabpanel" aria-live="polite"></div>
+</div>
+</main>
+<div id="big" role="dialog" aria-modal="true" aria-label="Picture"><img id="bigimg" alt=""><p id="bigcap"></p><button id="close">Close</button></div>
+<script>
+
+const E=Math.E,TOP=Math.pow(E,1/E),R=200,NS='http://www.w3.org/2000/svg',s=document.getElementById('s');
+const f=x=>Math.log(x)/x;
+function partner(n){if(Math.abs(n-E)<1e-12)return E;const t=f(n);let lo,hi;if(n>E){lo=1+1e-12;hi=E}else{lo=E;hi=1e9}
+  for(let i=0;i<300;i++){const m=(lo+hi)/2;if((f(m)<t)===(n>E))lo=m;else hi=m;}return (lo+hi)/2;}
+function fmt(x,d){return (d===undefined?6:d)>=0?(+x).toFixed(d===undefined?6:d):String(x);}
+// ---- the figure ----
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e;}
+function txt(x,y,t,c,anc,sz,p){const e=el('text',{x,y,fill:c,'font-size':sz||13,'text-anchor':anc||'middle','font-family':'Georgia'},p);e.textContent=t;return e;}
+function pos(n,lower){const h=(Math.pow(n,1/n)-1)/(TOP-1),a=Math.acos(Math.max(-1,Math.min(1,2*h-1)));
+  let x=(n<E?-1:1)*R*Math.sin(a),y=-R-R*Math.cos(a);if(lower){x=-x;y=-y;}return [x,y];}
+const ringU=el('circle',{cx:0,cy:-R,r:R,fill:'none',stroke:'#c9b880','stroke-width':2.5,class:'hit'});
+const ringL=el('circle',{cx:0,cy:R,r:R,fill:'none',stroke:'#7d8fd0','stroke-width':2.5,'stroke-dasharray':'6 5',class:'hit'});
+const column=el('line',{x1:0,y1:-2*R-30,x2:0,y2:2*R+30,stroke:'#e9e4d6','stroke-opacity':.35,'stroke-width':6,class:'hit'});
+txt(0,-2*R-12,'e (2.718)','#f3e1a0','middle',14);txt(0,2*R+24,'−e, flipped','#9fb4ff','middle',13);
+txt(-R-8,-R,'below e','#9fb4ff','end',12);txt(R+8,-R,'above e','#f3e1a0','start',12);
+const CH=[[2,'2:1'],[1.5,'3:2'],[4/3,'4:3'],[9/8,'9:8'],[37/36,'37:36']];
+const chordG=el('g',{});
+CH.forEach(([r,lab],i)=>{const n=1/(r-1),b=Math.pow(r,n),a=Math.pow(r,n+1);
+  [false,true].forEach(lo=>{const p=pos(b,lo),q=pos(a,lo);
+    el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:lo?'#7d8fd0':'#c9b880','stroke-width':1.6,'stroke-dasharray':lo?'4 4':'',class:'hit','data-chord':i},chordG);
+    if(!lo&&i<4) txt(q[0]+8,q[1]+4,lab,'#c9b880','start',11,chordG);});});
+const wingG=el('g',{class:'hit'});
+function spiralPath(){let d='';for(let i=0;i<=200;i++){const u=i/200,th=u*Math.PI*3,rr=4+u*55;const x=24+rr*0.5-rr*Math.cos(th),y=-rr*Math.sin(th)*0.5;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}return d;}
+el('path',{d:spiralPath(),fill:'none',stroke:'#f3e1a0','stroke-width':2},wingG);
+el('path',{d:spiralPath(),fill:'none',stroke:'#9fb4ff','stroke-width':2,transform:'rotate(180)'},wingG);
+const aG=el('g',{});
+const centre=el('circle',{cx:0,cy:0,r:9,fill:'#e9e4d6',class:'hit'});
+txt(0,-16,'1 · endless · centre','#e9e4d6','middle',12);
+function drawA(a){aG.innerHTML='';const b=partner(a);
+  [false,true].forEach(lo=>{const p=pos(a,lo),q=pos(b,lo);
+    el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#e0603f','stroke-width':3},aG);
+    el('circle',{cx:p[0],cy:p[1],r:5,fill:'#e0603f'},aG);el('circle',{cx:q[0],cy:q[1],r:5,fill:'#e0603f'},aG);});
+  const p=pos(a,false);txt(p[0]+10,p[1]-6,'a '+fmt(a,3),'#e0603f','start',12,aG);
+  const q=pos(b,false);txt(q[0]-10,q[1]-6,'b '+fmt(b,4),'#e0603f','end',12,aG);}
+// ---- state ----
+const sel=document.getElementById('cand'),own=document.getElementById('own');
+function A(){if(sel.value==='A4')return partner(9/8);if(sel.value==='A5')return Math.pow(32,32/31);if(sel.value==='custom')return Math.max(1.0001,+own.value||36);return +sel.value;}
+let tab='a',pc=32;
+function drawPend(C){const cv=document.getElementById('pcv'),g=cv.getContext('2d');g.fillStyle='#070910';g.fillRect(0,0,520,300);
+  g.strokeStyle='rgba(243,225,160,.55)';g.lineWidth=1;g.beginPath();const N=6000;
+  for(let i=0;i<=N;i++){const t=i/N*40,d=Math.exp(-t*0.06),x=260+230*d*Math.sin(t),y=150+130*d*Math.sin(C*t/ (C>8?4:1)+0.4);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
+  g.fillStyle='#e9e4d6';g.beginPath();g.arc(260,150,3,0,7);g.fill();}
+const out=document.getElementById('out');
+function eq(t){return '<div class="eq">'+t+'</div>';}
+function render(){const a=A(),b=partner(a),x=Math.pow(a,b),c=a/b;drawA(a);
+  let h='';
+  if(tab==='a'){h+='<h2>1. a: the one in the centre</h2>'+eq('a = '+fmt(a));
+    h+='<p>a is the big number that sits near the centre where the two rings meet; its partner sits just above 1 on the other side. Candidates, with where each came from, are in CANDIDATES.md (A1–A4). Pick one above, or try your own.</p>';
+    h+='<p>All four candidates sit close together: 33.6 to 35.6. Each faces a partner between 1.118 and 1.125, so from the far side of e the many is almost the one (a dart in an earlier unreleased note said this).</p>';}
+  if(tab==='b'){h+='<h2>2. a^b = b^a: the pair across e</h2>'+eq('b = partner of a across e = '+fmt(b)+'\na^b = '+fmt(x)+'\nb^a = '+fmt(Math.pow(b,a)));
+    h+='<p>Every number\'s own root n^(1/n) peaks at e. So every number has one partner on the other side of e with the same root, and those two raised to each other give the same value. On the figure: the red chord on the upper ring.</p>';}
+  if(tab==='c'){const cb=Math.pow(c,1/(c-1)),ca=Math.pow(c,c/(c-1));
+    h+='<h2>3. The weave: c</h2><p>The idea: c is shaped by the second equation, possibly by a negative relation: two opposing polarities of three pairs, then a negative version of that, also flipped; think of chords and their reductions.</p>';
+    h+='<p><b>C1, the chord.</b> Every pair across e is made by one ratio c (exact): b = c^(1/(c−1)), a = c^(c/(c−1)). The music ratios n+1 : n are such chords: 2:1 makes the pair (2, 4); 3:2 makes (2.25, 3.375); 4:3 makes (2.370, 3.160); 9:8 makes (2.566, 2.887); and as n grows they close in on e itself, because e is where (1+1/n)^n ends up. On the figure these are the gold chords climbing to e: the chords emanate the ring.</p>';
+    h+=eq('c = a / b = '+fmt(c)+'\nc^(1/(c−1)) = '+fmt(cb)+'   (b = '+fmt(b)+')\nc^(c/(c−1)) = '+fmt(ca)+'   (a = '+fmt(a)+')\n'+(Math.abs(ca-a)<1e-6*a?'<span class="ok">closes: both reduce back to a and b</span>':'<span class="no">does not close</span>'));
+    h+='<p><b>C2, negative and flipped.</b> (−a)^(−b) = (−b)^(−a) = 1 / a^b. It holds exactly for whole numbers like the first chord: (−2)^(−4) = (−4)^(−2) = 1/16, the flipped side of 16. On the figure: the lower, dashed ring. For a = '+fmt(a,3)+' it would be 1/'+fmt(x,4)+' = '+fmt(1/x)+', but (−a) raised to a non-whole power is not a real number, so the flip only lands cleanly on whole pairs.</p>';
+    h+='<p><b>C3, the reduction.</b> The two polarities 3:2 and 4:3 (two ratios from an earlier source) add to the octave and subtract to the tone: ln 2 = ln(3/2) + ln(4/3), ln(9/8) = ln(3/2) − ln(4/3). The negative relation gives c = 9/8, and 9/8\'s partner across e is '+fmt(partner(9/8))+' (candidate A4).</p>';
+    h+='<table><tr><th>three pairs</th><th>the ratio</th><th>flipped</th><th>its pair across e</th></tr><tr><td>octave</td><td>2:1</td><td>1:2</td><td>2, 4</td></tr><tr><td>fifth</td><td>3:2</td><td>2:3</td><td>2.25, 3.375</td></tr><tr><td>fourth</td><td>4:3</td><td>3:4</td><td>2.370, 3.160</td></tr></table>';}
+  if(tab==='p'){const C=pc,pb=Math.pow(C,1/(C-1)),pa=Math.pow(C,C/(C-1)),px=Math.pow(pa,pb);
+    h+='<h2>The pendulum</h2><p>The starting picture: the pendulum swings first into the degree of polarity, then out to the outer ring, then the third ring; a scan of whole ratios up to 72 finds where it fits. A pendulum can swing two ways at once; 3 against 2 is the fifth.</p>';
+    h+='<label>swing ratio <input id="pcs" type="range" min="2" max="72" value="'+C+'" aria-label="Swing ratio"> <b>'+C+' : 1</b></label><canvas id="pcv" width="520" height="300" style="width:100%;max-width:520px;display:block;margin:.5rem 0;background:#070910;border-radius:6px"></canvas>';
+    h+=eq('1. degree of polarity: the swing ratio  c = '+C+' : 1\n2. toward the outer ring: the pair it lands on\n     b = c^(1/(c−1)) = '+fmt(pb)+'   a = c^(c/(c−1)) = '+fmt(pa)+'\n     a^b = b^a = '+fmt(px,4)+'\n3. the third ring, flipped: 1 / a^b = '+fmt(1/px));
+    h+='<p><b>Run to 72 (computed):</b> of every whole swing ratio from 2:1 to 72:1, exactly one lands its a in the 35s: <b>32 : 1, a = 35.785</b>, facing b = 1.1183 (36’s own partner is 1.1177). 31:1 gives 34.76 and 33:1 gives 36.81. 32 is five octaves (2^5), and the Sefer Yetzirah opens with 32 paths of wisdom (10 numbers and 22 letters). Added to CANDIDATES.md as A5, after the seals, as a scan.</p>';
+    h+='<table><tr><th>c : 1</th><th>b</th><th>a</th></tr>'+[2,3,4,12,27,31,32,33,36,72].map(c=>'<tr'+(c===32?' style="color:#e0603f"':'')+'><td>'+c+'</td><td>'+fmt(Math.pow(c,1/(c-1)),4)+'</td><td>'+fmt(Math.pow(c,c/(c-1)),3)+'</td></tr>').join('')+'</table>';}
+  if(tab==='f'){let v=a,rows=[];for(let k=0;k<50;k++){const bb=partner(v),cc=v/bb,nv=Math.pow(cc,cc/(cc-1));rows.push(nv);v=nv;}
+    const back=Math.abs(rows[49]-a)<1e-6*a;
+    h+='<h2>Feeding back</h2><p>Run the weave\'s output back in as the next a, 50 times (CHECK-RULE.md step 5): a → b → c = a/b → c^(c/(c−1)) → next a.</p>'+eq('round 1: '+fmt(rows[0])+'\nround 2: '+fmt(rows[1])+'\nround 50: '+fmt(rows[49])+'\n'+(back?'<span class="ok">returns to a every round</span>':'<span class="no">does not return</span>'));
+    {const rr=Math.exp(Math.log(a)/a),st=[2,20,a-1e-4,a+1e-4,1000];
+     const tw=x0=>{let y=x0;for(let k=0;k<400;k++){y=Math.pow(rr,y);if(!isFinite(y)||y>1e12)return 'runs off';}return fmt(y);};
+     const gh=x0=>{let y=x0;for(let k=0;k<400;k++){y=Math.log(y)/Math.log(rr);if(!(y>0))return 'gone';}return fmt(y);};
+     h+='<h2>The ghosts</h2><p>The idea: something unseen sits on each side, still to be pinned down, and finding it lets the pendulum reach any point. a and b share one root, r = a^(1/a) = b^(1/b) = '+fmt(rr)+'. The material side stacks it up as a tower, r^r^r…; the ghost runs the same step backwards (the logarithm). Computed:</p>';
+     h+='<table><tr><th>start</th><th>material: tower</th><th>ghost: reversed</th></tr>'+st.map(x=>'<tr><td>'+fmt(x,4)+'</td><td>'+tw(x)+'</td><td>'+gh(x)+'</td></tr>').join('')+'</table>';
+     h+='<p>The material side always falls to b, or runs off past a; a is its wobble, the knife edge. The ghost side is the mirror: from any start above b it lands on a, and holds it. So the ghost pins the wobble: a pendulum run through its ghost finds a from anywhere.</p>';
+     h+='<h2>The 3 and 4 ghosts, one at each pole</h2><p>The idea: the 3 and 4 ghosts belong one to each pole. Every pair meets at one value a^b = b^a = e^k. Set k = 3 for one pole and k = 4 for the other (computed):</p><table><tr><th>pole</th><th>a</th><th>b</th><th>a / b</th></tr><tr><td>e^3</td><td>7.3465</td><td>1.5043 (about 3:2, the fifth)</td><td>4.88</td></tr><tr><td>e^4</td><td>35.7516</td><td>1.1184</td><td>31.97 (about 32:1, the pendulum)</td></tr></table><p>The e^4 pole is the lab’s a; the e^3 pole faces the fifth. 3 and 4 also make the fourth (4:3), and with 5 the square corner, and 3^3 + 4^3 + 5^3 = 6^3.</p><p>The idea: they form a three. The shared value e^k is lowest at the centre, where a = b = e, and there k = e itself (2.718). So the three are e at the centre, 3 at one pole, 4 at the other: a tri set, with the centre almost 3 and never quite counted as one.</p>';}
+    h+='<p class="note">This view shows the run; it does not record a result. The result is written beside the rule once the sealed predictions are opened.</p>';}
+  if(tab==='shapes'){h+='<h2>How the shapes fit</h2><table>'+[
+    ['The two rings (this figure)','Upper: pairs across e. Lower: the same, negative and flipped. They meet at 1 and endless: the centre where the count leaves itself.','../02-pairs-across-e/pairs-across-e.html'],
+    ['Two snakes / colour wheel','One snake round the ring twice, gradient from 72 out to 36 and 108, solidifying into a colour wheel round the centre.','../05-snake-ring/two-snakes-round-the-ring.html'],
+    ['Mod 10 bow ties','Two loops crossing on one line, 0 and 5 still: the figure eight again, in digits.','../01-mod-ten/mod-ten.html'],
+    ['The 72 names','Three 72-letter lines; the fold falls at 36.5 between name 36 and name 37.','../06-72-names/all-72-names.txt'],
+    ['Twelve on the compass','The bisection turned 90°: four quadrants of three, the camp of the tribes; two wings east and west spin the wheel.','../03-compass/compass.html'],
+    ['The drop','The other axis: the column shoots up from the centre, crashes back, and is gathered in rings. The vertical line here.','../04-the-drop/the-drop.html']
+    ].map(r=>'<tr><td><a href="'+r[2]+'">'+r[0]+'</a></td><td>'+r[1]+'</td></tr>').join('')+'</table>';}
+  out.innerHTML=h;
+  if(tab==='p'){const r=document.getElementById('pcs');r.oninput=()=>{pc=+r.value;render();};drawPend(pc);}
+}
+function setTab(t){tab=t;document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));render();}
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+sel.onchange=()=>{own.style.display=sel.value==='custom'?'inline':'none';render();};own.oninput=render;
+centre.onclick=()=>setTab('a');ringU.onclick=()=>setTab('b');ringL.onclick=()=>setTab('c');chordG.onclick=()=>setTab('c');
+wingG.onclick=()=>setTab('shapes');column.onclick=()=>setTab('shapes');
+const big=document.getElementById('big');
+document.getElementById('close').onclick=()=>{big.style.display='none';};
+addEventListener('keydown',e=>{if(e.key==='Escape')big.style.display='none';});
+render();
+</script></body></html>

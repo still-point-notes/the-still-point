@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The drop into the centre</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#05070c;color:#e9e4d6;font-family:Georgia,serif}
+#wrap{display:flex;flex-direction:column;height:100%}
+canvas{flex:1;width:100%;min-height:0;display:block}
+#bar{display:flex;gap:.6rem;align-items:center;justify-content:center;padding:.6rem 1rem 1rem;flex-wrap:wrap}
+button{background:#1c2132;color:#e9e4d6;border:1px solid #4a5272;border-radius:6px;padding:.4rem .8rem;font:inherit;cursor:pointer}
+button[aria-pressed="true"]{background:#33406a;border-color:#9fb4ff}
+button:focus-visible,input:focus-visible{outline:2px solid #f3e7b8}
+label{display:flex;gap:.4rem;align-items:center}
+#phase{min-width:16rem;text-align:center;color:#cfc6ad}
+#about{display:none;max-width:46rem;margin:0 auto;padding:0 1rem 1rem;font-size:.9rem;line-height:1.45;color:#cfc6ad}
+</style></head><body>
+<div id="wrap">
+<canvas id="c" aria-label="A drop falls into the still centre of a water surface. A crater opens and a crown rises round it, then a column shoots up from the centre like a tower, a drop breaks off its top and comes crashing back down, and rings spread out across the surface and are gathered there."></canvas>
+<div id="bar">
+<span id="phase" aria-live="off"></span>
+<button id="pause" aria-pressed="false">Hold still</button>
+<label>slow <input id="speed" type="range" min="10" max="200" value="60" aria-label="Speed"> fast</label>
+<button id="wings" aria-pressed="false">The two wings</button>
+<button id="aboutBtn" aria-expanded="false">What am I looking at?</button>
+</div>
+<div id="about">
+<p>The idea: the other axis runs between the material and the divine. It shoots up like a tower, crashes back down and is gathered, like a drop of water falling into the centre point, in three dimensions.</p>
+<p>What a real drop does when it falls into still water, as filmed with fast cameras: it opens a crater, a crown rises round the rim, the crater closes and throws a column straight up out of the centre (called a Worthington jet), the top of the column pinches off into a new drop that falls back, and rings run outward over the surface. Drawn here in that order, looping: each fall makes the next rise.</p>
+<p>Against the compass (03-compass): the two spiral wings are the east and west axis; this column is the other axis, up and down, the access between material and divine: the tower going up, the crash coming down, and the rings where it is gathered across the plane (the z-plane of the cone, an earlier unreleased note).</p>
+</div>
+</div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+function size(){const r=devicePixelRatio||1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;}addEventListener('resize',size);size();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused=reduce,T=reduce?2.2:0,last=0,wings=false,wspin=0;
+const bP=document.getElementById('pause'),bW=document.getElementById('wings'),sp=document.getElementById('speed'),ph=document.getElementById('phase');
+bP.onclick=()=>{paused=!paused;bP.setAttribute('aria-pressed',String(paused));};
+bW.onclick=()=>{wings=!wings;bW.setAttribute('aria-pressed',String(wings));};
+const ab=document.getElementById('aboutBtn'),about=document.getElementById('about');
+ab.onclick=()=>{const o=about.style.display!=='block';about.style.display=o?'block':'none';ab.setAttribute('aria-expanded',String(o));size();};
+const CYCLE=4.4;              // one fall-and-rise
+const rings=[];               // [birth time, strength]
+let lastCycle=-1,emitted={};
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x);}
+function frame(ms){
+  const dt=Math.min(0.05,(ms-last)/1000||0);last=ms;
+  if(!paused) T+=dt*sp.value/60;
+  const W=cv.width,H=cv.height,cx=W/2,sy=H*0.66,RX=Math.min(W*0.38,H*0.9),RY=RX*0.22,U=Math.min(W,H);
+  const c=Math.floor(T/CYCLE),t=T-c*CYCLE;
+  // emit rings at the impacts
+  [[0.95,1],[3.55,0.6]].forEach(([at,str],i)=>{const key=c+'_'+i;if(t>=at&&!emitted[key]){emitted[key]=1;rings.push([c*CYCLE+at,str]);}});
+  g.fillStyle='#05070c';g.fillRect(0,0,W,H);
+  // the surface
+  const sg=g.createRadialGradient(cx,sy,0,cx,sy,RX);sg.addColorStop(0,'rgba(40,70,140,.55)');sg.addColorStop(1,'rgba(10,20,45,.15)');
+  g.fillStyle=sg;g.beginPath();g.ellipse(cx,sy,RX,RY,0,0,7);g.fill();
+  g.strokeStyle='rgba(159,180,255,.25)';g.lineWidth=1;g.beginPath();g.ellipse(cx,sy,RX,RY,0,0,7);g.stroke();
+  // rings gathered across the plane
+  for(let i=rings.length-1;i>=0;i--){const age=T-rings[i][0];if(age<0)continue;const r=age*0.28;
+    if(r>1){rings.splice(i,1);continue;}
+    const a=rings[i][1]*(1-r)*0.9;g.strokeStyle='rgba(190,215,255,'+a.toFixed(3)+')';g.lineWidth=Math.max(1,U*0.004*(1-r));
+    g.beginPath();g.ellipse(cx,sy,RX*r,RY*r,0,0,7);g.stroke();}
+  // wings, east and west, one spiral turned half round
+  if(wings){if(!paused&&!reduce)wspin+=dt*0.8;
+    [1,-1].forEach((side,k)=>{g.save();g.translate(cx+side*RX*1.0,sy);g.scale(1,0.22);g.rotate(wspin+(k?Math.PI:0));
+      g.strokeStyle=k?'rgba(159,180,255,.8)':'rgba(243,225,160,.8)';g.lineWidth=U*0.006;g.beginPath();
+      for(let i=0;i<=120;i++){const u=i/120,th=u*Math.PI*3,rr=U*(0.01+u*0.09);const x=-rr*Math.cos(th),y=-rr*Math.sin(th);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();g.restore();});}
+  const topY=H*0.06,dropR=U*0.018;
+  let label='';
+  // 1. the drop falls
+  if(t<0.95){const u=t/0.95,y=topY+(sy-topY)*u*u;drop(cx,y,dropR);label='A drop falls toward the centre';}
+  // 2. crater and crown
+  if(t>=0.95&&t<1.7){const u=(t-0.95)/0.75,cr=Math.sin(u*Math.PI);
+    g.fillStyle='rgba(5,7,12,.9)';g.beginPath();g.ellipse(cx,sy+RY*0.08*cr,RX*0.12*cr+1,RY*0.14*cr+1,0,0,7);g.fill();
+    for(let k=0;k<16;k++){const a=k/16*Math.PI*2,x=cx+Math.cos(a)*RX*0.13*cr,y0=sy+Math.sin(a)*RY*0.13*cr,h=U*0.07*cr*(0.7+0.3*Math.sin(k*2.3));
+      g.strokeStyle='rgba(170,200,255,.8)';g.lineWidth=U*0.004;g.beginPath();g.moveTo(x,y0);g.lineTo(x+Math.cos(a)*U*0.01*cr,y0-h);g.stroke();
+      drop(x+Math.cos(a)*U*0.012*cr,y0-h,U*0.005);}
+    label='A crater opens; a crown rises round it';}
+  // 3. the tower: the column shoots up
+  if(t>=1.7&&t<3.0){const up=ease((t-1.7)/0.8),down=ease((t-2.5)/0.5),h=(sy-topY)*0.78*up*(1-0.85*down);
+    column(cx,sy,h,U*0.03);
+    if(t>=2.45){const u=Math.min(1,(t-2.45)/0.55),y=sy-(sy-topY)*0.78*up-U*0.02+(-U*0.06*Math.sin(u*Math.PI));drop(cx,y,dropR*1.1);}
+    label=t<2.5?'The column shoots up from the centre: the tower':'Its top pinches off';}
+  // 4. the crash: the top drop falls back
+  if(t>=3.0&&t<3.55){const u=(t-3.0)/0.55,y0=sy-(sy-topY)*0.78-U*0.02,y=y0+(sy-y0)*u*u;drop(cx,y,dropR*1.1);
+    column(cx,sy,(sy-topY)*0.78*0.15*(1-u),U*0.03);label='It comes crashing back down';}
+  // 5. gathered
+  if(t>=3.55){label='Rings run out across the plane: gathered';}
+  // still centre
+  g.fillStyle='rgba(243,225,160,.9)';g.beginPath();g.ellipse(cx,sy,U*0.006,U*0.0025,0,0,7);g.fill();
+  if(ph.textContent!==label) ph.textContent=label;
+  requestAnimationFrame(frame);
+}
+function drop(x,y,r){const gr=g.createRadialGradient(x-r*0.3,y-r*0.3,r*0.1,x,y,r);gr.addColorStop(0,'#eaf3ff');gr.addColorStop(1,'#5f86d8');
+  g.fillStyle=gr;g.beginPath();g.ellipse(x,y,r*0.9,r,0,0,7);g.fill();}
+function column(x,base,h,w){if(h<=0)return;const gr=g.createLinearGradient(0,base-h,0,base);gr.addColorStop(0,'rgba(234,243,255,.95)');gr.addColorStop(1,'rgba(95,134,216,.85)');
+  g.fillStyle=gr;g.beginPath();g.moveTo(x-w,base);g.quadraticCurveTo(x-w*0.35,base-h*0.5,x-w*0.25,base-h);g.lineTo(x+w*0.25,base-h);g.quadraticCurveTo(x+w*0.35,base-h*0.5,x+w,base);g.closePath();g.fill();}
+requestAnimationFrame(frame);
+</script></body></html>

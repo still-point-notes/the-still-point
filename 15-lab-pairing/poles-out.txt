@@ -1,0 +1,9 @@
+ring 3: a=7.346465 b=1.504348 c=0.271453 a/b=4.8835 a-b=5.8421 a+b=8.8508 a*b=11.0516
+   ghost turn at a side: 270.78 deg (b half-turns); at b side: 242.36 deg (a half-turns)
+   backward loop from just over b ends 7.346465, from 5a ends 7.346465
+   pull at b going forward: ln b = 0.408360 ; pull at a going backward: 1/ln a = 0.501449 ; ln a = 1.994219 ; ln a * ln b = 0.814359 (= 3*c = 0.814359)
+ring 4: a=35.751604 b=1.118382 c=0.100040 a/b=31.9673 a-b=34.6332 a+b=36.8700 a*b=39.9840
+   ghost turn at a side: 201.31 deg (b half-turns); at b side: 315.29 deg (a half-turns)
+   backward loop from just over b ends 35.751604, from 5a ends 35.751604
+   pull at b going forward: ln b = 0.111883 ; pull at a going backward: 1/ln a = 0.279596 ; ln a = 3.576595 ; ln a * ln b = 0.400161 (= 4*c = 0.400161)
+across rings: a4/a3=4.8665 b3/b4=1.3451 a3*b4=8.2162 a4*b3=53.7829 a3+a4=43.0981 b3+b4=2.6227 c3/c4=2.7134

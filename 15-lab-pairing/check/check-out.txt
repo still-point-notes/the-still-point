@@ -1,0 +1,126 @@
+=== A1 (designer) 35 : a=35.000000
+ point 3: b=1.120559 ; check a^b-b^a = -1.0e-86
+ point 4 C1 (ratio c=a/b=31.234402): a from c differs by 1.0e-88 -> pass ; b from c differs by -1.0e-89 -> pass
+ point 4 C2 (minus signs): size diff 0.0e+00, 2.1e-17 ; turns 158.30 and -180.00 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = -0.004441 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b 1.0e-86, t^(ab)-a^b -3.8e-87, t^a-a -2.0e-87 -> pass
+ point 4 L-C4 (chord height c=0.10158137): e^(ac)-a 1.0e-88, e^(bc)-b -1.0e-89, e^(abc)-a^b 5.0e-88 -> pass ; a*b*c=3.983978
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.120559) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 35.000000 ; from a-1e-4 -> 34.999900 ; from a+1e-4 -> 35.000100
+=== A2 (designer) 35.5 : a=35.500000
+ point 3: b=1.119101 ; check a^b-b^a = 7.6e-87
+ point 4 C1 (ratio c=a/b=31.721885): a from c differs by -3.0e-88 -> pass ; b from c differs by 0.0e+00 -> pass
+ point 4 C2 (minus signs): size diff -1.0e-17, -6.6e-17 ; turns 158.56 and 90.00 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = -0.005899 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b -7.6e-87, t^(ab)-a^b 3.3e-87, t^a-a 1.9e-87 -> pass
+ point 4 L-C4 (chord height c=0.10055022): e^(ac)-a 5.0e-88, e^(bc)-b 0.0e+00, e^(abc)-a^b 1.1e-87 -> pass ; a*b*c=3.994668
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.119101) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 35.500000 ; from a-1e-4 -> 35.499900 ; from a+1e-4 -> 35.500100
+=== A3 (designer) 36-1/e : a=35.632121
+ point 3: b=1.118722 ; check a^b-b^a = 1.1e-86
+ point 4 C1 (ratio c=a/b=31.850726): a from c differs by -1.0e-88 -> pass ; b from c differs by 1.0e-89 -> pass
+ point 4 C2 (minus signs): size diff 3.5e-18, -3.5e-18 ; turns 158.63 and 66.22 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = -0.006278 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b -1.1e-86, t^(ab)-a^b -5.5e-87, t^a-a -3.3e-87 -> pass
+ point 4 L-C4 (chord height c=0.10028164): e^(ac)-a 6.0e-88, e^(bc)-b 1.0e-89, e^(abc)-a^b 5.0e-88 -> pass ; a*b*c=3.997472
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.118722) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 35.632121 ; from a-1e-4 -> 35.632021 ; from a+1e-4 -> 35.632221
+=== A4 (designer) partner of 9/8 : a=33.556476
+ point 3: b=1.125000 ; check a^b-b^a = 1.5e-86
+ point 4 C1 (ratio c=a/b=29.827979): a from c differs by 6.0e-88 -> pass ; b from c differs by 1.0e-89 -> pass
+ point 4 C2 (minus signs): size diff 0.0e+00, 3.5e-18 ; turns 157.50 and 79.83 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = 0.000000 -> pass ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b -1.5e-86, t^(ab)-a^b -8.3e-87, t^a-a -4.8e-87 -> pass
+ point 4 L-C4 (chord height c=0.10469603): e^(ac)-a -5.0e-88, e^(bc)-b 1.0e-89, e^(abc)-a^b -5.0e-88 -> pass ; a*b*c=3.952384
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.125000) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 33.556476 ; from a-1e-4 -> 33.556376 ; from a+1e-4 -> 33.556576
+=== A5 (designer, LATE) 32^(32/31) : a=35.785180
+ point 3: b=1.118287 ; check a^b-b^a = 1.4e-86
+ point 4 C1 (ratio c=a/b=32.000000): a from c differs by 7.0e-88 -> pass ; b from c differs by 1.0e-89 -> pass
+ point 4 C2 (minus signs): size diff -6.9e-18, -4.9e-17 ; turns 158.71 and 38.67 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = -0.006713 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b -1.4e-86, t^(ab)-a^b -1.7e-87, t^a-a -1.1e-87 -> pass
+ point 4 L-C4 (chord height c=0.09997250): e^(ac)-a 0.0e+00, e^(bc)-b 1.0e-89, e^(abc)-a^b 0.0e+00 -> pass ; a*b*c=4.000709
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.118287) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 35.785180 ; from a-1e-4 -> 35.785080 ; from a+1e-4 -> 35.785280
+=== L-A1 36 : a=36.000000
+ point 3: b=1.117682 ; check a^b-b^a = 2.2e-87
+ point 4 C1 (ratio c=a/b=32.209533): a from c differs by 6.0e-88 -> pass ; b from c differs by 0.0e+00 -> pass
+ point 4 C2 (minus signs): size diff 6.9e-18, 6.9e-17 ; turns 158.82 and 0.00 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = -0.007318 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b -2.2e-87, t^(ab)-a^b -4.9e-87, t^a-a -3.0e-87 -> pass
+ point 4 L-C4 (chord height c=0.09954219): e^(ac)-a -1.0e-88, e^(bc)-b 0.0e+00, e^(abc)-a^b 0.0e+00 -> pass ; a*b*c=4.005233
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.117682) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 36.000000 ; from a-1e-4 -> 35.999900 ; from a+1e-4 -> 36.000100
+=== L-A4 a+b=36 : a=34.879082
+ point 3: b=1.120918 ; check a^b-b^a = 5.9e-87
+ point 4 C1 (ratio c=a/b=31.116536): a from c differs by 5.0e-88 -> pass ; b from c differs by 0.0e+00 -> pass
+ point 4 C2 (minus signs): size diff 0.0e+00, -2.8e-17 ; turns 158.23 and -158.23 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = -0.004082 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b -5.9e-87, t^(ab)-a^b -1.6e-87, t^a-a -9.0e-88 -> pass
+ point 4 L-C4 (chord height c=0.10183431): e^(ac)-a 5.0e-88, e^(bc)-b 0.0e+00, e^(abc)-a^b 6.0e-88 -> pass ; a*b*c=3.981374
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.120918) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 34.879082 ; from a-1e-4 -> 34.878982 ; from a+1e-4 -> 34.879182
+=== L-A5 a*b=36 : a=31.836117
+ point 3: b=1.130791 ; check a^b-b^a = 1.0e-86
+ point 4 C1 (ratio c=a/b=28.153842): a from c differs by 4.0e-88 -> pass ; b from c differs by 1.0e-89 -> pass
+ point 4 C2 (minus signs): size diff 6.9e-18, 5.9e-17 ; turns 156.46 and 29.50 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = 0.005791 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b -1.0e-86, t^(ab)-a^b -6.0e-87, t^a-a -3.1e-87 -> pass
+ point 4 L-C4 (chord height c=0.10870049): e^(ac)-a -3.0e-88, e^(bc)-b 1.0e-89, e^(abc)-a^b -5.0e-88 -> pass ; a*b*c=3.913218
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.130791) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 31.836117 ; from a-1e-4 -> 31.836017 ; from a+1e-4 -> 31.836217
+=== L-A6 a^b=e^4 : a=35.751604
+ point 3: b=1.118382 ; check a^b-b^a = -8.7e-87
+ point 4 C1 (ratio c=a/b=31.967253): a from c differs by 1.0e-88 -> pass ; b from c differs by 0.0e+00 -> pass
+ point 4 C2 (minus signs): size diff -6.9e-18, -4.5e-17 ; turns 158.69 and 44.71 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = -0.006618 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b 8.7e-87, t^(ab)-a^b -1.1e-87, t^a-a -6.0e-88 -> pass
+ point 4 L-C4 (chord height c=0.10004013): e^(ac)-a 8.0e-88, e^(bc)-b 0.0e+00, e^(abc)-a^b 1.1e-87 -> pass ; a*b*c=4.000000
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.118382) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 35.751604 ; from a-1e-4 -> 35.751504 ; from a+1e-4 -> 35.751704
+=== L-A7 a^b=54 : a=35.233389
+ point 3: b=1.119874 ; check a^b-b^a = -4.9e-87
+ point 4 C1 (ratio c=a/b=31.461928): a from c differs by -5.0e-88 -> pass ; b from c differs by 0.0e+00 -> pass
+ point 4 C2 (minus signs): size diff 0.0e+00, -2.8e-17 ; turns 158.42 and 137.99 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = -0.005126 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b 4.9e-87, t^(ab)-a^b -9.2e-87, t^a-a -5.4e-87 -> pass
+ point 4 L-C4 (chord height c=0.10109712): e^(ac)-a -5.0e-88, e^(bc)-b 0.0e+00, e^(abc)-a^b -5.0e-88 -> pass ; a*b*c=3.988984
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.119874) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 35.233389 ; from a-1e-4 -> 35.233289 ; from a+1e-4 -> 35.233489
+=== L-A7 a^b=55 : a=36.100103
+ point 3: b=1.117402 ; check a^b-b^a = 2.8e-87
+ point 4 C1 (ratio c=a/b=32.307183): a from c differs by 2.0e-88 -> pass ; b from c differs by 0.0e+00 -> pass
+ point 4 C2 (minus signs): size diff 0.0e+00, -3.5e-18 ; turns 158.87 and -18.02 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = -0.007598 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b -2.8e-87, t^(ab)-a^b -2.2e-87, t^a-a -1.2e-87 -> pass
+ point 4 L-C4 (chord height c=0.09934309): e^(ac)-a -2.0e-88, e^(bc)-b 0.0e+00, e^(abc)-a^b 0.0e+00 -> pass ; a*b*c=4.007333
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.117402) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 36.100103 ; from a-1e-4 -> 36.100003 ; from a+1e-4 -> 36.100203
+=== L-A7 a^b=72 : a=51.063968
+ point 3: b=1.087358 ; check a^b-b^a = -1.4e-87
+ point 4 C1 (ratio c=a/b=46.961493): a from c differs by 1.0e-88 -> pass ; b from c differs by 0.0e+00 -> pass
+ point 4 C2 (minus signs): size diff -5.2e-18, -5.2e-17 ; turns 164.28 and 168.49 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = -0.037642 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b 1.4e-87, t^(ab)-a^b 1.4e-86, t^a-a 8.7e-87 -> pass
+ point 4 L-C4 (chord height c=0.07702259): e^(ac)-a 1.0e-88, e^(bc)-b 0.0e+00, e^(abc)-a^b 7.0e-88 -> pass ; a*b*c=4.276666
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.087358) ; from a+1e-4 -> runs off (round 11)
+ point 5 ratio loop (C1 fed back): from a -> 51.063968 ; from a-1e-4 -> 51.063868 ; from a+1e-4 -> 51.064068
+=== fairness 30 : a=30.000000
+ point 3: b=1.137669 ; check a^b-b^a = -3.4e-87
+ point 4 C1 (ratio c=a/b=26.369715): a from c differs by -3.0e-88 -> pass ; b from c differs by 0.0e+00 -> pass
+ point 4 C2 (minus signs): size diff -3.5e-18, -4.5e-17 ; turns 155.22 and 0.00 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = 0.012669 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b 3.4e-87, t^(ab)-a^b 2.9e-87, t^a-a 1.5e-87 -> pass
+ point 4 L-C4 (chord height c=0.11337325): e^(ac)-a -3.0e-88, e^(bc)-b 0.0e+00, e^(abc)-a^b -5.0e-88 -> pass ; a*b*c=3.869436
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.137669) ; from a+1e-4 -> runs off (round 12)
+ point 5 ratio loop (C1 fed back): from a -> 30.000000 ; from a-1e-4 -> 29.999900 ; from a+1e-4 -> 30.000100
+=== fairness 40 : a=40.000000
+ point 3: b=1.107538 ; check a^b-b^a = 1.6e-86
+ point 4 C1 (ratio c=a/b=36.116150): a from c differs by -4.0e-88 -> pass ; b from c differs by 1.0e-89 -> pass
+ point 4 C2 (minus signs): size diff -3.5e-18, -2.1e-17 ; turns 160.64 and 0.00 deg ; equal as numbers: FAIL
+ point 4 C3 (tone 9/8): b-9/8 = -0.017462 -> FAIL ; (ln2 = ln3/2 + ln4/3 exact: 2.0e-90)
+ point 4 L-C1 (shared root): b^a-a^b -1.6e-86, t^(ab)-a^b -1.8e-87, t^a-a -8.0e-88 -> pass
+ point 4 L-C4 (chord height c=0.09222199): e^(ac)-a 0.0e+00, e^(bc)-b 1.0e-89, e^(abc)-a^b 0.0e+00 -> pass ; a*b*c=4.085573
+ point 5 tower loop: from a -> at a ; from a-1e-4 -> near b (1.107538) ; from a+1e-4 -> runs off (round 11)
+ point 5 ratio loop (C1 fed back): from a -> 40.000000 ; from a-1e-4 -> 39.999900 ; from a+1e-4 -> 40.000100

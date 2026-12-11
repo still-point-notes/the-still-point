@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Two snakes round the ring</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#070a12;color:#e9e4d6;font-family:Georgia,serif}
+#wrap{display:flex;flex-direction:column;height:100%}
+canvas{flex:1;width:100%;min-height:0;display:block}
+#bar{display:flex;gap:1rem;align-items:center;justify-content:center;padding:.6rem 1rem 1rem;flex-wrap:wrap}
+button{background:#1c2132;color:#e9e4d6;border:1px solid #4a5272;border-radius:6px;padding:.4rem .8rem;font:inherit;cursor:pointer}
+button[aria-pressed="true"]{background:#33406a;border-color:#9fb4ff}
+button:focus-visible,input:focus-visible{outline:2px solid #f3e7b8}
+label{display:flex;gap:.5rem;align-items:center}
+#about{display:none;max-width:46rem;margin:0 auto;padding:0 1rem 1rem;font-size:.9rem;line-height:1.45;color:#cfc6ad}
+</style></head><body>
+<div id="wrap">
+<canvas id="c" aria-label="One snake coiling twice round a ring. Seen from above its two laps look like two snakes crossing in bow ties. It is coloured as one blue gradient, brightest at its centre, 72, with lesser glows at 36 and 108, and it grows from that centre in both directions until the ring closes."></canvas>
+<div id="bar">
+<button id="again">Grow it again</button>
+<button id="one" aria-pressed="true">One snake</button>
+<button id="two" aria-pressed="false">Two snakes</button>
+<label>from above <input id="tilt" type="range" min="0" max="1000" value="250" aria-label="Look from above or from the side"> from the side</label>
+<label>coils <input id="coils" type="range" min="2" max="20" value="9" aria-label="How many coils in each lap"></label>
+<label>snake <input id="solid" type="range" min="0" max="1000" value="0" aria-label="From one coiling snake to a solid colour wheel round the ring"> colour wheel</label>
+<button id="aboutBtn" aria-expanded="false">What am I looking at?</button>
+</div>
+<div id="about">
+<p>The starting picture, in three steps. First: two snakes alternate in coilings round the ring, building it by the bow-tie idea. Then: it may be one snake taking that shape, seen from the dimension below it, unified and coloured as one flowing blue gradient rather than two colours. And the gradient is not even: 72 and 36 sit at the centre, and it reaches out two ways.</p>
+<p>What is drawn: a single snake 144 long that goes round the ring twice. Its coil count per lap is a whole number and a half, so on its second lap it lies exactly opposite its first. That is the geometry fact: <b>the two snakes of the earlier version are literally one snake going round twice</b>. Its colour is one blue gradient, brightest at its centre (72, halfway along), with lesser glows at 36 and 108 (the centre of each half), each glow falling off like a bell curve, faster on one side than the other. It grows from 72 outward both ways round the ring, and the ring closes where its two ends meet.</p>
+<p>Then: the coiling snake's gradient does not go away; it hardens into a colour wheel wrapped round the centre like a torus, with two polarities always at play. The snake-to-colour-wheel slider does that: more and more coils of the same snake fill the ring until it is a solid ring, and the blue gradient turns into a full colour wheel running round it (each colour at its own angle, as in a paint program's wheel). Across the tube, light on one side and dark on the other: the two polarities, always there, whichever colour you are at. The light/dark split across the tube is the designer's reading of the two polarities.</p>
+<p>"Two snakes" colours the same strand by halves, gold and blue, to show where the earlier picture came from. The numbers come from the 72 names and the narrowing and widening round 36; placing the glows at 36, 72 and 108 is the designer's reading of them.</p>
+</div>
+</div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+function size(){const r=devicePixelRatio||1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;}addEventListener('resize',size);size();
+const ab=document.getElementById('aboutBtn'),about=document.getElementById('about');
+ab.onclick=()=>{const o=about.style.display!=='block';about.style.display=o?'block':'none';ab.setAttribute('aria-expanded',String(o));size();};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let grow=reduce?1:0,flow=0,spinT=0,last=0,mode='one';
+document.getElementById('again').onclick=()=>{grow=reduce?1:0;};
+const bOne=document.getElementById('one'),bTwo=document.getElementById('two');
+function setMode(m){mode=m;bOne.setAttribute('aria-pressed',String(m==='one'));bTwo.setAttribute('aria-pressed',String(m==='two'));}
+bOne.onclick=()=>setMode('one');bTwo.onclick=()=>setMode('two');
+const tilt=document.getElementById('tilt'),coils=document.getElementById('coils'),solidEl=document.getElementById('solid');
+function hsl(h,s,l){const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))));};return [f(0),f(8),f(4)];}
+const L=144;
+// uneven bell curves: narrower going back, wider going forward
+function bell(s,c,back,fwd){const d=s-c,w=d<0?back:fwd;return Math.exp(-d*d/(2*w*w));}
+function glow(s){return Math.min(1,0.12+bell(s,72,9,15)+0.6*bell(s,36,6,10)+0.6*bell(s,108,6,10)+0.6*bell(s,144+36,6,10)+0.6*bell(s,-36,6,10));}
+const DEEP=[8,26,80],LIGHT=[210,240,255];
+function blue(v){return DEEP.map((c,k)=>Math.round(c+(LIGHT[k]-c)*v));}
+const GOLD=[243,225,160],BLUE=[120,145,230];
+function frame(ms){
+  const dt=Math.min(0.05,(ms-last)/1000||0);last=ms;
+  if(grow<1) grow=Math.min(1,grow+dt*0.12); else if(!reduce){flow+=dt*0.6;spinT+=dt*0.15;}
+  const W=cv.width,H=cv.height,S=Math.min(W,H)*0.36,R=1,r=0.22,k=+coils.value+0.5;
+  const pitch=Math.PI/2*(1-tilt.value/1000)*0.98;
+  const cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(spinT),sy=Math.sin(spinT);
+  function P(x,y,z){const X=x*cy-y*sy,Y=x*sy+y*cy;const Yv=Y*sp-z*cp,D=Y*cp+z*sp;return [W/2+X*S,H/2+Yv*S,D];}
+  function pt(s,off){const t=s/72*2*Math.PI,a=k*t+flow+(off||0),rr=R+r*Math.cos(a);return P(rr*Math.cos(t),rr*Math.sin(t),r*Math.sin(a));}
+  const sol=solidEl.value/1000,M=1+Math.round(sol*sol*30);
+  g.fillStyle='#070a12';g.fillRect(0,0,W,H);
+  const N=M>1?Math.max(700,Math.round(2880/Math.sqrt(M))):2880,ds=L/N,half=72*grow,segs=[],lw=Math.max(2.5,S*0.04)*(1+sol*0.6);
+  for(let j=0;j<M;j++){const off=j*Math.PI/M;           // more coils of the same snake fill the ring
+  for(let i=0;i<N;i++){
+    const s0=i*ds,s1=s0+ds*1.05,mid=s0+ds/2;
+    if(Math.abs(mid-72)>half) continue;                 // grows from 72 both ways
+    const p=pt(s0,off),q=pt(s1,off);
+    let col=mode==='one'?blue(glow(mid)):(mid<72?GOLD:BLUE);
+    if(sol>0){const t=mid/72*2*Math.PI,a=k*t+flow+off,hue=(t*180/Math.PI)%360,w=hsl(hue,0.75,0.5+0.22*Math.sin(a));
+      col=col.map((c,n)=>Math.round(c+(w[n]-c)*sol));}
+    segs.push([p,q,(p[2]+q[2])/2,col]);
+  }}
+  segs.sort((a,b)=>b[2]-a[2]);
+  g.lineCap='round';
+  segs.forEach(s=>{const shade=0.6+0.4*Math.max(0,Math.min(1,(0.3-s[2])/0.6));
+    g.strokeStyle='rgb('+s[3].map(c=>Math.round(c*shade)).join(',')+')';g.lineWidth=lw;
+    g.beginPath();g.moveTo(s[0][0],s[0][1]);g.lineTo(s[1][0],s[1][1]);g.stroke();});
+  // small marks at 36, 72, 108
+  g.font=Math.round(S*0.055)+'px Georgia';g.textAlign='center';g.textBaseline='middle';
+  [36,72,108].forEach(m=>{if(Math.abs(m-72)>half+0.01) return;const p=pt(m);
+    const t=m/72*2*Math.PI,rl=m===108?1.5:1.33,o=P(rl*Math.cos(t),rl*Math.sin(t),0);
+    g.strokeStyle='rgba(233,228,214,0.35)';g.lineWidth=1;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(o[0],o[1]);g.stroke();
+    g.fillStyle='rgba(233,228,214,0.85)';g.fillText(String(m),o[0],o[1]);});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

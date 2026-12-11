@@ -1,0 +1,19 @@
+A1 a=36      b=1.117682  a^b=54.8846
+A2 a=35      b=1.120559  a^b=53.7304
+A3 a=35.5    b=1.119101  a^b=54.3078
+A4 a+b=36   a=34.879082 b=1.120918
+A5 a*b=36   a=31.836117 b=1.130791
+A6 a^b=e^4  a=35.751604 b=1.118382  check a^b=54.598150 e^4=54.598150  b*ln a=4.000000
+A7 a^b=54   a=35.233389 b=1.119874
+A7 a^b=55   a=36.100103 b=1.117402
+A7 a^b=72   a=51.063968 b=1.087358
+   (beside A6) a^b=e^3  a=7.346465
+   (beside A6) a^b=e^5  a=121.273176
+
+C1 a=30.0000: a^b=47.915350 b^a=47.915350 t^(ab)=47.915350 | t^a=30.000000 (comes back to a) | tower from just under a ends 1.137669; from just over a runs off without end (after 7 steps); from b ends 1.137669 (b=1.137669)
+C1 a=35.5000: a^b=54.307826 b^a=54.307826 t^(ab)=54.307826 | t^a=35.500000 (comes back to a) | tower from just under a ends 1.119101; from just over a runs off without end (after 7 steps); from b ends 1.119101 (b=1.119101)
+C1 a=35.7516: a^b=54.598150 b^a=54.598150 t^(ab)=54.598150 | t^a=35.751604 (comes back to a) | tower from just under a ends 1.118382; from just over a runs off without end (after 7 steps); from b ends 1.118382 (b=1.118382)
+C1 a=36.0000: a^b=54.884605 b^a=54.884605 t^(ab)=54.884605 | t^a=36.000000 (comes back to a) | tower from just under a ends 1.117682; from just over a runs off without end (after 7 steps); from b ends 1.117682 (b=1.117682)
+C1 a=40.0000: a^b=59.476029 b^a=59.476029 t^(ab)=59.476029 | t^a=40.000000 (comes back to a) | tower from just under a ends 1.107538; from just over a runs off without end (after 7 steps); from b ends 1.107538 (b=1.107538)
+C2 216 216 36
+C3 tower up: 36^36 has 57 digits; 36^(36^36) is beyond writing. Tower of roots down, from just under 36: ends at 1.117682

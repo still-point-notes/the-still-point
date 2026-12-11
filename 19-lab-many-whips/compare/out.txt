@@ -1,0 +1,8 @@
+same    shrink 2.000 run 150 | single (middle of cube) 0.0242 | cube 3%: 0.0307 | cube 1%: 0.0202 (singles 0.0242) | random 27s at 3%: middle 0.0100 worst 0.0167
+same    shrink 2.000 run  50 | single (middle of cube) 0.1718 | cube 3%: 0.0701 | cube 1%: 0.0707 (singles 0.1088) | random 27s at 3%: middle 0.0335 worst 0.0631
+same    shrink 1.618 run 150 | single (middle of cube) 0.0237 | cube 3%: 0.0164 | cube 1%: 0.0261 (singles 0.0243) | random 27s at 3%: middle 0.0187 worst 0.0723
+same    shrink 1.618 run  50 | single (middle of cube) 0.1785 | cube 3%: 0.0714 | cube 1%: 0.0815 (singles 0.1212) | random 27s at 3%: middle 0.0484 worst 0.0778
+against shrink 2.000 run 150 | single (middle of cube) 0.0005 | cube 3%: 0.0002 | cube 1%: 0.0001 (singles 0.0005) | random 27s at 3%: middle 0.0002 worst 0.0005
+against shrink 2.000 run  50 | single (middle of cube) 0.0022 | cube 3%: 0.0005 | cube 1%: 0.0010 (singles 0.0023) | random 27s at 3%: middle 0.0008 worst 0.0011
+against shrink 1.618 run 150 | single (middle of cube) 0.0005 | cube 3%: 0.0002 | cube 1%: 0.0001 (singles 0.0005) | random 27s at 3%: middle 0.0002 worst 0.0004
+against shrink 1.618 run  50 | single (middle of cube) 0.0021 | cube 3%: 0.0005 | cube 1%: 0.0009 (singles 0.0023) | random 27s at 3%: middle 0.0008 worst 0.0013

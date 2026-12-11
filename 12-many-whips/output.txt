@@ -1,0 +1,6 @@
+single throws: median miss 0.0236  mean miss 0.044
+9 batches of 27, averaged centre miss: [np.float64(0.0163), np.float64(0.003), np.float64(0.0226), np.float64(0.0069), np.float64(0.0215), np.float64(0.0023), np.float64(0.0231), np.float64(0.0059), np.float64(0.0015)]
+  batch averages, median miss 0.0069
+3 batches of 81: [np.float64(0.0138), np.float64(0.0078), np.float64(0.0077)]
+all 243: 0.0053
+median-of-27 centres: [np.float64(0.0096), np.float64(0.0019), np.float64(0.0055), np.float64(0.0055), np.float64(0.0064), np.float64(0.0069), np.float64(0.0125), np.float64(0.0048), np.float64(0.004)]

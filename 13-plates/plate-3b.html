@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Plate III b: The Whip Finds the Centre</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;background:#efe6d0;color:#1c1712;font-family:Georgia,'Times New Roman',serif}
+.plate{max-width:1100px;margin:1rem auto;border:1px solid #1c1712;padding:1.2rem 1.6rem 1.4rem;box-sizing:border-box}
+header{text-align:center}
+.sc{font-variant:small-caps;letter-spacing:3px;font-size:1rem}
+h1{font-weight:400;font-size:2.2rem;margin:.2rem 0}
+.sub{font-style:italic}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1rem 0 .6rem}
+figure{margin:0;text-align:center}
+canvas{width:100%;aspect-ratio:1;border:1px solid #1c1712;background:#f5eedc;display:block}
+figcaption{font-variant:small-caps;letter-spacing:2px;margin-top:.35rem;font-size:.95rem}
+.cap{font-size:.92rem;line-height:1.45;margin-top:.3rem;min-height:8.5em;text-align:left}
+.eq{text-align:center;font-style:italic;font-size:1.1rem;margin:.6rem 0;border-top:1px solid #1c1712;border-bottom:1px solid #1c1712;padding:.45rem}
+nav{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+button{background:#efe6d0;color:#1c1712;border:1px solid #1c1712;border-radius:3px;padding:.35rem .9rem;font:inherit;cursor:pointer}
+button[aria-pressed="true"],button[aria-current="step"]{background:#1c1712;color:#efe6d0}
+button:focus-visible{outline:2px solid #8a4b1c;outline-offset:2px}
+#dots{display:flex;gap:.3rem}
+a{color:#8a4b1c}
+@media (max-width:1000px){.row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<div class="plate">
+<header><div class="sc">Plate III b</div><h1>The Whip Finds the Centre</h1><div class="sub" id="stage"></div></header>
+<div class="row">
+<figure><canvas id="cA" aria-label="The exact whip, speeds one, minus two, four"></canvas><figcaption>The Exact Whip</figcaption><div class="cap" id="tA"></div></figure>
+<figure><canvas id="cG" aria-label="The voted whip, speeds one, four thirds, then e over two"></canvas><figcaption>The Voted Whip</figcaption><div class="cap" id="tG"></div></figure>
+<figure><canvas id="cS" aria-label="The whip that does both, speeds one, four, sixteen, all the same way"></canvas><figcaption>The Whip That Does Both</figcaption><div class="cap" id="tS"></div></figure>
+<figure><canvas id="cT" aria-label="Two whips together: one finds the centre, the other fires through it"></canvas><figcaption>Two Whips: the Gun</figcaption><div class="cap" id="tT"></div></figure>
+</div>
+<div class="eq" id="eq"></div>
+<nav aria-label="Steps">
+<button id="prev">◀ Back a step</button>
+<div id="dots"></div>
+<button id="next">Forward a step ▶</button>
+<button id="hold" aria-pressed="false">Hold</button>
+</nav>
+<p class="sub" style="text-align:center;font-size:.85rem;margin:.8rem 0 0">An extra plate beside Plate III of <a href="plates.html">The Pendulum, One Degree at a Time</a>. Three whips, each with three arms and weights of 32 to 1: speeds 1, 2, 4 turning against each other; the set the team voted for; and speeds 1, 4, 16 turning the same way. Every figure on it is worked out on this page as it opens, the same way as in the team's runs (10-blind-vote and 11-two-whips). What is checked is the arithmetic of these whips. Whether the whip is the right picture is not something this page tests. Keys: ← → to step, space to hold.</p>
+</div>
+<script>
+const INK='#1c1712',RUST='#8a4b1c',BLUE='#2f4a6b',PAPER='#f5eedc',GREEN='#3d5a3a',FAINT='rgba(28,23,18,0.28)';
+// three arms, each half the length of the one before; two magnitudes 32 : 1, so the far (light) end of each arm sits at 32/33 of it
+const MU=32, ARM=[1,.5,.25].map(s=>s*MU/(1+MU)), REACH=ARM[0]+ARM[1]+ARM[2];
+const WHIPS={A:[1,-2,4], G:[1,4/3,(4/3)*Math.E/2], S:[1,4,16]};
+function tip(w,t){let x=0,y=0;for(let k=0;k<3;k++){x+=ARM[k]*Math.cos(w[k]*t);y+=ARM[k]*Math.sin(w[k]*t);}return [x,y];}
+function speed(w,t){let x=0,y=0;for(let k=0;k<3;k++){x-=ARM[k]*w[k]*Math.sin(w[k]*t);y+=ARM[k]*w[k]*Math.cos(w[k]*t);}return Math.hypot(x,y);}
+function circle(a,b,c){const d=2*(a[0]*(b[1]-c[1])+b[0]*(c[1]-a[1])+c[0]*(a[1]-b[1]));const A=a[0]*a[0]+a[1]*a[1],B=b[0]*b[0]+b[1]*b[1],C=c[0]*c[0]+c[1]*c[1];
+  const x=(A*(b[1]-c[1])+B*(c[1]-a[1])+C*(a[1]-b[1]))/d,y=(A*(c[0]-b[0])+B*(a[0]-c[0])+C*(b[0]-a[0]))/d;return {c:[x,y],r:Math.hypot(a[0]-x,a[1]-y)};}
+// throw a whip for 400 units of time, find its cracks (the moments the tip is fastest), keep the three strongest that stand at least 30 degrees apart
+function thrown(w){
+  const dt=0.001,N=400000,full=ARM.reduce((s,a,k)=>s+a*Math.abs(w[k]),0);let p0=speed(w,0),p1=speed(w,dt);const pk=[];
+  for(let i=2;i<=N;i++){const v=speed(w,i*dt);if(p1>p0&&p1>=v){ // sharpen the moment by fitting a curve through the three readings
+      const den=p0-2*p1+v,off=den?0.5*(p0-v)/den:0,t=(i-1+off)*dt;pk.push([speed(w,t),t]);}p0=p1;p1=v;}
+  pk.sort((a,b)=>b[0]-a[0]);const pick=[];
+  for(const q of pk){const z=tip(w,q[1]),ang=Math.atan2(z[1],z[0]);
+    if(pick.every(o=>{let d=Math.abs(ang-o.ang)%(2*Math.PI);if(d>Math.PI)d=2*Math.PI-d;return d>Math.PI/6;})) pick.push({z:z,ang:ang,v:q[0],t:q[1]});
+    if(pick.length===3)break;}
+  const circ=circle(pick[0].z,pick[1].z,pick[2].z);
+  // every spot where a crack of the very strongest kind lands (for the exact whip these are few and fixed)
+  const spots=[],seen=new Set();for(const q of pk){if(q[0]<0.999*pk[0][0])break;const z=tip(w,q[1]),key=Math.round(Math.atan2(z[1],z[0])*180/Math.PI);if(!seen.has(key)){seen.add(key);spots.push(z);}if(spots.length>24)break;}
+  return {w:w,pick:pick,circ:circ,spots:spots,strong:pk[0][0]/full,miss:Math.hypot(circ.c[0],circ.c[1])/REACH};
+}
+const RA=thrown(WHIPS.A),RG=thrown(WHIPS.G),RS=thrown(WHIPS.S);
+// the gun: a straight line from the voted whip's strongest crack through the centre the exact whip found; how far does it pass from the true centre?
+const zg=RG.pick[0].z,ca=RA.circ.c,dx=ca[0]-zg[0],dy=ca[1]-zg[1],AIM=Math.abs((0-zg[0])*dy-(0-zg[1])*dx)/Math.hypot(dx,dy)/REACH;
+const pct=x=>x<5e-5?'no miss that this page can measure':(x*100).toFixed(1)+' in a hundred of its reach',str=x=>(Math.round(x*100)/100===1?'full':Math.round(x*100)+' in a hundred of full');
+const STEPS=[
+ {s:'First step: the throw',eq:'three arms, each half as long as the last, swung from 0; the path is where the tip goes',
+  A:'Each arm swings twice as fast as the last, and against it. The tip draws one closed path with three lobes and goes round it again and again.',
+  G:'Each arm swings a little faster than the last: by 4 to 3, then by e over 2. The path never quite closes, so the tip slowly visits the whole ring.',
+  S:'Each arm swings four times as fast as the last, all the same way. The tip draws one closed path, the same from three sides.',
+  T:'The first two whips swung from the same middle. Nothing is found yet.'},
+ {s:'Second step: the cracks',eq:'a crack is the moment the tip moves fastest; mark the three strongest that stand apart',
+  A:()=>'Its cracks fall on the same '+RA.spots.length+' spots every time, in three pairs, the pairs a third of a turn apart. Their strength is '+str(RA.strong)+'.',
+  G:()=>'Its cracks walk round the ring. The strongest is at '+str(RG.strong)+' strength.',
+  S:()=>'Its cracks fall on the same '+RS.spots.length+' spots every time, a third of a turn apart, at '+str(RS.strong)+' strength.',
+  T:'The exact whip gives fixed marks. The voted whip gives one hard crack.'},
+ {s:'Third step: the circle',eq:'one circle passes through any three points; its middle is the centre the whip has found',
+  A:()=>'The circle through its three cracks has its middle on 0: '+pct(RA.miss)+'.',
+  G:()=>'The circle through its three cracks has its middle close to 0 and not on it: it misses by '+pct(RG.miss)+'.',
+  S:()=>'The circle through its three cracks has its middle on 0: '+pct(RS.miss)+'.',
+  T:'So one whip aims truly and cracks softly, one cracks hard and aims nearly, and one does both by itself.'},
+ {s:'Fourth step: the gun',eq:'one whip finds the centre; the other fires through it',
+  A:'Its work is done once the centre is marked.',
+  G:'Its work is the one hard crack.',
+  S:'It needs no second whip. Found and confirmed in two whips built separately (11-two-whips and 18-lab-strength-aim).',
+  T:()=>'For the first two, which cannot do both alone: draw a straight line from the hard crack through the centre the exact whip found. It passes the true centre with '+pct(AIM)+', at '+str(RG.strong)+' strength. The two-whip process from the starting picture.'}
+];
+let step=0,hold=matchMedia('(prefers-reduced-motion: reduce)').matches,clock=0,last=null;
+const dots=document.getElementById('dots');
+STEPS.forEach((_,i)=>{const b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Step '+(i+1));b.onclick=()=>{step=i;words();};dots.appendChild(b);});
+function words(){const p=STEPS[step],f=x=>typeof x==='function'?x():x;
+  document.getElementById('stage').textContent=p.s;document.getElementById('eq').textContent=p.eq;
+  document.getElementById('tA').textContent=f(p.A);document.getElementById('tG').textContent=f(p.G);document.getElementById('tS').textContent=f(p.S);document.getElementById('tT').textContent=f(p.T);
+  [...dots.children].forEach((b,i)=>i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));}
+document.getElementById('prev').onclick=()=>{step=Math.max(0,step-1);words();};
+document.getElementById('next').onclick=()=>{step=Math.min(STEPS.length-1,step+1);words();};
+const hb=document.getElementById('hold');function hl(){hb.setAttribute('aria-pressed',hold);}hl();hb.onclick=()=>{hold=!hold;hl();};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')document.getElementById('prev').click();else if(e.key==='ArrowRight')document.getElementById('next').click();else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();hb.click();}});
+function fit(c){const r=devicePixelRatio||1,w=Math.round(c.clientWidth*r);if(c.width!==w){c.width=w;c.height=w;}return c.getContext('2d');}
+function base(g,n){g.clearRect(0,0,n,n);const m=n/2,S=n*0.44/REACH;g.lineWidth=Math.max(1,n/400);
+  g.strokeStyle=FAINT;g.beginPath();g.arc(m,m,REACH*S,0,7);g.stroke();return {m:m,S:S,X:p=>m+p[0]*S,Y:p=>m-p[1]*S};}
+function trace(g,k,w,span,col){g.strokeStyle=col;g.beginPath();for(let t=0;t<=span;t+=0.01){const p=tip(w,t);t?g.lineTo(k.X(p),k.Y(p)):g.moveTo(k.X(p),k.Y(p));}g.stroke();}
+function arms(g,k,w,t,col){let x=0,y=0;g.strokeStyle=col;g.lineWidth*=1.8;g.beginPath();g.moveTo(k.m,k.m);for(let i=0;i<3;i++){x+=ARM[i]*Math.cos(w[i]*t);y+=ARM[i]*Math.sin(w[i]*t);g.lineTo(k.X([x,y]),k.Y([x,y]));}g.stroke();g.lineWidth/=1.8;
+  g.fillStyle=col;g.beginPath();g.arc(k.X([x,y]),k.Y([x,y]),k.m*0.022,0,7);g.fill();}
+function mark(g,k,p,col,r){g.fillStyle=col;g.beginPath();g.arc(k.X(p),k.Y(p),k.m*(r||0.03),0,7);g.fill();}
+function cross(g,k,p,col){const d=k.m*0.05;g.strokeStyle=col;g.beginPath();g.moveTo(k.X(p)-d,k.Y(p));g.lineTo(k.X(p)+d,k.Y(p));g.moveTo(k.X(p),k.Y(p)-d);g.lineTo(k.X(p),k.Y(p)+d);g.stroke();}
+function whip(id,R,col,span){const c=document.getElementById(id),g=fit(c),k=base(g,c.width);
+  trace(g,k,R.w,span,FAINT);
+  if(step===0) arms(g,k,R.w,clock,col);
+  if(step>=1){if(R.spots.length<=12) R.spots.forEach(z=>mark(g,k,z,FAINT,0.02));R.pick.forEach(q=>mark(g,k,q.z,col));}
+  if(step>=2){g.strokeStyle=col;g.setLineDash([k.m*0.03,k.m*0.03]);g.beginPath();g.arc(k.X(R.circ.c),k.Y(R.circ.c),R.circ.r*k.S,0,7);g.stroke();g.setLineDash([]);cross(g,k,R.circ.c,col);}
+  mark(g,k,[0,0],INK,0.012);}
+function gun(){const c=document.getElementById('cT'),g=fit(c),k=base(g,c.width);
+  if(step===0){arms(g,k,WHIPS.A,clock,BLUE);arms(g,k,WHIPS.G,clock,RUST);}
+  if(step>=1){RA.pick.forEach(q=>mark(g,k,q.z,BLUE,0.022));mark(g,k,zg,RUST,0.036);}
+  if(step>=2) cross(g,k,ca,BLUE);
+  if(step>=3){const L=Math.hypot(dx,dy),u=[dx/L,dy/L],far=[zg[0]+u[0]*REACH*2.2,zg[1]+u[1]*REACH*2.2];
+    g.strokeStyle=RUST;g.lineWidth*=1.6;g.beginPath();g.moveTo(k.X(zg),k.Y(zg));g.lineTo(k.X(far),k.Y(far));g.stroke();g.lineWidth/=1.6;}
+  mark(g,k,[0,0],INK,0.012);}
+function frame(ms){if(last===null)last=ms;const dt=Math.min(0.05,(ms-last)/1000);last=ms;if(!hold)clock+=dt*1.2;
+  whip('cA',RA,BLUE,2*Math.PI);whip('cG',RG,RUST,60);whip('cS',RS,GREEN,2*Math.PI);gun();requestAnimationFrame(frame);}
+words();requestAnimationFrame(frame);
+</script></body></html>

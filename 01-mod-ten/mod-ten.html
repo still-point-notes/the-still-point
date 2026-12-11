@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mod 10: two bow ties on one staff</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;background:#0b0d14;color:#e9e4d6;font-family:Georgia,serif}
+main{max-width:1000px;margin:0 auto;padding:1rem;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-start}
+svg{width:460px;max-width:100%;flex:none}
+.text{flex:1;min-width:280px;font-size:.95rem;line-height:1.5;color:#cfc6ad}
+h1{font-weight:normal;font-size:1.35rem;color:#e9e4d6;margin:.2rem 0 .6rem}
+#bar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+button{background:#1c2132;color:#e9e4d6;border:1px solid #4a5272;border-radius:6px;padding:.4rem .8rem;font:inherit;cursor:pointer}
+button[aria-pressed="true"]{background:#33406a;border-color:#9fb4ff}
+button:focus-visible{outline:2px solid #f3e7b8}
+table{border-collapse:collapse;font-size:.85rem;margin:.5rem 0}td,th{border:1px solid #2a3044;padding:.2rem .45rem;text-align:center}
+.odd{color:#f3e1a0}.even{color:#9fb4ff}
+</style></head><body><main>
+<svg id="s" viewBox="-250 -250 500 500" role="img" aria-label="Ten points round a circle, 0 at the top and 5 at the bottom. Multiplying the odd endings by 3 runs 1 to 3 to 9 to 7 and back to 1, which draws a bow tie. Multiplying the even endings by 2 runs 2 to 4 to 8 to 6 and back, a second bow tie. 0 and 5 stay put on the vertical line."></svg>
+<div class="text">
+<h1>Mod 10: two bow ties on one staff</h1>
+<div id="bar"><button id="bOdd" aria-pressed="true">Odd: times 3</button><button id="bEven" aria-pressed="true">Even: times 2</button></div>
+<p>The idea: what the snake leaves behind feeds the world above, is gathered across the plane and woven back into the centre; and systems that look alike all repeat in the same way because of counting in tens.</p>
+<p>What mod 10 does, checked by computer: keep only the last digit and keep multiplying. Every number's last digit falls into a repeating cycle of 1, 2 or 4 steps:</p>
+<table><tr><th>ends in</th><th colspan="4">its powers end in</th></tr>
+<tr class="odd"><td>3</td><td>3</td><td>9</td><td>7</td><td>1 &hellip;</td></tr>
+<tr class="odd"><td>7</td><td>7</td><td>9</td><td>3</td><td>1 &hellip;</td></tr>
+<tr class="even"><td>2</td><td>2</td><td>4</td><td>8</td><td>6 &hellip;</td></tr>
+<tr class="even"><td>8</td><td>8</td><td>4</td><td>2</td><td>6 &hellip;</td></tr>
+<tr><td>4, 9</td><td colspan="4">two-step: 4, 6 &hellip; and 9, 1 &hellip;</td></tr>
+<tr><td>0, 1, 5, 6</td><td colspan="4">stay as they are</td></tr></table>
+<p><b>The shape it makes.</b> Put 0 to 9 round a circle. The four odd endings that are not 5 (1, 3, 7, 9) go round in one loop under times 3; the four even endings that are not 0 (2, 4, 6, 8) go round in another under times 2. Drawn, <b>each loop crosses itself: two bow ties</b>, one a little higher and one a little lower. 0 and 5 sit still on the vertical line between them, top and bottom. A staff with two bow ties on it: the bow-tie idea and the line with pairs either side, out of plain arithmetic.</p>
+<p>Why: ten is two times five. Every last digit is one choice of odd or even (a polarity) and one place on a ring of five; the four-step loops come from the ring of five. (The Chinese remainder theorem says exactly this.) In the even loop, 6 acts as its one: six times any even ending gives that ending back. So the even bow tie's centre of action is 6.</p>
+<p>A small thing to hold loosely: the starting 36 ends in 6, the even loop's one; 72 ends in 2, the step that drives it. That is a fact about the digits; whether it means anything is open.</p>
+<p>On "fractalize": the cycles above repeat at every scale of number (the last digit of a power of 2 runs 2, 4, 8, 6 whether the number is 16 or sixteen digits long), which is self-similarity of a kind. Digit sums (the 3-6-9 patterns people draw) are a different thing: they are mod 9, not mod 10.</p>
+</div>
+</main>
+<script>
+const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',R=190;
+const P=k=>{const a=(k*36-90)*Math.PI/180;return [R*Math.cos(a),R*Math.sin(a)];};
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e;}
+el('defs',{}).innerHTML='<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f3e1a0"/></marker><marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9fb4ff"/></marker>';
+el('circle',{cx:0,cy:0,r:R,fill:'none',stroke:'#2a3044'});
+el('line',{x1:0,y1:-R-20,x2:0,y2:R+20,stroke:'#e9e4d6','stroke-opacity':.35,'stroke-width':2});
+function loop(seq,col,mk,id){const g=document.createElementNS(NS,'g');g.id=id;s.appendChild(g);
+  for(let i=0;i<4;i++){const a=P(seq[i]),b=P(seq[(i+1)%4]),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),u=16/L;
+    const l=document.createElementNS(NS,'line');l.setAttribute('x1',a[0]+dx*u);l.setAttribute('y1',a[1]+dy*u);l.setAttribute('x2',b[0]-dx*u);l.setAttribute('y2',b[1]-dy*u);
+    l.setAttribute('stroke',col);l.setAttribute('stroke-width',2.5);l.setAttribute('marker-end','url(#'+mk+')');g.appendChild(l);}}
+loop([1,3,9,7],'#f3e1a0','ao','odd');loop([2,4,8,6],'#9fb4ff','ae','even');
+for(let k=0;k<10;k++){const [x,y]=P(k),col=k%2?'#f3e1a0':'#9fb4ff',fixed=(k===0||k===5);
+  el('circle',{cx:x,cy:y,r:14,fill:fixed?'#e9e4d6':'#0b0d14',stroke:fixed?'#e9e4d6':col,'stroke-width':2});
+  const t=el('text',{x:x,y:y+5,'text-anchor':'middle','font-size':15,fill:fixed?'#0b0d14':col,'font-family':'Georgia'});t.textContent=k;}
+const bo=document.getElementById('bOdd'),be=document.getElementById('bEven');
+function tog(b,id){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));document.getElementById(id).style.display=on?'':'none';}
+bo.onclick=()=>tog(bo,'odd');be.onclick=()=>tog(be,'even');
+</script></body></html>
