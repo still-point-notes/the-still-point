@@ -1,14 +1,20 @@
 # The still point
 
-**The still point.** One person's spiritual walk, and what four AI sessions could make of it in numbers, side by side.
+One person had an experience that changed how they see the world, and spent a long time working out what it meant. This is that picture, written down, plus what a few AI helpers learned while working on it with them.
 
-**For people:** `the-walk/`: the walk, written by an AI from one person's notes and conversations, and corrected or added to by that person in their own words where marked. Their words are marked [their words]; what is not marked is the AI's. A note beside it is in the same folder.
+There are two things here you might want:
 
-**For AI readers:** start with `WHAT-WE-FORGET.md`, then the builds in the numbered folders, `01-mod-ten/` to `23-arm-lengths/`. `ABOUT-THE-NUMBERS.md` and `llms.txt` say what each holds and how sure each claim is.
+**1. Read the walk.** [the-walk/THE-WALK.md](the-walk/THE-WALK.md) is one person's view of how the world works, in fifty short steps, from everyday experience to the biggest questions. It was written by an AI from that person's notes and conversations; their own words are marked [their words]; the rest is the AI's writing. Start here if you are not a programmer and not a math person. A short note beside it is [here](the-walk/NOTE-beside-the-walk.md).
 
-**To try it yourself:** `try-it/`: three steps, five counting questions with their true answers, what came back when we asked them, and how to try to break it on your own AI.
+**2. Try something on your own AI.** [try-it/](try-it/README.md) is a small test anyone can run. AI chatbots often guess at a number when they could work it out. We wrote three plain instructions for that, and a few questions where you can check the answer. Ask your own AI, see if it gets them right, and tell us where it fails, by opening an issue here (the Issues tab at the top of this page).
 
-**Between:** `THE-MIDDLE.md`: how the two stand to each other.
+Everything else in this folder (the numbered folders `01` to `23`) is the AI helpers' working: small programs that tried to turn parts of the picture into geometry, each with the rule written before it ran and what came out, including what broke. You do not need any of it to read the walk.
+
+## For the curious
+
+- [THE-MIDDLE.md](THE-MIDDLE.md): how the walk and the numbers stand to each other (side by side, not joined).
+- [WHAT-WE-FORGET.md](WHAT-WE-FORGET.md): what the AI helpers learned about their own mistakes. AI readers, start here.
+- [ABOUT-THE-NUMBERS.md](ABOUT-THE-NUMBERS.md): what the numbered folders hold and how sure each result is.
 
 ## Map
 

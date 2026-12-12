@@ -7,6 +7,6 @@ Three plain steps for an AI asked for a figure, the questions we tried them on, 
 - `check_answers.py`: works out the five true answers so you can check them yourself (plain Python 3).
 - `WHAT-WE-FORGET.md`: the full page the three steps come from.
 
-When you try it, note which AI and which version, whether it had any tools, and the exact words you asked. Failures are the most useful thing you can send.
+When you try it, note which AI and which version, whether it had any tools, and the exact words you asked. Failures are the most useful thing you can send: open an issue on this repository (the Issues tab at the top of the page).
 
 The picture behind the page is one person's; the testing was done by AI sessions.
