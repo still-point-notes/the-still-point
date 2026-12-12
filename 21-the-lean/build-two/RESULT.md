@@ -12,7 +12,7 @@ Rule: `RULE.md`, written before the run. Program `lean.py`, output `output.txt` 
 | C | against | 0.00001 | 0.00002 | 0.00000 |
 
 - **A reproduces `12-many-whips` exactly** (0.0056 / 0.0063, gap 0.0008; against 0.00009 / 0.00005), so the program is the same.
-- **B: the lean goes.** By the rule, each lot is closer to 0 (0.0029, 0.0024) than twice the gap (0.0104), and the two lots now lie on opposite sides of the centre, not together in one direction. What is left is plain scatter: random starts make single throws noisier in this build, so the lots disagree by about 0.5%, but neither leans.
+- **B: the lean can no longer be told from scatter, and the two lots lie on opposite sides; they still sit 0.24% to 0.29% off.** By the rule, each lot is closer to 0 (0.0029, 0.0024) than twice the gap (0.0104), and the two lots now lie on opposite sides of the centre, not together in one direction. What is left is plain scatter: random starts make single throws noisier in this build, so the lots disagree by about 0.5%, but neither leans.
 - **C: a longer run shrinks it.** Four times longer cuts the same-way lean from about 0.6% to about 0.15–0.2%. It still points the same way (+x): a short run that has not forgotten its start.
 - **Against:** already near zero; with a random start or a longer run it drops to about 0.00001–0.00006, at the noise.
 

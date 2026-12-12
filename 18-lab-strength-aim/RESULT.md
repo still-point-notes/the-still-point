@@ -4,6 +4,8 @@ Rule written first: `RULE.md`. Output `out.txt`. A seat's own whip, alongside th
 
 ## The trade-off is real, and it is the way of turning
 
+*Taken back: see the head of this folder's README and the front page, under Broke.*
+
 At the crack, an arm turning the other way throws the tip backward. So:
 
 | | Strength of the crack (share of the most possible) | Aim |

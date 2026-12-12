@@ -14,7 +14,7 @@ The first release said that averaged whips agree on a point slightly off the cen
 
 - With each arm started at its own angle, two lots of 729 point different ways and sit within their own scatter, for both whips. Build one: same way 0.009% and 0.008% of the reach off the centre; against 0.012% and 0.006%. Build two: same way 0.29% and 0.24%, on opposite sides; against 0.006% and 0.001%.
 - Started in line, the lots lean together in one direction, and a longer run shrinks the lean.
-- So the lean is not a property of the whip. It was made by how the whips were thrown.
+- So in these two builds the lean goes with the start, not with the whip. It was made by how the whips were thrown.
 
 ## Where they disagree
 

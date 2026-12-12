@@ -19,7 +19,7 @@ Rule written first: `RULE.md` (not blind to the votes; Vote A was made in this w
 2. **Against beats same.** Every set does better with each arm turning against the one before. Turning the same way, A cracks on one spot and cannot triangulate at all; C and D miss the 0.02 line.
 3. **Vote D's own drop line.** It said: drop this if 3 to 2 exactly does as well. Against, the exact chords miss by 0.0120 and D by 0.0128: as well. But D spreads its cracks all the way round (gap 7 degrees against 70), and turning the same way D misses by 0.034 where the exact chords miss by 0.090. So: dropped on the miss, ahead on the spread.
 4. **The golden ratio as a speed is the worst walker** here, as in the designer's whip. As a shrink it is what lets the whip fold home.
-5. **The straight line home (the gun).** At the 1.618 shrink every set's tip passes within one ten-thousandth of 0 at some moment in 300 rounds. With a shrink of 32 none can: the bolos are too short to reach back, and the tip never comes nearer than 94% of full reach.
+5. **The straight line home ("the gun" is our name).** At the 1.618 shrink every set's tip passes within one ten-thousandth of 0 at some moment in 300 rounds. With a shrink of 32 none can: the bolos are too short to reach back, and the tip never comes nearer than 94% of full reach.
 
 ## A thing that makes part of this run say little, kept
 

@@ -13,4 +13,4 @@ Each speed of G a little slow, as is, or a little fast, every combination once (
 ## 729 whips (RULE-729.md first; w729.py, output-729.txt)
 - 9 x 9 x 9 grid: averaged centre misses by 1.1% (keeps a lean, as the 27-cube did). *Held.*
 - Two separate random batches of 729: averaged centres at (0.0052, -0.0019) and (0.0060, -0.0019), misses 0.56% and 0.63%; **0.08% apart**. *Within 0.5% of each other: held. Within 0.5% of 0: just broke.*
-So 729 makes the result repeatable, and what repeats is not exactly 0: it is this whip's own lean, about 0.006 of reach toward one side, the same both times. Averaging removes the scatter and leaves the tilt; the tilt is the repeatable number.
+So at 729 two lots agreed, and what they agreed on is not exactly 0: about 0.006 of reach toward one side, the same both times. *Note added later: the two lots shared one start, so their agreement is less than two separate looks; 729 was not set beside 700 or 800; and the lean was later found to come from the shared start, not the whip (`21-the-lean`).*

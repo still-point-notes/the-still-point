@@ -22,7 +22,7 @@ The lean points almost straight back along the starting line (about 164 to 180 d
 The exact whip 1, -2, 4 behaves the same way: un-nudged it misses by 0.00006; a crowd nudged 3% leans 0.00098; the same crowd with each arm started at its own angle leans 0.00005, inside the noise.
 
 ## What this means for folder 19
-- "Many whips factor to the same thing" stands. With scrambled starts, or long runs, the thing they factor to is the centre itself, to within the noise.
+- Many whips, averaged, land on one point; with scrambled starts or long runs that point is the centre, to within the noise.
 - The 0.0007 floor was made by how the whips were thrown there, not by whips. It is not a constant of anything.
 - The 729 line (how many it takes for separate lots to agree) was not rerun here.
 

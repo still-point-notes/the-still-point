@@ -1,6 +1,6 @@
 # The whip, the lab's method: what came out
 
-Rule written first: `RULE.md`, SHA256 3E4214EFB56A612905FCD2309B38BC78363CB9E7088C29DA3CCABFAF296848F0. Program `whip.py`, output `whip-out.txt`. 44,000 throws. A seat's own method.
+Rule written first: `RULE.md`, SHA256 3E4214EFB56A612905FCD2309B38BC78363CB9E7088C29DA3CCABFAF296848F0 (as sealed; the released file had private wording, a date and a heading changed, so it no longer matches). Program `whip.py`, output `whip-out.txt`. 44,000 throws. A seat's own method.
 
 ## 1. The count: the three and the four come straight out of the step
 
@@ -22,7 +22,7 @@ Not new: a path drawn by turning arms has m matching sides when every speed leav
 - Never, for any whip, once the shrink q is past the golden cut, 1.618. Expected beforehand by plain geometry; held in every throw.
 - **Every whip with an even step passes exactly through the centre at the golden cut itself**, both ways of turning, all twelve of them. At that moment the whip is folded flat: handle out, both bolos straight back.
 - Whips with an odd step do not do that. Some pass the centre at other shrinks (1.34, 1.46, 1.52 ...), each its own.
-- **The three and the four differ here.** The against-whip of count 3 (step 2) comes home to the centre, at the golden cut and nowhere else. The against-whip of count 4 (step 3) never comes home to the centre at any shrink.
+- **The three and the four (chosen because we were looking for them) differ here.** The against-whip of count 3 (step 2) comes home to the centre, at the golden cut and nowhere else. The against-whip of count 4 (step 3) never comes home to the centre at any shrink.
 
 ## 3. Edges
 

@@ -13,7 +13,7 @@ Rule written first: `RULE.md`. Program `many.py`, output `out.txt`. 13,122 rando
 
 ## What it says
 
-1. **729 is where it turns.** By the line I set beforehand, 729 lands exactly on it (0.00020 against 0.0002; the program marks it "no" by a hair) and 2187 is clearly through. So 9 x 9 x 9 is the number at which six separate lots first come out as good as the same. Said straight beside it: the line of 0.0002 was my choice, and a line a little looser would say 729 and a little tighter 2187.
+1. **No number is a cliff; with my line, it falls at 729.** By the line I set beforehand, 729 lands exactly on it (0.00020 against 0.0002; the program marks it "no" by a hair) and 2187 is clearly through. So 9 x 9 x 9 is the number at which six separate lots first come out as good as the same. Said straight beside it: the line of 0.0002 was my choice, and a line a little looser would say 729 and a little tighter 2187.
 2. **The lots agree better and better; the gap shrinks about 1.7 times at each step up** (1.5, 1.9, 2.2, 1.8), which is what plain chance gives. No number is a cliff. More is always steadier.
 3. **But the miss stops shrinking.** From 243 on, the averaged centre sits about 0.0007 from the true centre however many are thrown; all 13,122 together land at 0.00068. So what the whips repeat is one exact point, and that point is a hair to one side of 0. The whips share a small lean that no number of them removes.
 4. **The grids:** 9 x 9 x 9 lands at 0.00060, the same place as random lots of 729. 3 x 3 x 3 lands at 0.00051. Laying the whips out as a grid neither helps nor hurts, as in the comparison in ..\compare.

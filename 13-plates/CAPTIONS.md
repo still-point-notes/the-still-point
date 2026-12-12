@@ -16,7 +16,7 @@ Every brain line is a likeness only. Nothing here was tested on a brain, and the
 - **Pendulum:** Pulled aside and let go, it swings to one end and then the other, and now there are two sides where there was one point.
 - **Drop:** The drop goes in, and the water answers by going down in the middle and up all round.
 - **Brain:** One stir, answered from the other side.
-- *Behind it:* checked: every number above the middle has one partner below it, and the two are tied (the pair, a and b). The two ways of turning do two jobs, checked in both whips: turning against gives the better aim, turning the same way gives the full crack.
+- *Behind it:* checked: every number above the middle has one partner below it, and the two are tied (the pair, a and b). (The two ways of turning were once said to do two jobs; that was taken back: some whips of each way have both.)
 
 ## Plate 2. The outer ring
 

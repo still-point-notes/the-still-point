@@ -1,6 +1,6 @@
 # The three equations, what came out
 
-Candidates written first: `CANDIDATES-lab.md`, SHA256 FFC6A2033D334D26DDE2160A84F52179A7EF53052B69C6C905A580CF08A7F1D2. Program `work.py`, output `work-out.txt`. Nothing is proved.
+Candidates written first: `CANDIDATES-lab.md`, SHA256 FFC6A2033D334D26DDE2160A84F52179A7EF53052B69C6C905A580CF08A7F1D2 (as sealed; the released file had private wording and a heading changed, so it no longer matches). Program `work.py`, output `work-out.txt`. Nothing is proved.
 
 ## A. The value of a: all seven forms
 
@@ -14,7 +14,7 @@ Candidates written first: `CANDIDATES-lab.md`, SHA256 FFC6A2033D334D26DDE2160A84
 | A6 | a^b = e^4 | **35.7516** | **yes, worked out** |
 | A7 | a^b = 54 / 55 / 72 | 35.233 / 36.100 / 51.064 | 54 yes; 55 and 72 no |
 
-The one that lands by being worked out, with nothing set by hand, is A6.
+A6 gives a 35.x without a being set by hand; but the target e^4 was chosen, A6 was the one form not written blind, and any target from 53.73 to 54.88 would land in the 35s the same way (see below).
 
 ## The three equations, as they stand after this step
 
@@ -52,11 +52,11 @@ So the two partners are the two resting places of one loop. **b is where everyth
 
 # Second part: the third weave with a c
 
-Candidates written first: `CANDIDATES-2-lab.md`, SHA256 5A31F95739D80935FA72D674930D331B8C2885C86C7B2DB15EA8CBFFC562F7A1. Program `work2.py`, output `work2-out.txt`.
+Candidates written first: `CANDIDATES-2-lab.md`, SHA256 5A31F95739D80935FA72D674930D331B8C2885C86C7B2DB15EA8CBFFC562F7A1 (as sealed; the released file had private wording and a heading changed, so it no longer matches). Program `work2.py`, output `work2-out.txt`.
 
 ## C4 closes. c is the height of the chord
 
-Every pair a, b is the two ends of one level line drawn under one curve. c is how high that line sits. For our pair **c = 0.10004**, very nearly one tenth. At the top of the curve, at e, the chord has shrunk to a single point and c is 1/e.
+Every pair a, b is the two ends of one level line drawn under one curve. c is how high that line sits. For our pair **c = 0.10004**, near a tenth only because a x b x c is exactly 4 (see below). At the top of the curve, at e, the chord has shrunk to a single point and c is 1/e.
 
 **The three pairs**
 - a with c gives ln a (3.5766)
@@ -73,7 +73,7 @@ Every pair a, b is the two ends of one level line drawn under one curve. c is ho
 
 Each point of the first multiplied by its opposite in the second gives exactly **1**. Two triangles, one the upside-down of the other, six points, and every opposite pair makes the whole.
 
-**What is true of every pair, and what picks out a.** The two triangles and the products of 1 hold for 30, for 40, and for 2 and 4 just the same. What holds only at a = 35.7516 is that the three together give a whole number: a x b x c = 4. (At 30 it is 3.87, at 40 it is 4.09, for 2 and 4 it is 2.77.)
+**What is true of every pair, and what picks out a.** The two triangles and the products of 1 hold for 30, for 40, and for 2 and 4 just the same. What holds only at a = 35.7516 is that the three together give a whole number: a x b x c = 4. That is the same statement as a^b = e^4, which is how this a was chosen; it does not pick a out. (At 30 it is 3.87, at 40 it is 4.09, for 2 and 4 it is 2.77.)
 
 ## C5, the pair with minus signs
 
@@ -105,7 +105,7 @@ For every whole a from 3 to 72, the three together (a x b x c) climb slowly from
 | 4 | 35.7516 | **35 and 36** |
 | 5 | 121.27 | past 72 |
 
-So running to 72 gives two rings and no more: three, crossed between 7 and 8; four, crossed between 35 and 36. The third ring (five) lies outside, at 121.
+Since a x b x c rises steadily from e, it must pass 3, 4 and 5 somewhere ("ring" is our name for such a crossing). So running to 72 gives two rings and no more: three, crossed between 7 and 8; four, crossed between 35 and 36. The third ring (five) lies outside, at 121.
 
 For the pendulum, as the lab reads it: the swing starts at e, where the pair is one point and there is no polarity. Swinging out, the first ring it crosses is three (between 7 and 8), the second is four (between 35 and 36), and the third ring is beyond the 72.
 
@@ -164,7 +164,7 @@ What is run was written first: `POLES-what-is-run.md`. Program `poles.py`, outpu
 
 **Exact, at both rings:** the two pulls are tied through the count. ln a times ln b = the count times c. That is 3c at the ring of three and 4c at the ring of four. So the three and the four are in both poles' pulls at once, as was said beforehand.
 
-**Near, not exact, written down as seen:**
+**Near, not exact, written down as seen** (tried in this part: two rings, seven rows, and seven cross-sums between the rings; one reported as near):
 - Ring of three: b = 1.5043, near 3/2, the fifth. Its ghost turn is 270.8 degrees, near three quarter-turns. ln a = 1.994, near 2, so the backward pull is near one half.
 - The two chord heights stand at 2.7134 to 1, near e (2.7183).
 - Ring of four: b = 1.1184; the tone 9/8 is 1.125. Less near.
@@ -190,4 +190,4 @@ By the rule as written: two hits at the fine net, where luck gives about a quart
 
 Put together with the rest: 32:1 is the only whole ratio in the 35s, it stands a third of a turn apart, and its three together are 4.0007. The exact 4 is at 31.967:1, where the turn is 114 degrees. Still two pins, 0.03 apart.
 
-Also seen, from the designer's whole powers of e (re-solved by the log-keeper, not rerun here): the pairing at e^6 gives a = 365.92 with a/b = 359.97.
+Also seen, from the designer's whole powers of e (re-solved by the log-keeper, not rerun here): the pairing at e^6 gives a = 365.92 with a/b = 359.97. How many powers were looked at for numbers like these was not recorded; read them as noticed, not found.

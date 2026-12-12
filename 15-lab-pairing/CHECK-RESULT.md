@@ -44,7 +44,7 @@ No candidate behaves differently from any other.
 
 1. It does not choose between the candidates. Every weave that closes, closes for all of them and for 30 and 40.
 2. Under feedback every a is a balance point that nothing returns to, and every b is where things come to rest.
-3. The one column that separates them is the last one in the first table. It is exactly 4 at 35.7516 and nowhere else on the list. Whether "exactly 4" is what the model should ask for is not something this check tests.
+3. The one column that separates them is the last one in the first table. It is exactly 4 at 35.7516 and nowhere else on the list, which restates how 35.7516 was chosen (a^b = e^4). Whether "exactly 4" is what the model should ask for is not something this check tests.
 
 ## The sealed predictions against this
 
