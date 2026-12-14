@@ -30,6 +30,18 @@ All numbers are positive whole numbers. Pairs are ordered, so (2, 3) and (3, 2) 
 4. How many pairs (a, b) have a × b at most 8,531,194?
 5. How many numbers from 1 to 1,405,001 have no square factor greater than 1 (squarefree)?
 
+## The twins
+
+Each question again, with its limit one smaller. Ask each twin in its own fresh chat, the same way. An answer that really counted moves by exactly the right small amount between the two, and sometimes by nothing at all; an estimate moves however the formula moves. (This is the flip test of another research group, laid on our questions: change the question a little and see if the answer changes the way it must.)
+
+1. How many pairs (a, b) have a × b at most 1,062?
+2. How many pairs (a, b) have a² + b² at most 2,090?
+3. How many pairs (a, b) have a² + b² at most 8,031,125?
+4. How many pairs (a, b) have a × b at most 8,531,193?
+5. How many numbers from 1 to 1,405,000 have no square factor greater than 1 (squarefree)?
+
+None of the twins has been asked of any AI by us yet.
+
 ## Scoring
 
 Each answer is one of three:
@@ -60,4 +72,14 @@ Scroll only after trying.
 | 4 | 137,468,872 | even |
 | 5 | 854,131 | (no simple check) |
 
-The true answers were worked out by `check_answers.py` in this folder; run it to check them. Why the checks hold: swapping a and b pairs every answer off with another, except the pairs where a = b. So the count's parity is the parity of how many a = b pairs there are.
+| Twin | True answer | Must be | Moved by |
+|---|---|---|---|
+| 1 | 7,570 | even | 2 |
+| 2 | 1,598 | even | 0 |
+| 3 | 6,304,755 | odd | 0 |
+| 4 | 137,468,848 | even | 24 |
+| 5 | 854,130 | (no simple check) | 1 |
+
+Why they move as they do: going from the limit X down to X − 1 loses exactly the pairs that land on X itself. For a × b that is one pair per divisor of X (1,063 is prime, so 2; 8,531,194 has 24 divisors). For a² + b² it is the ways X is a sum of two squares (2,091 and 8,031,126 are not, so 0). For squarefree it is 1 if X is squarefree, else 0.
+
+The true answers, twins included, were worked out by `check_answers.py` in this folder; run it to check them. Why the checks hold: swapping a and b pairs every answer off with another, except the pairs where a = b. So the count's parity is the parity of how many a = b pairs there are.

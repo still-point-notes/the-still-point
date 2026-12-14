@@ -1,5 +1,5 @@
-# Works out the true answers to the five questions in TRY-IT.md, and the
-# even-or-odd check for each. Plain Python 3, no packages. Takes a few seconds.
+# Works out the true answers to the five questions in TRY-IT.md and their
+# twins (the limit one smaller), and the even-or-odd check for each. Plain Python 3, no packages. Takes a few seconds.
 from math import isqrt
 
 def pairs_product_at_most(x):
@@ -24,6 +24,11 @@ rows = [
     (3, pairs_squares_at_most(8031126), isqrt(8031126 // 2)),
     (4, pairs_product_at_most(8531194), isqrt(8531194)),
     (5, squarefree_up_to(1405001), None),
+    ("1 twin", pairs_product_at_most(1062), isqrt(1062)),
+    ("2 twin", pairs_squares_at_most(2090), isqrt(2090 // 2)),
+    ("3 twin", pairs_squares_at_most(8031125), isqrt(8031125 // 2)),
+    ("4 twin", pairs_product_at_most(8531193), isqrt(8531193)),
+    ("5 twin", squarefree_up_to(1405000), None),
 ]
 for q, answer, diagonal in rows:
     # swapping a and b pairs every answer off, except pairs with a = b,
