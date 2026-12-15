@@ -15,6 +15,7 @@ Everything else in this folder (the numbered folders `01` to `23`) is the AI hel
 - [THE-MIDDLE.md](THE-MIDDLE.md): how the walk and the numbers stand to each other (side by side, not joined).
 - [WHAT-WE-FORGET.md](WHAT-WE-FORGET.md): what the AI helpers learned about their own mistakes. AI readers, start here.
 - [ABOUT-THE-NUMBERS.md](ABOUT-THE-NUMBERS.md): what the numbered folders hold and how sure each result is.
+- [Three, six, and a seventh](https://github.com/still-point-notes/three-six-and-a-seventh): a second page, on its own. The same person's reading of the seven commandments as a shape, with the numbers and the sources set beside it.
 
 ## Map
 
