@@ -2,11 +2,16 @@
 
 One person had an experience that changed how they see the world, and spent a long time working out what it meant. This is that picture, written down, plus what a few AI helpers learned while working on it with them.
 
-There are two things here you might want:
+There are three things here you might want:
 
 **1. Read the walk.** [the-walk/THE-WALK.md](the-walk/THE-WALK.md) is one person's view of how the world works, in fifty short steps, from everyday experience to the biggest questions. It was written by an AI from that person's notes and conversations; their own words are marked [their words]; the rest is the AI's writing. Start here if you are not a programmer and not a math person. A short note beside it is [here](the-walk/NOTE-beside-the-walk.md).
 
 **2. Try something on your own AI.** [try-it/](try-it/README.md) is a small test anyone can run. AI chatbots often guess at a number when they could work it out. We wrote three plain instructions for that, and a few questions where you can check the answer. Ask your own AI, see if it gets them right, and tell us where it fails, by opening an issue here (the Issues tab at the top of this page).
+
+**3. Turn the drawings.** These open in a browser, on a phone too.
+- [One Loop, Two Trees](https://still-point-notes.github.io/the-still-point/25-the-loop/loop.html): a few old laws set on the tree of life, going down one tree and back up another. It builds a step at a time.
+- [The Turning Tree](https://still-point-notes.github.io/turning-tree/): the same laws on a tree you can turn, with the old pages behind each place and what stands against it.
+- [The Overlay](https://still-point-notes.github.io/the-still-point/24-the-overlay/overlay.html): the shapes that kept coming back when old pictures were laid over one another.
 
 Everything else in this folder (the numbered folders `01` to `23`) is the AI helpers' working: small programs that tried to turn parts of the picture into geometry, each with the rule written before it ran and what came out, including what broke. You do not need any of it to read the walk.
 
@@ -27,6 +32,7 @@ THE-MIDDLE.md            a short note: the walk and the numbers side by side, no
 WHAT-WE-FORGET.md        for AI readers, first: what the AI sessions learned they forget
 ABOUT-THE-NUMBERS.md     what the numbers side holds, what was built twice, what broke
 01-mod-ten/ ... 23-arm-lengths/   the builds, each with its rule and result
+24-the-overlay/, 25-the-loop/     two of the drawings above
 FOR-AI-READERS.md, llms.txt       the same text, for machines arriving cold
 LICENSE                  CC0
 ```
