@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>One Loop, Two Trees</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;background:#0b0e1a;color:#efe8d8;font-family:Georgia,'Times New Roman',serif}
+main{max-width:960px;margin:0 auto;padding:.8rem 1rem 2rem;box-sizing:border-box}
+h1{font-weight:400;font-size:1.7rem;margin:.2rem 0;text-align:center}
+canvas{width:100%;display:block;cursor:grab;touch-action:pan-y}
+#say{max-width:680px;margin:.2rem auto 0;text-align:center;font-size:1.15rem;line-height:1.5;min-height:6.2em}
+#say b{font-weight:400;font-size:1.35rem;display:block;margin-bottom:.15rem}
+.row{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.5rem;align-items:center}
+button{background:transparent;color:#efe8d8;border:1px solid #6d6a78;border-radius:4px;padding:.55rem 1rem;font:inherit;cursor:pointer}
+button:hover{border-color:#efe8d8}button:disabled{opacity:.35;cursor:default}
+button.main{background:#e8bd6a;color:#14110a;border-color:#e8bd6a}
+button[aria-pressed="true"]{background:#efe8d8;color:#0b0e1a}
+button:focus-visible,summary:focus-visible{outline:2px solid #8ec5f2;outline-offset:2px}
+#dots{font-size:.95rem;color:#a9a6b3;min-width:3.4em;text-align:center}
+.key{font-size:.95rem;color:#c9c4b8;margin-top:.9rem}.key a{color:#8ec5f2;margin:0 .5rem}.key span{white-space:nowrap}.key i{display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-right:.35em}
+details{max-width:640px;margin:1.4rem auto 0;border-top:1px solid #34374a;padding-top:.7rem;color:#c9c4b8;line-height:1.5}summary{cursor:pointer}li{margin:.3rem 0}
+</style></head><body><main>
+<h1>One Loop, Two Trees</h1>
+<canvas id="c" role="img" aria-label="Two trees of life joined head to foot in one standing loop. Eleven laws go down the front tree and come back up the rear one in different places. Drag sideways to turn it. Tap a law to see both its places."></canvas>
+<div id="say" aria-live="polite"></div>
+<div class="row"><button type="button" id="back">Back</button><span id="dots"></span><button type="button" id="next" class="main">Next</button></div>
+<div class="row"><button type="button" id="turn" aria-pressed="false">Turn</button><button type="button" id="pause" aria-pressed="false">Pause</button><button type="button" id="slow" aria-pressed="false">Slow</button><button type="button" id="front">Front</button><button type="button" id="side">Side</button><button type="button" id="rear">Behind</button></div>
+<div class="row key"><span><i style="background:#f0c063"></i>first three</span><span><i style="background:#f08a6b"></i>second three</span><span><i style="background:#8fe0b0"></i>the seventh</span><span><i style="background:#8ec5f2"></i>the patriarchs</span><span><i style="background:#ffffff"></i>the Torah</span></div>
+<details><summary>Where each part comes from, and what stands against it</summary><ul>
+<li><b>The order the laws were given:</b> Maimonides, <i>Laws of Kings</i> 9:1. Six to Adam, the limb to Noah, then circumcision, the tithe and the sinew, then the Torah through Moses.</li>
+<li><b>The first tree, the two sets of three, and the loop:</b> the author's reading.</li>
+<li><b>The second tree, its lower seven places:</b> the layout given by Yirmeyahu Bindman.</li>
+<li><b>Circumcision and the sinew near its head:</b> follows Moses Cordovero, who says that on the way back each place takes the name of its mirror, counted from the other end: the crown with the foot, the second with the second from last.</li>
+<li><b>The four overlapping trees:</b> the ladder in Z'ev ben Shimon Halevi's books. Bending it into a ring is done here.</li>
+<li><b>The Torah before the world:</b> the opening of <i>Genesis Rabbah</i>.</li>
+<li><b>The Turning Tree</b> turns the same laws another way. It uses Cordovero's turn alone, so its way back does not match the second tree here.</li></ul>
+<p><b>What stands against it</b></p><ul>
+<li>The same passage of Maimonides gives Abraham, Isaac and Jacob a daily prayer each, and gives Amram more commandments in Egypt. Both are left out here.</li>
+<li>The tithe at Da'at is a guess. It was the one place left over.</li>
+<li>Cordovero is speaking of places, not laws.</li>
+<li>Halevi's ladder has a top and a bottom. He does not join them in the drawing used here.</li></ul></details>
+<p class="row key"><a href="https://still-point-notes.github.io/turning-tree/">The Turning Tree</a><a href="../24-the-overlay/overlay.html">The Overlay</a><a href="../">The still point</a></p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},c=$('c'),g=c.getContext('2d',{alpha:false}),T=Math.PI*2;
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* places: [name, side, steps down from the crown] */
+var P={K:['Keter',0,0],C:['Chokhmah',1,1],B:['Binah',-1,1],D:["Da'at",0,2],H:['Chesed',1,3],G:['Gevurah',-1,3],T:['Tiferet',0,4],N:['Netzach',1,5],O:['Hod',-1,5],Y:['Yesod',0,6],M:['Malkhut',0,8]};
+var ORDER='KCBDHGTNOYM'.split('');
+var PATHS='KC KB KT CB CT CH BT BG HG HT HN GT GO TN TY TO NO NY NM OY OM YM'.split(' ');
+/* laws: [short name, colour, place in tree one, place in tree two, what it says] */
+var GOLD='#f0c063',CORAL='#f08a6b',GREEN='#8fe0b0',BLUE='#8ec5f2',WHITE='#ffffff';
+var LAW={
+courts:['Courts',GOLD,'K','M','Set up courts of law.'],
+name:['The Name',GOLD,'C','O','Do not curse the Name.'],
+gods:['Other gods',GOLD,'B','N','Have no other gods.'],
+limb:['The limb',GREEN,'D','Y','Do not eat a limb torn from a living animal.'],
+rel:['Relations',CORAL,'H','H','No forbidden unions.'],
+blood:['Bloodshed',CORAL,'G','G','Do not murder.'],
+steal:['Stealing',CORAL,'T','T','Do not steal.'],
+tithe:['The tithe',BLUE,'N','D','Isaac: give a tenth.'],
+sinew:['The sinew',BLUE,'O','B','Jacob: do not eat the sinew of the thigh.'],
+circ:['Circumcision',BLUE,'Y','C','Abraham: the covenant in the flesh.'],
+torah:['The Torah',WHITE,'M','K','Moses: all 613.']};
+var KEYS=Object.keys(LAW),AT={1:{},2:{}};KEYS.forEach(function(k){AT[1][LAW[k][2]]=k;AT[2][LAW[k][3]]=k;});
+/* each step: title, words, laws shown on tree one, [second tree's frame, second tree's laws, lights], view */
+var SIX=['courts','name','gods','rel','blood','steal'],SEV=SIX.concat('limb'),TEN=SEV.concat('circ','tithe','sinew'),ALL=TEN.concat('torah');
+var ST=[
+['Six laws','Given to Adam. Two sets of three: one pointing up, one pointing down.',SIX,0,0,0,.0],
+['The seventh','Given to Noah. It sits behind the six, at their heart, in the place that is not counted.',SEV,0,0,0,.0],
+['The patriarchs','Abraham, Isaac and Jacob each add one. The tree grows legs.',TEN,0,0,0,.0],
+['The Torah','Through Moses, all 613. The light has come the whole way down, from seven laws to everything.',ALL,0,0,1,.0],
+['The turn','It does not stop at the ground. The foot of the first tree is the head of a second, going back up behind it.',ALL,1,0,1,.95],
+['The same laws again','They cross over and fill the second tree, each in a new place. Seven below, the patriarchs above, the Torah as the crown.',ALL,1,1,0,.95],
+['The circle closes','The second tree ends on courts. That is where the first one began.',ALL,1,1,2,.95],
+['Four trees in the ring',"Z'ev ben Shimon Halevi draws four trees overlapping in a ladder: the foot of one is the heart of the next and the crown of the third. Bend his ladder into a ring and it fits this loop. Two of his trees are these two. The other two begin at stealing.",ALL,1,1,0,.95,1],
+['Which came first?','The seven lead to the Torah, and the Torah was there before the seven. Run it either way round: each one is the source of the other.',ALL,1,1,3,.95]];
+var step=0,sel=null,yaw=0,pitch=.1,ty=0,tp=.1,turning=false,paused=false,drag=null,moved=0,slow=false,W,H,S,dpr=1,last=0,u=0,seen=true,spot=[];
+var a1={},a2={},mv=0,frame2=0,tri=0,heart=0,lit=0,lit2=0,chord=0,ladder=0;KEYS.forEach(function(k){a1[k]=0;a2[k]=0;});
+
+/* the loop: height falls evenly down the front and rises evenly up the back */
+var DEEP=2.5,WIDE=1.55;
+function pos(tree,side,t){var y=tree===1?4-t:-4+t,z=DEEP*Math.pow(Math.max(0,1-Math.pow(Math.abs(y)/4,3)),1/3);return[side*WIDE,y,tree===1?z:-z];}
+function place(tree,p){return pos(tree,P[p][1],P[p][2]);}
+var cy=1,sy=0,cp=1,sp=0;
+function pr(p){var X=p[0]*cy-p[2]*sy,Z=p[0]*sy+p[2]*cy,Y=p[1]*cp+Z*sp*.999,Z2=Z*cp-p[1]*sp,f=24/(24-Z2);return[W/2+X*S*f,H/2-Y*S*f,Z2,f];}
+/* the loop as one road, 16 steps round, so a tree can start anywhere on it */
+function ring(side,v){v=((v%16)+16)%16;return v<=8?pos(1,side,v):pos(2,side,v-8);}
+var MORE=[[4,'#b99cf0'],[12,'#62d0c4']];
+function between(al){if(al<.01)return;MORE.forEach(function(m){PATHS.forEach(function(p){var a=P[p[0]],b=P[p[1]],n=24,z=0;g.beginPath();for(var i=0;i<=n;i++){var v=i/n,q=pr(ring(a[1]+(b[1]-a[1])*v,m[0]+a[2]+(b[2]-a[2])*v));z+=q[2];i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);}
+  g.globalAlpha=al*.95*dim(z/(n+1));g.strokeStyle=m[1];g.lineWidth=2;g.stroke();});
+ [-1,1].forEach(function(sd){var q=pr(ring(sd,m[0]+3));g.globalAlpha=al*dim(q[2]);g.beginPath();g.arc(q[0],q[1],S*.13*q[3],0,T);g.fillStyle='#0b0e1a';g.fill();g.strokeStyle=m[1];g.lineWidth=2;g.stroke();});});
+ g.globalAlpha=1;}
+/* the four meeting points: each is a head, a heart and a foot at once */
+function meets(al){if(al<.01)return;[0,4,8,12].forEach(function(v){var q=pr(ring(0,v));g.globalAlpha=al*Math.max(.6,dim(q[2]));g.beginPath();g.arc(q[0],q[1],S*.36*q[3],0,T);g.strokeStyle='#ffffff';g.lineWidth=2;g.stroke();});g.globalAlpha=1;}
+/* shade by depth: far things are dimmer, never gone */
+function dim(z){return .5+.5*Math.max(0,Math.min(1,(z+3)/6));}
+function seg(a,b,n,al,col,w){/* along the surface, so the paths bend with the loop */
+ g.beginPath();var z=0;n*=2;for(var i=0;i<=n;i++){var v=i/n;if(a[2]===0)v*=v*v;else if(b[2]===8)v=1-Math.pow(1-v,3);var q=pr(pos(a[0],a[1]+(b[1]-a[1])*v,a[2]+(b[2]-a[2])*v));z+=q[2];i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);}
+ g.globalAlpha=al*dim(z/(n+1));g.strokeStyle=col;g.lineWidth=w;g.stroke();g.globalAlpha=1;}
+function pt(tree,p){return[tree,P[p][1],P[p][2]];}
+/* soft lights, drawn once and stamped */
+var glow={};[GOLD,CORAL,GREEN,BLUE,WHITE].forEach(function(col){var k=document.createElement('canvas');k.width=k.height=128;var q=k.getContext('2d'),r=q.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,col);r.addColorStop(.18,col+'99');r.addColorStop(.5,col+'22');r.addColorStop(1,col+'00');q.fillStyle=r;q.fillRect(0,0,128,128);glow[col]=k;});
+function stamp(q,r,col,al){if(al<=.01)return;g.globalAlpha=Math.min(1,al);g.drawImage(glow[col],q[0]-r,q[1]-r,2*r,2*r);g.globalAlpha=1;}
+/* the light's road: down tree one, up tree two, 20 stops */
+var ROAD=ORDER.map(function(p){return pt(1,p);}).concat(ORDER.slice(1,-1).map(function(p){return pt(2,p);}));
+var RL=ORDER.map(function(p){return AT[1][p];}).concat(ORDER.slice(1,-1).map(function(p){return AT[2][p];}));
+function along(v){v=((v%20)+20)%20;var i=Math.floor(v),f=v-i,a=ROAD[i],b=ROAD[(i+1)%20];f=f*f*(3-2*f);
+ var A=a,B=b;if(i===10)A=[2,0,0];if(i===19)B=[2,0,8];return pos(A[0],A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f);}
+function near(v,i){var d=Math.abs(((v-i)%20+30)%20-10);return Math.max(0,1-d/.75);}
+function face(tree,ps,col,al){if(al<=.01)return;var z=0;g.beginPath();ps.forEach(function(p,j){var a=pt(tree,p),b=pt(tree,ps[(j+1)%3]);for(var i=0;i<12;i++){var v=i/12,q=pr(pos(tree,a[1]+(b[1]-a[1])*v,a[2]+(b[2]-a[2])*v));(i||j)?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);}});g.closePath();g.globalAlpha=al*.16;g.fillStyle=col;g.fill();g.globalAlpha=al*.9;g.strokeStyle=col;g.lineWidth=2;g.stroke();g.globalAlpha=1;}
+function label(t1,t2,q,al,col,hot,up){var big=Math.max(12,Math.min(17,S*.3)),y=up?q[1]-S*.24-big*.95:q[1]+S*.24+big*.8;g.globalAlpha=al;g.textAlign='center';g.lineJoin='round';g.strokeStyle='#0b0e1a';g.lineWidth=5;
+ g.font=big+'px Georgia,serif';g.strokeText(t1,q[0],y);g.fillStyle=hot?'#fff':col;g.fillText(t1,q[0],y);
+ var s=Math.max(10.5,big*.74);g.font='italic '+s+'px Georgia,serif';g.strokeText(t2,q[0],y+big*.95);g.fillStyle='#b9b5c4';g.fillText(t2,q[0],y+big*.95);g.globalAlpha=1;}
+
+function draw(){
+ cy=Math.cos(yaw);sy=Math.sin(yaw);cp=Math.cos(pitch);sp=Math.sin(pitch);
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0b0e1a';g.fillRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
+ var full=Math.min(1,a1.torah+.0);
+ /* frames */
+ PATHS.forEach(function(p){var A=pt(1,p[0]),B=pt(1,p[1]),ka=AT[1][p[0]],kb=AT[1][p[1]];seg(A,B,14,.5*Math.min(a1[ka],a1[kb]),'#8b88a0',1.3);if(frame2>.01)seg(pt(2,p[0]),pt(2,p[1]),14,.5*frame2,'#8b88a0',1.3);});
+ between(ladder);
+ face(1,['K','C','B'],GOLD,tri*a1.courts);face(1,['H','G','T'],CORAL,tri*a1.steal);
+ /* the seventh reaches all six */
+ if(heart>.01)'KCBHGT'.split('').forEach(function(p){seg(pt(1,'D'),pt(1,p),10,.75*heart*a1.limb,GREEN,1.6);});
+ /* each law's thread from its first place to its second */
+ KEYS.forEach(function(k){var L=LAW[k];if(k==='courts'||k==='torah')return;var al=chord*(sel?(sel===k?1:.07):step>5?.17:.4)*(1-.9*ladder)*a2[k];if(al<.01)return;var a=pr(place(1,L[2])),b=pr(place(2,L[3]));g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.globalAlpha=al;g.strokeStyle=L[1];g.lineWidth=sel===k?3:1.4;g.stroke();g.globalAlpha=1;});
+ /* lights */
+ g.globalCompositeOperation='lighter';var heads=[];
+ if(lit>.01)heads.push([lightAt(),1,lit]);if(lit2>.01)heads.push([-lightAt(),-1,lit2]);
+ heads.forEach(function(h){for(var i=34;i>=0;i--){var v=h[0]-h[1]*i*.055;if(ST[step][5]===1&&(v<0||v>10))continue;var q=pr(along(v)),f=1-i/35;stamp(q,S*(.1+.42*f*f)*q[3],h[1]>0?WHITE:BLUE,h[2]*f*f*.75*dim(q[2]));}});
+ g.globalCompositeOperation='source-over';
+ /* places and laws, far ones first */
+ var N=[];spot=[];
+ KEYS.forEach(function(k){var L=LAW[k];if(a1[k]>.01)N.push({k:k,p:place(1,L[2]),al:a1[k],n:P[L[2]][0],i:ORDER.indexOf(L[2]),t:1});
+  if(k!=='courts'&&k!=='torah'&&a2[k]>.01){var a=place(1,L[2]),b=place(2,L[3]),e=mv*mv*(3-2*mv);N.push({k:k,p:[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,a[2]+(b[2]-a[2])*e],al:a2[k],n:P[L[3]][0],i:10+ORDER.indexOf(L[3]),t:2});}});
+ if(frame2>.01&&mv<.98)ORDER.slice(1,-1).forEach(function(p){N.push({e:1,p:place(2,p),al:frame2*(1-mv),n:P[p][0],t:2});});
+ N.forEach(function(n){n.q=pr(n.p);});N.sort(function(a,b){return a.q[2]-b.q[2];});
+ N.forEach(function(n){var q=n.q,r=S*.21*q[3],d=n.k==='torah'||n.k==='courts'?1:dim(q[2]),al=n.al*d;
+  if(n.e){g.globalAlpha=al*.8;g.beginPath();g.arc(q[0],q[1],r*.8,0,T);g.fillStyle='#0b0e1a';g.fill();g.strokeStyle='#8b88a0';g.lineWidth=1.3;g.stroke();g.globalAlpha=1;return;}
+  var L=LAW[n.k],hot=0;heads.forEach(function(h){hot=Math.max(hot,near(h[0],n.i)*h[2]);});
+  var on=sel===n.k,off=sel&&!on;if(off)al*=.4;
+  if(n.k==='torah'||n.k==='courts')r*=1.25;
+  g.globalCompositeOperation='lighter';stamp(q,r*(2.6+2.2*hot+(on?1.8:0)),L[1],al*(.5+.5*hot+(on?.4:0)));g.globalCompositeOperation='source-over';
+  g.globalAlpha=Math.min(1,n.al*(off?.4:1));g.beginPath();g.arc(q[0],q[1],r,0,T);g.fillStyle='#0b0e1a';g.fill();g.globalAlpha*=d;g.fillStyle=L[1];g.fill();g.globalAlpha=1;
+  if(n.k==='limb'&&n.t===1){g.globalAlpha=al;g.beginPath();g.arc(q[0],q[1],r*1.45,0,T);g.setLineDash([3,4]);g.strokeStyle=GREEN;g.lineWidth=1.3;g.stroke();g.setLineDash([]);g.globalAlpha=1;}
+  spot.push([q[0],q[1],n.k]);});
+ meets(ladder);
+ N.forEach(function(n){if(n.e)return;var L=LAW[n.k],on=sel===n.k,two=n.n;if(n.k==='torah'&&frame2>.5)two='Malkhut, and Keter';if(n.k==='courts'&&mv>.5)two='Keter, and Malkhut';
+  var al=n.al*(sel?(on?1:.18):n.k==='torah'||n.k==='courts'?1:Math.max(.28,Math.min(1,.62+n.q[2]*.22)));if(frame2<.3)al=n.al;label(L[0],two,n.q,al,L[1],on,n.k==='courts');});
+}
+function lightAt(){return ST[step][5]===1?Math.min(10.8,u%13):u;}
+function ease(v,to,d,k){return calm||Math.abs(to-v)<.001?to:v+(to-v)*(1-Math.exp(-d*k));}
+function tick(now){requestAnimationFrame(tick);var d=Math.min(100,Math.max(0,now-last))/1000;last=now;if(!seen)return;var s=ST[step];
+ KEYS.forEach(function(k,i){a1[k]=ease(a1[k],s[2].indexOf(k)>=0?1:0,d,3.2);a2[k]=ease(a2[k],s[4]?1:0,d,3);});
+ frame2=ease(frame2,s[3],d,2.4);tri=ease(tri,step<2?1:step<4?.35:0,d,3);heart=ease(heart,step===1?1:0,d,3);chord=ease(chord,s[4]?1:0,d,2);ladder=ease(ladder,s[7]?1:0,d,2);
+ if(s[4])mv=calm?1:Math.min(1,mv+d/(slow?5:2.6));else mv=calm?0:Math.max(0,mv-d/1);
+ lit=ease(lit,s[5]?1:0,d,3);lit2=ease(lit2,s[5]===3?1:0,d,3);
+ if(!calm&&!paused)u+=d*(slow?.55:1.5);if(turning&&!paused&&!drag&&!calm)ty+=d*(slow?.12:.3);
+ var e=calm?1:1-Math.exp(-d*(drag?18:3.4));yaw+=(ty-yaw)*e;pitch+=(tp-pitch)*e;if(!turning||paused){if(Math.abs(ty-yaw)<.001)yaw=ty;if(Math.abs(tp-pitch)<.001)pitch=tp;}draw();}
+function words(){var s=ST[step];if(sel){var L=LAW[sel];$('say').innerHTML='<b style="color:'+L[1]+'">'+L[0]+'</b>'+L[4]+'<br>First tree: '+P[L[2]][0]+'. Second tree: '+P[L[3]][0]+'.';}
+ else $('say').innerHTML='<b>'+s[0]+'</b>'+s[1];$('dots').textContent=(step+1)+' of '+ST.length;$('back').disabled=step===0;$('next').textContent=step===ST.length-1?'From the start':'Next';}
+function look(v){setTurn(false);ty=v+T*Math.round((yaw-v)/T);tp=.1;}
+function setTurn(v){turning=v;$('turn').setAttribute('aria-pressed',v);}
+function go(n){setPause(false);step=(n+ST.length)%ST.length;sel=null;u=ST[step][5]===1?0:u%20;look(ST[step][6]);if(step>=6&&!calm)setTurn(true);words();}
+$('next').onclick=function(){go(step+1);};$('back').onclick=function(){if(step)go(step-1);};
+$('turn').onclick=function(){if(paused){setPause(false);setTurn(true);}else setTurn(!turning);};function setPause(v){paused=v;$('pause').setAttribute('aria-pressed',v);}
+$('pause').onclick=function(){setPause(!paused);};$('slow').onclick=function(){slow=!slow;this.setAttribute('aria-pressed',slow);};
+$('front').onclick=function(){look(0);};$('side').onclick=function(){look(1.2);};$('rear').onclick=function(){look(Math.PI);};
+c.onpointerdown=function(e){drag=[e.clientX,e.clientY];moved=0;ty=yaw;tp=pitch;c.setPointerCapture(e.pointerId);};
+c.onpointermove=function(e){if(!drag)return;var x=e.clientX-drag[0],y=e.clientY-drag[1];moved+=Math.abs(x)+Math.abs(y);if(moved>6){setTurn(false);ty+=x*.008;tp=Math.max(-.7,Math.min(.7,tp+y*.005));}drag=[e.clientX,e.clientY];};
+c.onpointerup=function(e){if(drag&&moved<=6){var r=c.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top,b=34,hit=null;spot.forEach(function(s){var d=Math.hypot(s[0]-X,s[1]+(s[2]==='courts'?-12:10)-Y);if(d<=b){b=d;hit=s[2];}});sel=hit===sel?null:hit;words();}drag=null;};
+c.onpointercancel=function(){drag=null;};
+addEventListener('keydown',function(e){if(e.target.tagName==='BUTTON'&&e.key===' ')return;if(e.key==='ArrowRight')go(Math.min(ST.length-1,step+1));if(e.key==='ArrowLeft')go(Math.max(0,step-1));});
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=c.clientWidth;H=Math.round(Math.max(430,Math.min(innerHeight*.72,W*1.35,780)));c.style.height=H+'px';c.width=W*dpr;c.height=H*dpr;S=Math.min(H/9.9,W/6.6);draw();}
+if(window.IntersectionObserver)new IntersectionObserver(function(v){seen=v[v.length-1].isIntersecting;}).observe(c);
+addEventListener('resize',size);words();size();requestAnimationFrame(tick);
+})();
+</script></body></html>
