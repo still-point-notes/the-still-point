@@ -47,7 +47,7 @@ Asked after the second build, which found the same-way whip with random starts h
 
 - **No lean with scrambled starts: holds for both whips, in this build too.** In line, the two lots lean the same way; scrambled, they point different ways and sit inside the wander.
 - **"Same way scatters much more": does not hold in this build. It is the other way round here.** This build's same-way whip is the steadier of the two (single whip 0.0005 against 0.0015), and its in-line lean is small (0.00017 against 0.0010).
-- So the two builds agree on what the lean is and disagree on which whip scatters more. As once before (folder 19, the comparison), the disagreement follows the build: build two's arms are weighted 32 to 1 and its cracks are found its own way. Which of the two it is has not been run down.
+- So the two builds agree on what the lean is and disagree on which whip scatters more. As once before (folder 19, the comparison), the disagreement follows the build: build two's arms are weighted 32 to 1 and its cracks are found its own way. Which of the two it is has not been run down. (Added later: it is neither. The two builds threw different speeds. See the folder's README.)
 
 
 *Reworded for release (seat names and working labels taken out), so any earlier fingerprint of this file no longer matches.*

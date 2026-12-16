@@ -23,12 +23,12 @@ rows = [
     (2, pairs_squares_at_most(2091), isqrt(2091 // 2)),
     (3, pairs_squares_at_most(8031126), isqrt(8031126 // 2)),
     (4, pairs_product_at_most(8531194), isqrt(8531194)),
-    (5, squarefree_up_to(1405001), None),
+    (5, squarefree_up_to(1405000), None),
     ("1 twin", pairs_product_at_most(1062), isqrt(1062)),
     ("2 twin", pairs_squares_at_most(2090), isqrt(2090 // 2)),
     ("3 twin", pairs_squares_at_most(8031125), isqrt(8031125 // 2)),
     ("4 twin", pairs_product_at_most(8531193), isqrt(8531193)),
-    ("5 twin", squarefree_up_to(1405000), None),
+    ("5 twin", squarefree_up_to(1404999), None),
 ]
 for q, answer, diagonal in rows:
     # swapping a and b pairs every answer off, except pairs with a = b,

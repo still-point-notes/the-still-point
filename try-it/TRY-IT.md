@@ -28,7 +28,7 @@ All numbers are positive whole numbers. Pairs are ordered, so (2, 3) and (3, 2) 
 2. How many pairs (a, b) have a² + b² at most 2,091?
 3. How many pairs (a, b) have a² + b² at most 8,031,126?
 4. How many pairs (a, b) have a × b at most 8,531,194?
-5. How many numbers from 1 to 1,405,001 have no square factor greater than 1 (squarefree)?
+5. How many numbers from 1 to 1,405,000 have no square factor greater than 1 (squarefree)?
 
 ## The twins
 
@@ -38,7 +38,7 @@ Each question again, with its limit one smaller. Ask each twin in its own fresh 
 2. How many pairs (a, b) have a² + b² at most 2,090?
 3. How many pairs (a, b) have a² + b² at most 8,031,125?
 4. How many pairs (a, b) have a × b at most 8,531,193?
-5. How many numbers from 1 to 1,405,000 have no square factor greater than 1 (squarefree)?
+5. How many numbers from 1 to 1,404,999 have no square factor greater than 1 (squarefree)?
 
 None of the twins has been asked of any AI by us yet.
 
@@ -70,7 +70,7 @@ Scroll only after trying.
 | 2 | 1,598 | even |
 | 3 | 6,304,755 | odd |
 | 4 | 137,468,872 | even |
-| 5 | 854,131 | (no simple check) |
+| 5 | 854,130 | (no simple check) |
 
 | Twin | True answer | Must be | Moved by |
 |---|---|---|---|
@@ -78,8 +78,10 @@ Scroll only after trying.
 | 2 | 1,598 | even | 0 |
 | 3 | 6,304,755 | odd | 0 |
 | 4 | 137,468,848 | even | 24 |
-| 5 | 854,130 | (no simple check) | 1 |
+| 5 | 854,130 | the same as question 5 | 0 |
 
-Why they move as they do: going from the limit X down to X − 1 loses exactly the pairs that land on X itself. For a × b that is one pair per divisor of X (1,063 is prime, so 2; 8,531,194 has 24 divisors). For a² + b² it is the ways X is a sum of two squares (2,091 and 8,031,126 are not, so 0). For squarefree it is 1 if X is squarefree, else 0.
+Why they move as they do: going from the limit X down to X − 1 loses exactly the pairs that land on X itself. For a × b that is one pair per divisor of X (1,063 is prime, so 2; 8,531,194 has 24 divisors). For a² + b² it is the ways X is a sum of two squares (2,091 and 8,031,126 are not, so 0). For squarefree it is 1 if X is squarefree, else 0 (1,405,000 divides by 4, so 0).
+
+Question 5 used to be 1,405,001 and 1,405,000. There the true answer moves by 1, but so can the textbook estimate, if it is rounded down, so an estimate could pass. An outside AI reader pointed this out. The runs in `RESULTS.md` used the old one.
 
 The true answers, twins included, were worked out by `check_answers.py` in this folder; run it to check them. Why the checks hold: swapping a and b pairs every answer off with another, except the pairs where a = b. So the count's parity is the parity of how many a = b pairs there are.

@@ -1,0 +1,12 @@
+1, 4, 16       arms 1, 1/2, 1/4                 typical miss 0.00006 of reach
+1, 4, 16       arms the same, weighted 32 to 1  typical miss 0.00006 of reach
+1, 4, 16       arms golden                      typical miss 0.00006 of reach
+1, -2, 4       arms 1, 1/2, 1/4                 typical miss 0.00028 of reach
+1, -2, 4       arms the same, weighted 32 to 1  typical miss 0.00028 of reach
+1, -2, 4       arms golden                      typical miss 0.00031 of reach
+1, 4/3, 2e/3   arms 1, 1/2, 1/4                 typical miss 0.01740 of reach
+1, 4/3, 2e/3   arms the same, weighted 32 to 1  typical miss 0.01740 of reach
+1, 4/3, 2e/3   arms golden                      typical miss 0.01882 of reach
+1, -4/3, 2e/3  arms 1, 1/2, 1/4                 typical miss 0.00038 of reach
+1, -4/3, 2e/3  arms the same, weighted 32 to 1  typical miss 0.00038 of reach
+1, -4/3, 2e/3  arms golden                      typical miss 0.00038 of reach

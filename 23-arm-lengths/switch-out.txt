@@ -1,0 +1,6 @@
+three families, 228 sets of arms: 0 misses
+random arms, 1500 sets: 0 misses
+switch: third arm r*r at r = 0.400381; third arm 0.25 at 0.396825; third arm half the middle at 0.398438
+third arm under 1/64, arms 1, 0.5, 0.01: counted 9, the line says 15
+third arm under 1/64, arms 1, 0.5, 0.001: counted 3, the line says 15
+third arm under 1/64, arms 1, 2, 0.005: counted 6, the line says 12
