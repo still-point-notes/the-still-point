@@ -4,7 +4,7 @@ One person had an experience that changed how they see the world, and spent a lo
 
 There are three things here you might want:
 
-**1. Read the walk.** [the-walk/THE-WALK.md](the-walk/THE-WALK.md) is one person's view of how the world works, in fifty short steps, from everyday experience to the biggest questions. It was written by an AI from that person's notes and conversations; their own words are marked [their words]; the rest is the AI's writing. Start here if you are not a programmer and not a math person. A short note beside it is [here](the-walk/NOTE-beside-the-walk.md).
+**1. Read the walk.** [The Jigsaw and the Pull](https://still-point-notes.github.io/the-still-point/the-walk/) is one person's view of how the world works, in fifty short steps, from everyday experience to the biggest questions, with a short version at the top. It was written by an AI from that person's notes and conversations, and corrected in places by them. Start here if you are not a programmer and not a math person. A short note beside it is [here](the-walk/NOTE-beside-the-walk.md). The plain text is in [THE-WALK.md](the-walk/THE-WALK.md).
 
 **2. Try something on your own AI.** [try-it/](try-it/README.md) is a small test anyone can run. AI chatbots often guess at a number when they could work it out. We wrote three plain instructions for that, and a few questions where you can check the answer. Ask your own AI, see if it gets them right, and tell us where it fails, by opening an issue here (the Issues tab at the top of this page).
 
