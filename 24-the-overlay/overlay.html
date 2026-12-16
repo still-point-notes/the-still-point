@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Overlay: old pictures laid over one another</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The shapes that kept turning up when old esoteric pictures were laid over one another, drawn afresh as one model you can turn.">
+<style>
+html,body{margin:0;background:#efe6d0;color:#1c1712;font-family:Georgia,'Times New Roman',serif}
+.plate{max-width:900px;margin:1rem auto;border:1px solid #1c1712;padding:1.2rem 1.6rem 1.4rem;box-sizing:border-box}
+header{text-align:center}
+.sc{font-variant:small-caps;letter-spacing:3px}
+h1{font-weight:400;font-size:2.1rem;margin:.2rem 0}
+h2{font-weight:400;font-size:1.5rem;margin:2rem 0 .5rem;border-top:1px solid #1c1712;padding-top:1rem}
+h3{font-weight:400;font-size:1.22rem;margin:0 0 .3rem}
+p,li{font-size:1.04rem;line-height:1.5}
+.sub{font-style:italic}
+canvas{width:100%;aspect-ratio:1.35;border:1px solid #1c1712;background:#f5eedc;display:block;margin-top:.8rem;cursor:grab;touch-action:pan-y}
+#cap{min-height:3.2em;margin:.7rem 0 .2rem}
+.row{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.6rem}
+button{background:#efe6d0;color:#1c1712;border:1px solid #1c1712;border-radius:3px;padding:.5rem .8rem;font:inherit;cursor:pointer}
+button[aria-pressed="true"]{background:#1c1712;color:#efe6d0}
+button:focus-visible,a:focus-visible{outline:2px solid #8a4b1c;outline-offset:2px}
+a{color:#7a3d12}
+.shape{display:flex;gap:1.2rem;align-items:flex-start;margin:1.4rem 0}
+.shape svg{flex:0 0 150px;width:150px;height:150px;background:#f5eedc;border:1px solid #1c1712}
+.shape p{margin:.35rem 0}
+.foot{font-size:.95rem;border-top:1px solid #1c1712;margin-top:1.6rem;padding-top:.6rem}
+@media(max-width:560px){.plate{margin:0;border:0;padding:1rem}.shape{display:block}.shape svg{display:block;margin:0 auto .6rem}h1{font-size:1.8rem}canvas{aspect-ratio:1}}
+</style></head><body>
+<main class="plate">
+<header>
+<div class="sc">The Still Point</div>
+<h1>The Overlay</h1>
+<div class="sub">old pictures laid over one another, and the shapes that stayed</div>
+</header>
+
+<p>One person had a picture of the world they were trying to draw. They gathered pages from old books of alchemy, astrology, magic and Kabbalah, and from India, and asked: if you lay them all over one another and step back, what stays? A few AI helpers did the laying-over with them. Six shapes kept coming back. Here they are as one model.</p>
+
+<canvas id="c" role="img" aria-label="A model of six shapes sharing one centre: a ring of twelve, two triangular pyramids through each other, two funnels tip to tip, spheres on a staff, two guards, and the path of a three-armed whip. Drag sideways to turn it, or use the buttons below."></canvas>
+<p id="cap" aria-live="polite"></p>
+<div class="row" id="views" aria-label="Ways to look"></div>
+<div class="row" id="layers" aria-label="Shapes to show"></div>
+
+<p><b>Try this:</b> press <i>All together</i>, then <i>From the side</i>, then <i>From above</i>. The hourglass becomes a set of rings closing on a point. The two pyramids become the six-pointed star. The staff disappears into the centre. Shapes that look unrelated on two pages can be one thing seen from two sides. That much is plain geometry, whoever drew them.</p>
+
+<h2>The six shapes</h2>
+<p>After each shape are some of the pages it turned up in. <b>Borrowed</b> means the books read each other, or drew on the same shelf, so they count once between them. <b>Apart</b> means we know of no line between them.</p>
+
+<section class="shape">
+<svg viewBox="-75 -75 150 150" aria-hidden="true"><g fill="none" stroke="#1c1712"><circle r="55"/><circle r="40"/></g><circle r="3.5" fill="#a3341f"/><g id="t12"></g></svg>
+<div><h3>1. A ring of twelve round a centre</h3>
+<p>The twelve signs round a star (Franz Hartmann's plate), round a man (a plate called Occult Anatomy), round a globe (the cover of <i>Earthology</i>, 1902), and round the middle of the sky in the Egyptian chart from Dendera.</p>
+<p><b>Borrowed.</b> All of these are the one zodiac, handed along.</p></div></section>
+
+<section class="shape">
+<svg viewBox="-75 -75 150 150" aria-hidden="true"><g fill="none" stroke-width="2"><path d="M0-58 50 29-50 29Z" stroke="#a8741a"/><path d="M0 58 50-29-50-29Z" stroke="#24528a"/></g><circle r="3.5" fill="#a3341f"/></svg>
+<div><h3>2. Two triangles through each other</h3>
+<p>One up, one down, woven round one point: Hartmann's double triangle; a six-pointed star in a circle that one book gives as from a fourteenth-century manuscript; and India's Sri Yantra, with four triangles one way and five the other round a single dot.</p>
+<p><b>Apart</b>, as far as we know, between the Sri Yantra and the old manuscript star, though the same star is drawn in the lands between. Hartmann came later and knew of both worlds, so he is not a third witness.</p></div></section>
+
+<section class="shape">
+<svg viewBox="-75 -75 150 150" aria-hidden="true"><g fill="none" stroke="#5d4a7a" stroke-width="1.5"><path d="M-45-58 0 0 45-58M-45 58 0 0 45 58"/><ellipse cy="-58" rx="45" ry="9"/><ellipse cy="58" rx="45" ry="9"/><ellipse cy="-30" rx="23" ry="5"/><ellipse cy="30" rx="23" ry="5"/></g><circle r="3.5" fill="#a3341f"/></svg>
+<div><h3>3. A narrowing to one point</h3>
+<p>From both sides in Hartmann's plate, where shaded bands close in on the middle. From one side in an old chart of man we take to be Robert Fludd's: a blazing star at the top, and a column of ranks narrowing down to a globe.</p>
+<p><b>Borrowed</b>, probably: Hartmann's shelf had the older books on it.</p></div></section>
+
+<section class="shape">
+<svg viewBox="-75 -75 150 150" aria-hidden="true"><path d="M0-70V70" stroke="#1c1712"/><g fill="#f5eedc" stroke="#2f6b4f" stroke-width="1.5"><circle cy="-54" r="9"/><circle cy="-36" r="9"/><circle cy="-18" r="9"/><circle cy="18" r="9"/><circle cy="36" r="9"/><circle cy="54" r="9"/></g><circle r="9" fill="#f5eedc" stroke="#2f6b4f"/><circle r="3.5" fill="#a3341f"/></svg>
+<div><h3>4. Spheres on one staff</h3>
+<p>The Tree of Life's middle pillar; the marked points down the standing man in Johann Gichtel's book; C. W. Leadbeater's discs from crown to base (1927); the tiers of arcs up the sides of the old chart of man.</p>
+<p><b>Borrowed</b> between Gichtel and Leadbeater: Leadbeater prints that same man in his own book. The Indian texts Leadbeater was retelling may be a witness <b>apart</b>, but we have not gone to them.</p></div></section>
+
+<section class="shape">
+<svg viewBox="-75 -75 150 150" aria-hidden="true"><g fill="none" stroke="#5d4a7a"><circle r="60"/><circle r="47"/><circle r="35"/><circle r="24"/><circle r="14"/></g><g id="rays" stroke="#5d4a7a" stroke-width=".6"></g><circle r="6" fill="#1c1712"/></svg>
+<div><h3>5. A funnel seen down its mouth</h3>
+<p>Nearly every one of Leadbeater's discs: rays running in to a dark centre. Before any of these books arrived, four of the AI helpers had each painted the idea without seeing the others' work, and all four had painted the view straight down a hole.</p>
+<p>It is shape 3 seen from above. <b>Not independent:</b> the helpers are the same kind of AI, so four paintings are closer to one.</p></div></section>
+
+<section class="shape">
+<svg viewBox="-75 -75 150 150" aria-hidden="true"><path d="M0-60V60" stroke="#1c1712" stroke-dasharray="3 4"/><circle cx="-45" r="15" fill="#f5eedc" stroke="#1c1712" stroke-width="1.5"/><circle cx="45" r="15" fill="#1c1712"/><circle r="3.5" fill="#a3341f"/></svg>
+<div><h3>6. Two that guard</h3>
+<p>One either side, and something still between. Rudolf Steiner's two Guardians of the Threshold; the lamp and the heart either side of the cross on Max Heindel's covers; the two outer pillars of the Tree.</p>
+<p><b>Borrowed.</b> Steiner and Heindel stand close on the same shelf, and that shelf had read Kabbalah.</p></div></section>
+
+<h2>What never turns up</h2>
+<p>Likenesses are easy to find. It says more when something could have been there and is not. So we wrote down four "nevers" first, then gave two fresh AI readers 32 of the pictures without telling them what we hoped for. We hid four drawings of our own among them, each breaking one rule, to see if they would be caught. They were.</p>
+<ul>
+<li><b>Held:</b> two opposite triangles are never drawn apart, not touching. (10 pictures had such a pair.)</li>
+<li><b>Held:</b> of two opposites, neither one takes the centre, and they never stand together on one side. (15 pictures.)</li>
+<li><b>Broke:</b> "the centre is always on the staff." In the standing man in Gichtel's book, the great ring is off to one side.</li>
+<li><b>Broke:</b> "the star is never outside the ring." Three pictures put it outside.</li>
+</ul>
+<p>So the two opposites always meet, and neither of them is the middle. In these pictures, at least.</p>
+
+<h2>Where the pendulum, the whip and the tree come in</h2>
+<p>The order matters, so here it is straight. The pendulum came first: it was already in the person's own picture. The star and hourglass were drawn next, before the books. Then the books were laid over them and the same shapes were there. After that, the shapes and the pendulum were put back together, and the rest grew from that.</p>
+<ul>
+<li><b>The still point</b> is the place all six shapes share. Every pull is measured from it. <a href="../13-plates/plates.html">The plates</a> go through it step by step.</li>
+<li><b>The pulls.</b> The person's idea is that no point has only one pull on it: there are at least three, and each swinging weight is a centre of gravity of its own. Our drawing of that is <a href="../22-whole-3d/whole.html">balls carried on balls, round a centre that does not move</a>.</li>
+<li><b>The two sides</b> became <a href="../05-snake-ring/two-snakes-round-the-ring.html">two snakes round one ring</a>, which turn out to be one snake going round twice.</li>
+<li><b>The whip</b> is the pendulum with three arms, each four times as fast as the last. It cracks three times a turn, evenly spaced, and the three cracks mark the centre. Press <i>The whip</i> above to see it. <a href="../22-whole-3d/trip-shells.html">Turned every way at once, it paints three shells</a>.</li>
+<li><b>The tree</b> is the spheres on their staff, taken up again later. <a href="https://still-point-notes.github.io/turning-tree/">The Turning Tree</a> lets you turn it, with the person's own placing of the old laws on it.</li>
+</ul>
+
+<h2>The person's reading</h2>
+<p>This part is theirs. It is not what any of the old books teach.</p>
+<p>The old pages are flat views of one thing that unfolds. Each age adds its own layer, so the picture widens as it comes down through time, like a cone, while the structure that collects it all seems not to change. What passes through is more than awareness. They take the dragon with the jagged coils in Carl Jung's <i>Red Book</i> to stand for the pendulum. And the two pyramids are like two spinning tops, turning against each other, and not only about the one point.</p>
+
+<div class="foot">
+<p><b>How far to trust this.</b> The pictures were gathered by one collector and one person, and most come from one shelf: the Theosophists and the books they read, whose whole aim was to show that the traditions agree. A pile of their books will agree with itself. The one pair here that may be truly separate is the Sri Yantra and the old European star. Who read whom is from the helpers' general knowledge and has not been checked source by source.</p>
+<p><b>What we drew.</b> Every figure on this page is our own, drawn fresh. None is copied from a book. In the model we chose the sizes so the shapes sit together, and the whip was sized so its cracks land on the ring. That fit is ours, not a discovery.</p>
+<p><a href="../">Back to The still point</a></p>
+</div>
+</main>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',T=Math.PI*2,i;
+function line(id,x1,y1,x2,y2){var l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);document.getElementById(id).appendChild(l);}
+document.getElementById('t12').setAttribute('stroke','#1c1712');
+for(i=0;i<12;i++){var a=i*T/12;line('t12',40*Math.cos(a),40*Math.sin(a),55*Math.cos(a),55*Math.sin(a));}
+for(i=0;i<36;i++){a=i*T/36;line('rays',6*Math.cos(a),6*Math.sin(a),60*Math.cos(a),60*Math.sin(a));}
+
+var c=document.getElementById('c'),g=c.getContext('2d',{alpha:false}),cap=document.getElementById('cap');
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var yaw=.5,pitch=.42,ty=.5,tp=.42,speed=0,seen=true,turning=!still,t=0,W,H,S,R=1.35;
+var L={ring:['Ring of twelve',1,'The ring of twelve: everything else sits inside it, round the red point.'],
+star:['Two triangles',1,'Two three-sided pyramids through each other. From above they are the six-pointed star.'],
+cone:['Narrowing',0,'Two funnels, tip to tip. From the side an hourglass, from above rings closing on a point.'],
+staff:['Spheres on a staff',1,'Seven spheres on one staff. From above they all fall into the centre.'],
+guard:['Two that guard',0,'One light, one dark, one either side. Neither is the middle.'],
+whip:['The whip',0,'Three arms, each four times as fast as the last. The red marks are the three cracks, a third of a turn apart.']};
+var views={'From the side':[0,0],'At a slant':[.5,.42],'From above':[0,Math.PI/2]};
+var cy=1,sy=0,cp=1,sp=0;
+function P(x,y,z){return [W/2+(x*cy-y*sy)*S,H/2-(z*cp+(x*sy+y*cy)*sp)*S];}
+function path(pts,col,w){g.beginPath();for(var k=0;k<pts.length;k++){var p=P(pts[k][0],pts[k][1],pts[k][2]);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);}
+ g.strokeStyle=col;g.lineWidth=w;g.stroke();}
+// a flat circle seen from any height is an ellipse: one call, and truly round
+function circ(r,z,col,w){g.beginPath();g.ellipse(W/2,H/2-z*cp*S,r*S,r*S*Math.abs(sp),0,0,T);g.strokeStyle=col;g.lineWidth=w;g.stroke();}
+function ball(x,y,z,r,fill,col){var p=P(x,y,z);g.beginPath();g.arc(p[0],p[1],r*S,0,T);g.fillStyle=fill;g.fill();if(col){g.strokeStyle=col;g.lineWidth=1.5;g.stroke();}}
+// one triangular pyramid, point up (s=1) or down (s=-1), middle at the centre
+function tet(s,col){var h=1.2,v=[[0,0,s*h]],b=h*2*Math.SQRT2/3;for(var k=0;k<3;k++){var a=Math.PI/2+k*T/3;v.push([s*b*Math.cos(a),s*b*Math.sin(a),-s*h/3]);}
+ for(var m=0;m<4;m++)for(var n=m+1;n<4;n++)path([v[m],v[n]],col,2.2);}
+var k0=R/1.75;
+function arm(u){var q=[[0,0,0]],x=0,y=0;[[1,1],[.5,4],[.25,16]].forEach(function(e){var f=e[1]*u+Math.PI/2;x+=k0*e[0]*Math.cos(f);y+=k0*e[0]*Math.sin(f);q.push([x,y,0]);});return q;}
+// the whip's path never changes, so it is made once and only tilted
+var trail=new Path2D();for(i=0;i<=960;i++){a=arm(i*T/960)[3];i?trail.lineTo(a[0],a[1]):trail.moveTo(a[0],a[1]);}trail.closePath();
+function drawTrail(){var q=new Path2D();q.addPath(trail,new DOMMatrix([cy*S,-sy*sp*S,-sy*S,-cy*sp*S,W/2,H/2]));g.strokeStyle='#d9a08e';g.lineWidth=1.1;g.stroke(q);}
+function draw(){
+ cy=Math.cos(yaw);sy=Math.sin(yaw);cp=Math.cos(pitch);sp=Math.sin(pitch);
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#f5eedc';g.fillRect(0,0,W,H);g.lineJoin='round';
+ if(L.cone[1]){[-1,1].forEach(function(s){for(var n=1;n<=6;n++)circ(n*.17,s*n*.2,'#83749a',1.2);
+  for(n=0;n<12;n++)path([[0,0,0],[1.02*Math.cos(n*T/12),1.02*Math.sin(n*T/12),s*1.2]],'#b8acb6',1);});}
+ if(L.ring[1]){circ(R,0,'#1c1712',1.8);circ(R*.9,0,'#1c1712',1);for(var n=0;n<12;n++){var a=n*T/12;path([[R*.9*Math.cos(a),R*.9*Math.sin(a),0],[R*Math.cos(a),R*Math.sin(a),0]],'#1c1712',1.5);}}
+ if(L.staff[1]){path([[0,0,-1.5],[0,0,1.5]],'#1c1712',1.6);for(n=-3;n<=3;n++)ball(0,0,n*.4,.11,'#f5eedc','#2f6b4f');}
+ if(L.star[1]){tet(1,'#a8741a');tet(-1,'#24528a');}
+ if(L.guard[1]){ball(-1.62,0,0,.15,'#f5eedc','#1c1712');ball(1.62,0,0,.15,'#1c1712','#1c1712');}
+ if(L.whip[1]){drawTrail();var q=arm(t);path(q,'#1c1712',2);for(n=1;n<4;n++)ball(q[n][0],q[n][1],0,.045,'#1c1712');
+  for(n=0;n<3;n++){a=Math.PI/2+n*T/3;ball(R*Math.cos(a),R*Math.sin(a),0,.06,'#a3341f');}}
+ ball(0,0,0,.045,'#a3341f');
+}
+var dpr=1;
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;S=Math.min(W/3.7,H/3.25);draw();}
+var last=0;
+// the view always glides toward where it is asked to be, so buttons, drags and the slow turn never jump
+function frame(now){requestAnimationFrame(frame);var d=Math.min(100,Math.max(0,now-last))/1000;last=now;if(!seen)return;
+ speed+=((turning&&!drag?.25:0)-speed)*(still?1:1-Math.exp(-d*3));ty+=speed*d;
+ var e=still?1:1-Math.exp(-d*(drag?18:4.5));yaw+=(ty-yaw)*e;pitch+=(tp-pitch)*e;
+ if(!still&&L.whip[1])t=(t+d*.3)%T;
+ draw();}
+if(window.IntersectionObserver)new IntersectionObserver(function(x){seen=x[x.length-1].isIntersecting;}).observe(c);
+function mk(box,txt,on,fn){var b=document.createElement('button');b.textContent=txt;b.type='button';if(on!==null)b.setAttribute('aria-pressed',!!on);b.onclick=function(){fn(b);};document.getElementById(box).appendChild(b);return b;}
+function setTurn(v){turning=v;tb.setAttribute('aria-pressed',v);}
+Object.keys(views).forEach(function(v){mk('views',v,null,function(){setTurn(false);speed=0;ty=views[v][0]+T*Math.round((yaw-views[v][0])/T);tp=views[v][1];});});
+var tb=mk('views','Turn slowly',turning,function(){setTurn(!turning);});
+var bs={};
+Object.keys(L).forEach(function(k){bs[k]=mk('layers',L[k][0],L[k][1],function(b){L[k][1]=L[k][1]?0:1;b.setAttribute('aria-pressed',!!L[k][1]);cap.textContent=L[k][1]?L[k][2]:L[k][0]+' put away.';});});
+mk('layers','All together',null,function(){Object.keys(L).forEach(function(k){L[k][1]=1;bs[k].setAttribute('aria-pressed',true);});cap.textContent='All of them at once, round one point.';});
+cap.textContent='Three of the shapes to start with. Drag sideways to turn them, and add the others below.';
+var drag=null;
+c.onpointerdown=function(e){drag=[e.clientX,e.clientY];ty=yaw;tp=pitch;speed=0;setTurn(false);c.setPointerCapture(e.pointerId);};
+c.onpointermove=function(e){if(!drag)return;ty+=(e.clientX-drag[0])*.008;tp=Math.max(-Math.PI/2,Math.min(Math.PI/2,tp+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];};
+c.onpointerup=c.onpointercancel=function(){drag=null;};
+addEventListener('resize',size);size();requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
