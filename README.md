@@ -8,7 +8,7 @@ There are three things here you might want:
 
 **2. Try something on your own AI.** [try-it/](try-it/README.md) is a small test anyone can run. AI chatbots often guess at a number when they could work it out. We wrote three plain instructions for that, and a few questions where you can check the answer. Ask your own AI, see if it gets them right, and tell us where it fails, by opening an issue here (the Issues tab at the top of this page).
 
-**3. Turn the drawings.** These open in a browser, on a phone too.
+**3. Turn the drawings.** These open in a browser, on a phone too. [See them all in one place](https://still-point-notes.github.io/the-still-point/), or start with one of these:
 - [One Loop, Two Trees](https://still-point-notes.github.io/the-still-point/25-the-loop/loop.html): a few old laws set on the tree of life, going down one tree and back up another. It builds a step at a time.
 - [The Turning Tree](https://still-point-notes.github.io/turning-tree/): the same laws on a tree you can turn, with the old pages behind each place and what stands against it.
 - [The Overlay](https://still-point-notes.github.io/the-still-point/24-the-overlay/overlay.html): the shapes that kept coming back when old pictures were laid over one another.
